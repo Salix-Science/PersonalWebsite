@@ -57,6 +57,7 @@
     padding:10px 10px 6px;
     transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
   }
+  .result-fig--wide{grid-column:1/-1}
   .result-fig img{
     display:block;
     width:100%;
@@ -123,8 +124,8 @@
 
       <!-- Hero: efficiency graph as the lead visual -->
       <figure class="proj-fig">
-        <img src="img/amp-efficiency.png" alt="Efficiency curve: peak output 8.70 W at 77.3% efficiency on an 8 Ω load driven from 30 V">
-        <figcaption>Efficiency vs. output power &mdash; peaks at 77.3 % near full drive on an 8 Ω load at 30 V supply.</figcaption>
+        <img src="img/amp-efficiency.png" alt="Efficiency curve: peak output 8.70 W at 77.4% efficiency on an 8 Ω load driven from 30 V">
+        <figcaption>Efficiency vs. output power &mdash; peaks at 77.4 % near full drive on an 8 Ω load at 30 V supply.</figcaption>
       </figure>
 
       <!-- 01 Overview -->
@@ -154,25 +155,29 @@
 
         <div class="stat-strip">
           <div class="stat"><span>Peak output</span>8.70 W</div>
-          <div class="stat"><span>Peak efficiency</span>77.3 %</div>
+          <div class="stat"><span>Peak efficiency</span>77.4 %</div>
           <div class="stat"><span>Load</span>8 Ω</div>
           <div class="stat"><span>Supply</span>30 V</div>
           <div class="stat"><span>Idle dissipation</span>0.90 W</div>
-          <div class="stat"><span>Max dissipation</span>4.49 W</div>
+          <div class="stat"><span>Max dissipation</span>4.89 W</div>
         </div>
 
-        <p>77.3% peak efficiency at 8.70 W into 8 Ω from a 30 V supply. The theoretical ceiling for Class AB into a resistive load from a single dual-rail supply is around 78.5%, so we're 1.2 percentage points off ideal &mdash; most of that is the bias current and the diode string doing their jobs. Idle dissipation sitting at 0.90 W with max at 4.49 W means the heatsink is adequately sized; it got warm but not uncomfortable to touch at sustained full drive.</p>
+        <p>77.4% peak efficiency at 8.70 W into 8 Ω from a 30 V supply. The theoretical ceiling for Class AB into a resistive load from a single dual-rail supply is around 78.5%, so we're 1.1 percentage points off ideal &mdash; most of that is the bias current and the diode string doing their jobs. Idle dissipation sitting at 0.90 W with max at 4.89 W means the heatsink is adequately sized; it got warm but not uncomfortable to touch at sustained full drive.</p>
         <p>The efficiency curve climbs steeply with output power, which is the whole point of Class AB over Class A &mdash; you don't pay the idle dissipation penalty unless you're sitting quiet. The power budget chart below shows where the watts are going at each drive level: at low power most of it is heat, and that flips as you approach clip.</p>
         <p>FFT at 2.5 kHz showed a clean fundamental well above the harmonic floor. I don't have a proper distortion analyzer so I can't give you a THD number, but the scope FFT was cleaner than I expected from a protoboard build.</p>
 
         <div class="results-grid">
-          <figure class="result-fig">
-            <img src="img/amp-efficiency.png" alt="Efficiency curve showing peak at 77.3% near 8.70 W output">
-            <figcaption>Efficiency vs. output power &mdash; 77.3% peak, approaches the ~78.5% Class AB theoretical max near clip.</figcaption>
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Efficiency curve showing peak at 77.4% near 8.70 W output"></a>
+            <figcaption>Efficiency vs. output power &mdash; 77.4% peak, approaches the ~78.5% Class AB theoretical max near clip.</figcaption>
           </figure>
-          <figure class="result-fig">
-            <img src="img/amp-power-budget.png" alt="Stacked bar chart of power dissipated, output, and supply power at each Vpp level">
-            <figcaption>Power budget at each drive level: dissipated (red), delivered to load (blue), supply draw (green).</figcaption>
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp"></a>
+            <figcaption>Power budget at each drive level: dissipated as heat (red), delivered to the load (blue). The full bar is the supply draw.</figcaption>
+          </figure>
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum"></a>
+            <figcaption>Calculated output transistor temperature &mdash; junction peaks at 31.9 °C at 14 Vpp, against a 125 °C safe limit.</figcaption>
           </figure>
           <figure class="result-fig">
             <img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor">
@@ -229,7 +234,7 @@
         <div class="gallery">
           <figure class="shot">
             <img src="img/amp-efficiency.png" alt="Efficiency vs output power curve">
-            <figcaption>Efficiency curve &mdash; 77.3% peak</figcaption>
+            <figcaption>Efficiency curve &mdash; 77.4% peak</figcaption>
           </figure>
           <figure class="shot">
             <img src="img/amp-power-budget.png" alt="Power budget bar chart at each Vpp">
