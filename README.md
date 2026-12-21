@@ -14,6 +14,8 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `img/`, `fonts/` | Pictures, video and self-hosted fonts |
 | `_drafts/` | Unfinished pages. GitHub Pages does not publish this folder |
 | `SiO2Report.pdf`, the `.pptx`, `OxideThickness.py` | Downloads, kept at the top level so existing links still work |
+
+The thickness software lives in [FilmThickness](https://github.com/Salix-Science/FilmThickness). `OxideThickness.py` here is the older version; no page links to it now.
 | `CNAME` | Custom domain. Do not delete |
 
 ## Publish a draft
