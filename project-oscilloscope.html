@@ -15,15 +15,98 @@
   })();
 </script>
 <link rel="stylesheet" href="styles.css?v=3">
+<style>
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+</style>
 </head>
 <body>
 
 <!--
-  HOW TO UPDATE THIS PAGE
-  * Overview is live now. The other sections are hidden inside comments so visitors never see blanks.
-  * To publish a section: write it, then delete the "HIDDEN" line above it and the "END HIDDEN" line below it.
-  * New paragraph: <p>Your words.</p>
-  * Photos: put the file in img/ first, then use the Gallery section. Captions go between <figcaption> and </figcaption>.
+  HOW TO UPDATE THIS PAGE (same layout as the Class AB amplifier page)
+  * Text: replace each <p class="placeholder">...</p> with <p>Your words.</p>
+  * Photos: put the file in img/, then replace a whole <div class="...-ph">Photo coming</div> with
+      <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
+      <figcaption>CAPTION</figcaption>
+    Gallery and Results photos open in the viewer.
+  * Stats, graphs and videos: copy the "stat-strip", "results-grid" or "video-grid" block from
+    project-class-ab-amplifier.html. The styles are already here.
   * The short blurb on the home page is in index.html, under "On the bench".
 -->
 
@@ -51,6 +134,10 @@
   <div class="wrap proj-wrap">
     <div class="proj-main">
 
+      <figure class="proj-fig">
+        <div class="img-ph">Photo coming</div>
+      </figure>
+
       <section class="proj-section">
         <span class="eyebrow">01 &middot; Overview</span>
         <h2 class="proj-h2">Overview</h2>
@@ -58,50 +145,55 @@
         <p>The big decision so far was how to digitize the signal. I could have used an FPGA with a separate high-speed ADC and chased bandwidth. I chose precision at mid bandwidth, with the dsPIC doing the digitizing itself.</p>
       </section>
 
-      <!-- HIDDEN: delete this line to publish
       <section class="proj-section">
         <span class="eyebrow">02 &middot; How it works</span>
         <h2 class="proj-h2">How it works / the build</h2>
-        <p>Front end, trigger, sampling, display. What does the signal pass through, and why those parts?</p>
+        <p class="placeholder">Coming soon: the front end, trigger, sampling and display.</p>
       </section>
-      END HIDDEN: delete this line too -->
 
-      <!-- HIDDEN: delete this line to publish
       <section class="proj-section">
         <span class="eyebrow">03 &middot; Results</span>
         <h2 class="proj-h2">Results &amp; measurements</h2>
-        <p>Measured bandwidth, noise floor, sample rate, and how it compares to a bench scope.</p>
+        <p class="placeholder">Coming soon: bandwidth, noise floor and sample rate, once they are measured.</p>
       </section>
-      END HIDDEN: delete this line too -->
 
-      <!-- HIDDEN: delete this line to publish
       <section class="proj-section">
         <span class="eyebrow">04 &middot; Notes</span>
         <h2 class="proj-h2">Challenges &amp; what's next</h2>
-        <p>What broke, what you learned, what comes next.</p>
+        <p class="placeholder">Coming soon.</p>
       </section>
-      END HIDDEN: delete this line too -->
 
-      <!-- HIDDEN: delete this line to publish
       <section class="proj-section">
-        <span class="eyebrow">05 &middot; Gallery</span>
+        <span class="eyebrow">05 &middot; Demo</span>
+        <h2 class="proj-h2">Demo videos</h2>
+        <p class="placeholder">Coming soon.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">06 &middot; Gallery</span>
         <h2 class="proj-h2">Gallery</h2>
         <div class="gallery">
           <figure class="shot">
-            <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
-            <figcaption>CAPTION</figcaption>
+            <div class="shot-ph">Photo coming</div>
+          </figure>
+          <figure class="shot">
+            <div class="shot-ph">Photo coming</div>
+          </figure>
+          <figure class="shot">
+            <div class="shot-ph">Photo coming</div>
           </figure>
         </div>
       </section>
-      END HIDDEN: delete this line too -->
 
     </div>
 
     <aside class="proj-meta">
       <h2 class="meta-h">At a glance</h2>
       <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
-      <div class="meta-row"><span class="meta-k">Digitizer</span><span class="meta-v">dsPIC33AK32MC102, on-chip ADC</span></div>
-      <div class="meta-row"><span class="meta-k">Resolution</span><span class="meta-v">12-bit</span></div>
+      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v meta-todo">to be added</span></div>
+      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v meta-todo">to be added</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v meta-todo">to be added</span></div>
+      <div class="meta-row"><span class="meta-k">Digitizer</span><span class="meta-v">dsPIC33AK32MC102, on-chip 12-bit ADC</span></div>
       <div class="meta-row"><span class="meta-k">Goal</span><span class="meta-v">A level above hobby grade</span></div>
       <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://www.microchip.com/en-us/product/dspic33ak32mc102">dsPIC33AK32MC102</a></span></div>
     </aside>
