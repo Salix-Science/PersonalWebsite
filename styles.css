@@ -344,7 +344,6 @@
 .proj-meta{border:2px solid var(--ink);background:var(--scrap);box-shadow:6px 7px 0 var(--shadow);
   padding:20px 18px;position:relative;
   transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}
-@media(min-width:820px){.proj-meta{position:sticky;top:74px}}
 .meta-h{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.05rem;margin-bottom:.5em}
 .meta-row{display:flex;flex-direction:column;gap:2px;padding:.55em 0;border-top:1.5px dotted var(--line)}
 .meta-row:first-of-type{border-top:none}
