@@ -232,17 +232,22 @@
       <section class="proj-section">
         <span class="eyebrow">06 &middot; Gallery</span>
         <h2 class="proj-h2">Gallery</h2>
+        <!-- To add a photo, copy one <figure>. The viewer picks it up by itself. -->
         <div class="gallery">
           <figure class="shot">
-            <img src="img/amp-efficiency.png" alt="Theoretical efficiency vs output swing curve">
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%" loading="lazy"></a>
             <figcaption>Theoretical efficiency</figcaption>
           </figure>
           <figure class="shot">
-            <img src="img/amp-power-budget.png" alt="Power budget bar chart at each Vpp">
+            <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp" loading="lazy"></a>
             <figcaption>Power budget by drive level</figcaption>
           </figure>
           <figure class="shot">
-            <img src="img/amp-fft.png" alt="Oscilloscope FFT at 2.5 kHz">
+            <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum" loading="lazy"></a>
+            <figcaption>Calculated transistor temperature</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/amp-fft.png"><img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor" loading="lazy"></a>
             <figcaption>FFT &mdash; 2.5 kHz fundamental</figcaption>
           </figure>
         </div>
