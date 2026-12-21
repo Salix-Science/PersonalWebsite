@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WILLOW — work / research / ambition</title>
+<title>Willow Pichardo: projects, research, writing</title>
 <meta name="description" content="Willow's portfolio. I'm an electrical engineering student at UConn working in integrated photonics, silicon device fabrication, and circuits education.">
 
 <script>
@@ -20,30 +20,18 @@
 </script>
 
 <link rel="stylesheet" href="styles.css">
-<style>
-  /* portrait in the About section */
-  .about-layout{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
-  @media(min-width:780px){.about-layout{grid-template-columns:300px 1fr}}
-  .about-portrait{margin:0}
-  .about-portrait img{display:block;width:100%;height:auto;transform:rotate(-1.1deg)}
-  .about-portrait .p-dark{display:none}
-  [data-theme="dark"] .about-portrait .p-light{display:none}
-  [data-theme="dark"] .about-portrait .p-dark{display:block}
-  .about-col{display:grid;gap:24px;align-items:start}
-</style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
-<!-- ===== NAV ===== -->
 <nav class="nav" aria-label="Primary">
-  <a class="me" href="#top">WILL<b>O</b>W</a>
   <div class="tabs">
-    <a class="tab" href="#about">about</a>
-    <a class="tab" href="#research">research</a>
-    <a class="tab" href="#work">work</a>
-    <a class="tab" href="#teaching">teaching</a>
-    <a class="tab" href="#writing">writing</a>
-    <a class="tab" href="#contact">contact</a>
+    <a class="tab" href="#work">Projects</a>
+    <a class="tab" href="#research">Research</a>
+    <a class="tab" href="#teaching">Teaching</a>
+    <a class="tab" href="#writing">Writing</a>
+    <a class="tab" href="about.html">About</a>
+    <a class="tab" href="#contact">Contact</a>
   </div>
   <div class="modesel" role="group" aria-label="Color mode">
     <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
@@ -51,380 +39,76 @@
   </div>
 </nav>
 
-<main id="top">
+<main id="top" class="wrap home" tabindex="-1">
 
-  <!-- ===== HERO ===== -->
-  <header class="hero wrap">
-    <span class="eyebrow">Electrical engineering &middot; UConn &middot; Storrs, CT</span>
-    <h1 class="ransom" aria-label="Willow">
+  <header class="hero">
+    <h1 class="ransom" aria-label="Willow Pichardo">
       <span class="l pcb"><svg class="art" viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="120" height="100" fill="#0c6b3b"/><g fill="none" stroke="#d8b24a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 H44 L58 32 H92"/><path d="M6 46 H26 L40 60 H64"/><path d="M114 16 H80 L68 28 V54"/><path d="M10 84 H48 L60 72 H88"/><path d="M96 92 H66 L56 82"/><path d="M30 96 V70 L44 56"/><path d="M114 64 H94"/></g><rect x="74" y="40" width="30" height="26" rx="2" fill="#073b21" stroke="#0a5230" stroke-width="1.5"/><g fill="#d7d0bf"><rect x="71" y="44" width="4" height="3"/><rect x="71" y="51" width="4" height="3"/><rect x="71" y="58" width="4" height="3"/><rect x="103" y="44" width="4" height="3"/><rect x="103" y="51" width="4" height="3"/><rect x="103" y="58" width="4" height="3"/></g><g fill="#c8a13e"><circle cx="44" cy="32" r="1.7"/><circle cx="40" cy="60" r="1.7"/><circle cx="68" cy="28" r="1.7"/><circle cx="60" cy="72" r="1.7"/><circle cx="56" cy="82" r="1.7"/><circle cx="44" cy="56" r="1.7"/></g><g><circle cx="6" cy="18" r="4.3" fill="#e0bd57"/><circle cx="6" cy="18" r="1.7" fill="#0c6b3b"/><circle cx="92" cy="32" r="4.3" fill="#e0bd57"/><circle cx="92" cy="32" r="1.7" fill="#0c6b3b"/><circle cx="6" cy="46" r="4.3" fill="#e0bd57"/><circle cx="6" cy="46" r="1.7" fill="#0c6b3b"/><circle cx="64" cy="60" r="4.3" fill="#e0bd57"/><circle cx="64" cy="60" r="1.7" fill="#0c6b3b"/><circle cx="114" cy="16" r="4.3" fill="#e0bd57"/><circle cx="114" cy="16" r="1.7" fill="#0c6b3b"/><circle cx="10" cy="84" r="4.3" fill="#e0bd57"/><circle cx="10" cy="84" r="1.7" fill="#0c6b3b"/><circle cx="88" cy="84" r="4.3" fill="#e0bd57"/><circle cx="88" cy="84" r="1.7" fill="#0c6b3b"/><circle cx="30" cy="70" r="4.3" fill="#e0bd57"/><circle cx="30" cy="70" r="1.7" fill="#0c6b3b"/></g></svg><span class="g">W</span></span><span class="l wafer"><svg class="art" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="wf" cx="42%" cy="36%" r="78%"><stop offset="0%" stop-color="#d3dae4"/><stop offset="45%" stop-color="#9ba7b9"/><stop offset="80%" stop-color="#717d95"/><stop offset="100%" stop-color="#566074"/></radialGradient><clipPath id="wclip"><circle cx="60" cy="60" r="54"/></clipPath></defs><rect width="120" height="120" fill="#0e1014"/><circle cx="60" cy="60" r="54" fill="url(#wf)"/><g clip-path="url(#wclip)"><g stroke="#3f4658" stroke-width="1" opacity="0.65"><path d="M12 0V120M24 0V120M36 0V120M48 0V120M60 0V120M72 0V120M84 0V120M96 0V120M108 0V120"/><path d="M0 12H120M0 24H120M0 36H120M0 48H120M0 60H120M0 72H120M0 84H120M0 96H120M0 108H120"/></g><g fill="#7e8aa0" opacity="0.5"><rect x="37" y="37" width="10" height="10"/><rect x="61" y="49" width="10" height="10"/><rect x="49" y="73" width="10" height="10"/><rect x="73" y="61" width="10" height="10"/><rect x="25" y="61" width="10" height="10"/></g><path d="M-10 46 L66 -22 L104 4 L24 88 Z" fill="#ffffff" opacity="0.10"/></g><circle cx="60" cy="60" r="54" fill="none" stroke="#cdd6e2" stroke-width="1.3" opacity="0.5"/><rect x="0" y="110" width="120" height="10" fill="#0e1014"/></svg><span class="g">I</span></span><span class="l c">L</span><span class="l b">L</span><span class="l flag" title="trans pride">O</span><span class="l e">W</span>
     </h1>
-    <p class="thesis">Ambitions by day. <b>Unfinished</b> projects by night (finished eventually...)</p>
-    <p class="hero-spec">EE Phd Aspirant &middot; two research labs &middot; table with too many projects &middot; wants more to work on</p>
-    <div class="cta">
-      <a class="btn btn--solid" href="#work">See the work &darr;</a>
-      <a class="btn" href="#contact">Get in touch</a>
-    </div>
+    <p class="lead">I'm a UConn electrical engineering student, working in two research labs and as a Circuits TA.</p>
+    <p>Ambitions by day. <b>Unfinished</b> projects by night (finished eventually...) <a href="about.html">Full bio</a></p>
   </header>
 
-  <div class="rule" aria-hidden="true">
-    <svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/><line x1="0" y1="12" x2="12" y2="12" stroke="currentColor" stroke-width="2.5"/><line x1="28" y1="12" x2="40" y2="12" stroke="currentColor" stroke-width="2.5"/></svg>
-  </div>
+  <!-- HOW TO ADD AN ENTRY: copy one <li>...</li>, change the link, the meta line and the sentence. Newest goes first. -->
 
-  <!-- ===== ABOUT ===== -->
-  <section class="band about" id="about">
-    <div class="wrap">
-      <span class="eyebrow rise">The short version</span>
-      <h2 class="band-title rise">Who's <em>building</em> this</h2>
-      <div class="about-layout">
-        <figure class="about-portrait rise">
-          <img class="p-light" src="willow-portrait.png" alt="Halftone portrait of Willow Pichardo" loading="lazy">
-          <img class="p-dark" src="willow-portrait-dark.png" alt="Halftone portrait of Willow Pichardo" loading="lazy">
-        </figure>
-        <div class="about-col">
-          <div>
-            <p class="rise">I'm a UCONN electrical engineering student, working in two research labs and as a Circuits TA. I also have- lets see... 8 projects in progress... </p>
-            <p class="rise">I love tackling new challenges (maybe a little too many), but the pursuit of learning always keeps me busy. Have something for me or just looking?</p>
-          </div>
-          <aside class="sticky-note rise">
-            <span class="lbl">For the record</span>
-            These projects <i>will</i> get done. The problem is that I want to learn anything and everything. My professor worries I'll be a master of none, but I bet I can be a master of some if I keep moving.
-          </aside>
-          <div class="rise">
-            <a class="btn" href="about.html">Full bio &rarr;</a>
-          </div>
-        </div>
-      </div>
-    </div>
+  <section id="work">
+    <h2>Projects</h2>
+    <ul class="index">
+      <li><h3><a href="project-class-ab-amplifier.html">Class AB Amplifier</a></h3><p class="meta">Complete &middot; Spring 2026</p><p>A discrete power amp tweaked slightly from Rod Elliott's P217 with thermal analysis and efficiency plots.</p></li>
+      <li><h3><a href="https://circuitspractice.org">circuitspractice.org</a></h3><p class="meta">Live</p><p>An open educational resource for circuit analysis.</p></li>
+    </ul>
+
+    <h3 class="group">On the bench</h3>
+    <p class="note">In progress. Each one gets a link when it has a write-up.</p>
+    <ul class="index">
+      <li><h3><span class="nolink">Printer Fleet Dashboard</span></h3><p>Full-stack monitoring for a fleet of 18 Bambu and Prusa printers.</p></li>
+      <li><h3><span class="nolink">Flying-Probe PCB Tester</span></h3><p>Probes on a CoreXY motion system measuring impedance point-to-point, so a bare board gets tested without a custom fixture.</p></li>
+      <li><h3><span class="nolink">Laser-Doped Diode</span></h3><p>Driving dopant into silicon with a laser to form a working junction using close to hobbyist equipment.</p></li>
+      <li><h3><span class="nolink">Maskless Lithography</span></h3><p>Homemade photolithography: a resin printer repurposed as a UV exposure unit.</p></li>
+    </ul>
   </section>
 
-  <!-- ===== RESEARCH ===== -->
-  <section class="band band--tight" id="research">
-    <div class="wrap">
-      <span class="eyebrow rise">Two labs</span>
-      <h2 class="band-title rise">What I <em>do</em></h2>
-      <p class="band-sub rise">Integrated Photonics and Semiconductor Fabrication, a </em>perfect</em> match.</p>
-
-      <div class="labs">
-        <article class="lab rise">
-          <span class="lab-kicker">Prof. Wang &middot; integrated photonics</span>
-          <h3 class="lab-title">Microrings that resonate</h3>
-          <p>Microring and microdisk resonators for dense wavelength-division multiplexing. I am now working towards designing systems in ANSYS Lumerical to address AI power dissipation bottlenecks.</p>
-          <figure>
-            <svg viewBox="0 0 360 168" role="img" aria-label="Schematic of an add-drop microring resonator with input, through, and drop ports">
-              <line x1="18" y1="38" x2="342" y2="38" stroke="currentColor" stroke-width="3"/>
-              <polygon points="342,38 330,33 330,43" fill="currentColor"/>
-              <text x="18" y="26" font-family="Space Mono, monospace" font-size="12" fill="currentColor">in &#955;&#8321;&#8230;&#955;&#8345;</text>
-              <text x="280" y="26" font-family="Space Mono, monospace" font-size="12" fill="currentColor">through</text>
-              <circle cx="180" cy="92" r="42" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="180" cy="92" r="42" fill="none" stroke="#e92a7c" stroke-width="2" stroke-dasharray="6 7"/>
-              <line x1="170" y1="44" x2="190" y2="44" stroke="#e92a7c" stroke-width="3"/>
-              <line x1="170" y1="140" x2="190" y2="140" stroke="#e92a7c" stroke-width="3"/>
-              <line x1="342" y1="146" x2="18" y2="146" stroke="currentColor" stroke-width="3"/>
-              <polygon points="18,146 30,141 30,151" fill="currentColor"/>
-              <text x="18" y="163" font-family="Space Mono, monospace" font-size="12" fill="#e92a7c">drop &#955;&#7522;</text>
-              <text x="232" y="98" font-family="Space Mono, monospace" font-size="12" fill="currentColor">high Q</text>
-            </svg>
-            <figcaption>add-drop microring &mdash; one channel peeled off by wavelength</figcaption>
-          </figure>
-        </article>
-
-        <article class="lab rise">
-          <span class="lab-kicker">Prof. Gokirmak &middot; Semiconductor Fabrication</span>
-          <h3 class="lab-title">Measuring films by their color</h3>
-          <p>I built a python program to measure SiO&#8322; thickness on silicon with an OceanOptics HR2000+. Report in progress.</p>
-          <figure>
-            <svg viewBox="0 0 360 172" role="img" aria-label="Measured reflectance (blue noisy trace) vs Fresnel thin-film fit (red dashed), 90.36 nm SiO2 on silicon, RMSE 0.0097">
-              <!-- Axes -->
-              <line x1="44" y1="18" x2="44" y2="148" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="44" y1="148" x2="344" y2="148" stroke="currentColor" stroke-width="1.5"/>
-              <!-- Y axis ticks and labels -->
-              <line x1="40" y1="48" x2="44" y2="48" stroke="currentColor" stroke-width="1"/>
-              <line x1="40" y1="98" x2="44" y2="98" stroke="currentColor" stroke-width="1"/>
-              <line x1="40" y1="148" x2="44" y2="148" stroke="currentColor" stroke-width="1"/>
-              <text x="4" y="52" font-family="Space Mono,monospace" font-size="9" fill="currentColor">0.30</text>
-              <text x="4" y="102" font-family="Space Mono,monospace" font-size="9" fill="currentColor">0.20</text>
-              <text x="4" y="152" font-family="Space Mono,monospace" font-size="9" fill="currentColor">0.10</text>
-              <!-- X axis ticks and labels -->
-              <line x1="44" y1="148" x2="44" y2="152" stroke="currentColor" stroke-width="1"/>
-              <line x1="144" y1="148" x2="144" y2="152" stroke="currentColor" stroke-width="1"/>
-              <line x1="244" y1="148" x2="244" y2="152" stroke="currentColor" stroke-width="1"/>
-              <line x1="344" y1="148" x2="344" y2="152" stroke="currentColor" stroke-width="1"/>
-              <text x="34" y="162" font-family="Space Mono,monospace" font-size="9" fill="currentColor">400</text>
-              <text x="134" y="162" font-family="Space Mono,monospace" font-size="9" fill="currentColor">500</text>
-              <text x="234" y="162" font-family="Space Mono,monospace" font-size="9" fill="currentColor">600</text>
-              <text x="334" y="162" font-family="Space Mono,monospace" font-size="9" fill="currentColor">700</text>
-              <!-- Axis labels -->
-              <text x="6" y="88" font-family="Space Mono,monospace" font-size="9" fill="currentColor" transform="rotate(-90,6,88)">R</text>
-              <text x="180" y="172" font-family="Space Mono,monospace" font-size="9" fill="currentColor" text-anchor="middle">&#955; (nm)</text>
-              <!-- Red dashed Fresnel fit: smooth monotone decreasing -->
-              <path d="M44,46 C74,62 104,86 144,114 S214,134 294,142 S334,143 344,144"
-                    fill="none" stroke="#e92a7c" stroke-width="2" stroke-dasharray="5,3"/>
-              <!-- Blue noisy measured trace: similar shape but with noise, spiky near 400-440nm -->
-              <polyline fill="none" stroke="#3a7bd5" stroke-width="1.5"
-                points="44,38 47,52 49,34 51,48 53,31 55,44 57,36 59,50 
-                        61,42 63,54 65,47 67,55 69,49 71,57 73,51 75,61
-                        77,56 79,63 81,59 84,66 87,62 90,71 93,68 96,74 
-                        100,75 104,79 108,82 112,85 116,87 120,90 
-                        125,93 130,96 135,99 140,102 145,105 
-                        150,107 156,110 162,112 168,114 174,116 
-                        180,118 186,120 192,121 198,122 204,124
-                        210,125 218,126 226,127 234,128 242,129
-                        250,130 258,131 266,131 274,132 282,133
-                        290,133 298,134 306,135 314,135 322,135 330,136 338,136 344,136"/>
-              <!-- Legend -->
-              <line x1="168" y1="26" x2="188" y2="26" stroke="#3a7bd5" stroke-width="1.5"/>
-              <text x="191" y="30" font-family="Space Mono,monospace" font-size="8" fill="currentColor">measured</text>
-              <line x1="168" y1="38" x2="188" y2="38" stroke="#e92a7c" stroke-width="1.5" stroke-dasharray="4,2"/>
-              <text x="191" y="42" font-family="Space Mono,monospace" font-size="8" fill="currentColor">Fresnel fit</text>
-            </svg>
-            <figcaption>90.36 nm &middot; RMSE 0.0097 — measured vs. Fresnel fit after dark subtraction</figcaption>
-            <p style="margin-top:8px"><a class="card-open" href="project-sio2-thickness.html">Full write-up &rarr;</a></p>
-          </figure>
-        </article>
-      </div>
-    </div>
+  <section id="research">
+    <h2>Research</h2>
+    <ul class="index">
+      <li><h3><a href="project-sio2-thickness.html">SiO&#8322; Thin-Film Thickness</a></h3><p class="meta">Prof. Gokirmak &middot; semiconductor fabrication &middot; Spring 2026</p><p>I built a Python program to measure SiO&#8322; thickness on silicon with an OceanOptics HR2000+. Result: 90.36 nm, RMSE 0.0097. <a href="writing-sio2-thickness.html">Lab report</a></p></li>
+      <li><h3><span class="nolink">Microring resonators</span></h3><p class="meta">Prof. Wang &middot; integrated photonics</p><p>Microring and microdisk resonators for dense wavelength-division multiplexing. I am now working towards designing systems in ANSYS Lumerical to address AI power dissipation bottlenecks.</p></li>
+    </ul>
   </section>
 
-  <!-- ===== WORK ===== -->
-  <section class="band" id="work">
-    <div class="wrap">
-      <span class="eyebrow rise">Selected builds</span>
-      <h2 class="band-title rise">The <em>work</em></h2>
-      <p class="band-sub rise">Gokirmak reminds me to focus on finishing things... I'm sure I'll get there eventually.</p>
-
-      <div class="grid">
-        <article class="card rise">
-          <span class="stamp stamp--ship">Complete</span>
-          <h3 class="card-title">Class AB Amplifier</h3>
-          <p class="card-spec">MJL3281A / MJL1302A outputs &middot; ~77% efficiency near peak</p>
-          <p class="card-body">A discrete power amp tweaked slightly from Rod Elliot's P217 with thermal analysis and efficiency plots. Push-pull output stage, biased and measured.</p>
-          <div class="chips"><span class="chip">analog</span><span class="chip">audio</span><span class="chip">ltspice</span></div>
-          <a class="card-open" href="project-class-ab-amplifier.html">Open project &rarr;</a>
-        </article>
-
-        <article class="card rise">
-          <span class="stamp stamp--wip">In Progress</span>
-          <h3 class="card-title">Printer Fleet Dashboard</h3>
-          <p class="card-spec">18 machines &middot Live Updates &middot PrusaLink &rarr; Firebase</p>
-          <p class="card-body">Full-stack monitoring for a fleet of Bambu and Prusa printers, including a subnet auto-discovery script so new machines announce themselves instead of being added by hand.</p>
-          <div class="chips"><span class="chip">python</span><span class="chip">css</span><span class="chip">firebase</span></div>
-          <!--<a class="card-open" href="project-printer-fleet-dashboard.html">Open project &rarr;</a>-->
-        </article>
-
-        <article class="card rise">
-          <span class="stamp stamp--live">Live</span>
-          <h3 class="card-title">circuitspractice.org</h3>
-          <p class="card-spec">public circuits-practice site &middot; in use now</p>
-          <p class="card-body">An open educational resource for circuit analysis, with assignment attempt-tracking I rebuilt around Firestore transactions after hunting down two interlocking bugs in the deploy pipeline.</p>
-          <div class="chips"><span class="chip">web</span><span class="chip">firebase</span><span class="chip">pedagogy</span></div>
-          <a class="card-link" href="https://circuitspractice.org" target="_blank" rel="noopener">Visit site &#8599;</a>
-          <a class="card-open" href="project-circuitspractice.html">Open project &rarr;</a>
-        </article>
-
-        <article class="card rise">
-          <span class="stamp stamp--wip">In progress</span>
-          <h3 class="card-title">Flying-Probe PCB Tester</h3>
-          <p class="card-spec">CoreXY frame &middot; AD5933 impedance front end</p>
-          <p class="card-body">A bed-of-nails alternative: probes on a CoreXY motion system measuring impedance point-to-point, so a bare board gets tested without machining a custom fixture for it.</p>
-          <div class="chips"><span class="chip">motion control</span><span class="chip">measurement</span><span class="chip">python</span></div>
-          <!--<a class="card-open" href="project-flying-probe-tester.html">Open project &rarr;</a>-->
-        </article>
-
-        <article class="card rise">
-          <span class="stamp stamp--wip">In progress</span>
-          <h3 class="card-title">Laser-Doped Diode</h3>
-          <p class="card-spec">laser doping of silicon &rarr; p-n junction</p>
-          <p class="card-body">Driving dopant into silicon with a laser to form a working junction using close to hobbyist equipment. Success criterion: one honest rectifying IV curve.</p>
-          <figure class="card-fig"><svg viewBox="0 0 200 110" role="img" aria-label="Diode current-voltage characteristic curve"><line x1="20" y1="55" x2="186" y2="55" stroke="currentColor" stroke-width="2"/><line x1="103" y1="14" x2="103" y2="100" stroke="currentColor" stroke-width="2"/><path d="M30 53 L100 52 Q150 50 160 18" fill="none" stroke="#e92a7c" stroke-width="3"/><path d="M30 57 L100 58" fill="none" stroke="#e92a7c" stroke-width="3"/><text x="150" y="50" font-family="Space Mono, monospace" font-size="10" fill="currentColor">I</text><text x="172" y="68" font-family="Space Mono, monospace" font-size="10" fill="currentColor">V</text></svg><figcaption>the goal, drawn optimistically</figcaption></figure>
-          <div class="chips"><span class="chip">semiconductor</span><span class="chip">DIY</span></div>
-          <!--<a class="card-open" href="project-laser-doped-diode.html">Open project &rarr;</a>-->
-        </article>
-
-        <article class="card rise">
-          <span class="stamp stamp--wip">In progress</span>
-          <h3 class="card-title">Maskless Lithography</h3>
-          <p class="card-spec">DMD projection &middot; Elegoo Mars 4 as UV source</p>
-          <p class="card-body">Homemade photolithography: a resin printer repurposed as a UV exposure unit already gave a clean first exposure in dry-film resist. Next up, a UV laser photolithography device built from a gutted MakerBot 3D Printer.</p>
-          <div class="chips"><span class="chip">photolithography</span><span class="chip">optics</span><span class="chip">DIY</span></div>
-          <!--<a class="card-open" href="project-maskless-lithography.html">Open project &rarr;</a>-->
-        </article>
-      </div>
-    </div>
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>TA, ECE 2001. I make videos to guide my students when the patches get rough, and practice sets that build intuition. All this lives free to the public on <a href="https://www.youtube.com/@SalixScience">YouTube</a> and <a href="https://circuitspractice.org">circuitspractice.org</a>.</p>
   </section>
 
-  <!-- ===== TEACHING ===== -->
-  <section class="band band--tight" id="teaching">
-    <div class="wrap">
-      <div class="teach rise">
-        <span class="eyebrow">In the classroom</span>
-        <h3>TA, ECE 2001 &mdash; and my passion for teaching</h3>
-        <p>I propose repeatable, intuition building practice sets into shifting the way students learn. I also make videos to guide my students when the patches get rough. All this lives free to the public at <a href="https://circuitspractice.org" target="_blank" rel="noopener">circuitspractice.org</a> and <a href="https://www.youtube.com/@SalixScience" target="_blank" rel="noopener">YouTube</a>.</p>
-      </div>
-    </div>
+  <section id="writing">
+    <h2>Writing</h2>
+    <p class="note">Poems, stories, essays. Some from high school, some from now.</p>
+    <h3 class="group">Poems</h3>
+    <ul class="index">
+      <li><h3><a href="writing-years-ago.html">Years Ago</a></h3><p class="meta">June 2026</p><p>On the journal, the mountain, and why now is the right time to start leaving better markings.</p></li>
+      <li><h3><a href="writing-hidden-devil.html">Hidden Devil</a></h3><p class="meta">May 2025</p><p>A Shakespearean sonnet about deception dressed as virtue.</p></li>
+      <li><h3><a href="writing-against-cold.html">Against the Cold</a></h3><p class="meta">Feb 2024</p><p>A narrative poem about endurance in winter. The cold as metaphor; also just cold.</p></li>
+      <li><h3><a href="writing-walls-crumble.html">Walls Crumble</a></h3><p class="meta">High school &middot; <strong class="cw">Warning: graphic</strong></p><p>A poem about a city coming apart at the seams. Contains references to gun violence.</p></li>
+      <li><h3><a href="writing-right-idea.html">Right Idea</a></h3><p class="meta">High school</p><p>On ambition, misdirection, and getting there eventually.</p></li>
+      <li><h3><a href="writing-moving-on.html">Moving On</a></h3><p class="meta">High school</p><p>Leaving something behind. Or trying to.</p></li>
+      <li><h3><a href="writing-floating-away.html">Floating Away</a></h3><p class="meta">High school &middot; <strong class="cw">Warning: heavy</strong></p><p>On dissociation and emotional pain. Read with care.</p></li>
+      <li><h3><a href="writing-think-too-much.html">Think Too Much</a></h3><p class="meta">High school</p><p>Overthinking as a way of life. Relatable content.</p></li>
+    </ul>
+
+    <h3 class="group">Stories and essays</h3>
+    <ul class="index">
+      <li><h3><a href="writing-common-sense.html">Common Sense</a></h3><p class="meta">Essay &middot; Feb 2024</p><p>An argument about what common sense actually is and why it isn't.</p></li>
+      <li><h3><a href="writing-monster-slums.html">Monster Slums</a></h3><p class="meta">Story &middot; High school &middot; <strong class="cw">Warning: graphic</strong></p><p>A short story set in a world where monsters live alongside people in poverty. Contains gun violence and death.</p></li>
+    </ul>
   </section>
 
-  <!-- ===== WRITING ===== -->
-  <section class="band" id="writing">
-    <div class="wrap">
-      <span class="eyebrow rise">Words</span>
-      <h2 class="band-title rise">The <em>writing</em></h2>
-      <p class="band-sub rise">Poems, stories, essays. Some from high school, some from now.</p>
-
-      <div class="writing-filters rise" role="group" aria-label="Filter writing by type" style="display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 20px">
-        <button class="wf-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button class="wf-btn" data-filter="poem" aria-pressed="false">Poem</button>
-        <button class="wf-btn" data-filter="story" aria-pressed="false">Story</button>
-        <button class="wf-btn" data-filter="essay" aria-pressed="false">Essay</button>
-        <button class="wf-btn" data-filter="lab-report" aria-pressed="false">Lab Report</button>
-      </div>
-
-      <div class="grid" id="writingGrid">
-
-        <!-- NEW: Years Ago -->
-        <article class="card rise writing-card" data-type="poem">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span class="stamp stamp--live" style="transform:rotate(-2deg)">✦ New</span>
-            <span class="stamp stamp--ship">Poem</span>
-          </div>
-          <h3 class="card-title" style="margin-top:10px">Years Ago</h3>
-          <p class="card-spec">June 2026</p>
-          <p class="card-body">On the journal, the mountain, and why now is the right time to start leaving better markings.</p>
-          <div class="chips"><span class="chip">personal</span><span class="chip">resilience</span></div>
-          <a class="card-open" href="writing-years-ago.html">Read &rarr;</a>
-        </article>
-
-        <!-- Lab Report: SiO2 Thickness -->
-        <article class="card rise writing-card" data-type="lab-report">
-          <span class="stamp stamp--ship">Lab Report</span>
-          <h3 class="card-title" style="margin-top:10px">SiO₂ Thin-Film Thickness</h3>
-          <p class="card-spec">Spring 2026</p>
-          <p class="card-body">Measuring oxide thickness on silicon via Fresnel reflectance fitting with an OceanOptics HR2000+. Results: 86.99–90.36 nm, RMSE 0.0097–0.0225.</p>
-          <div class="chips"><span class="chip">lab report</span><span class="chip">optics</span><span class="chip">python</span></div>
-          <a class="card-open" href="writing-sio2-thickness.html">Read &rarr;</a>
-        </article>
-
-        <!-- Poem: Walls Crumble -->
-        <article class="card rise writing-card" data-type="poem">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span class="stamp stamp--ship">Poem</span>
-            <span class="stamp" style="color:var(--red);border-color:var(--red);border-style:solid">⚠ Graphic</span>
-          </div>
-          <h3 class="card-title" style="margin-top:10px">Walls Crumble</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">A poem about a city coming apart at the seams. Contains references to gun violence.</p>
-          <div class="chips"><span class="chip">poem</span><span class="chip">urban</span></div>
-          <a class="card-open" href="writing-walls-crumble.html">Read &rarr;</a>
-        </article>
-
-        <!-- Poem: Right Idea -->
-        <article class="card rise writing-card" data-type="poem">
-          <span class="stamp stamp--ship">Poem</span>
-          <h3 class="card-title" style="margin-top:10px">Right Idea</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">On ambition, misdirection, and getting there eventually.</p>
-          <div class="chips"><span class="chip">poem</span></div>
-          <a class="card-open" href="writing-right-idea.html">Read &rarr;</a>
-        </article>
-
-        <!-- Story: Monster Slums -->
-        <article class="card rise writing-card" data-type="story">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span class="stamp stamp--ship">Story</span>
-            <span class="stamp" style="color:var(--red);border-color:var(--red);border-style:solid">⚠ Graphic</span>
-          </div>
-          <h3 class="card-title" style="margin-top:10px">Monster Slums</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">A short story set in a world where monsters live alongside people in poverty. Contains gun violence and death.</p>
-          <div class="chips"><span class="chip">story</span><span class="chip">speculative</span></div>
-          <a class="card-open" href="writing-monster-slums.html">Read &rarr;</a>
-        </article>
-
-        <!-- Poem: Moving On -->
-        <article class="card rise writing-card" data-type="poem">
-          <span class="stamp stamp--ship">Poem</span>
-          <h3 class="card-title" style="margin-top:10px">Moving On</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">Leaving something behind. Or trying to.</p>
-          <div class="chips"><span class="chip">poem</span></div>
-          <a class="card-open" href="writing-moving-on.html">Read &rarr;</a>
-        </article>
-
-        <!-- Poem: Floating Away -->
-        <article class="card rise writing-card" data-type="poem">
-          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            <span class="stamp stamp--ship">Poem</span>
-            <span class="stamp" style="color:var(--red);border-color:var(--red);border-style:solid">⚠ Heavy</span>
-          </div>
-          <h3 class="card-title" style="margin-top:10px">Floating Away</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">On dissociation and emotional pain. Read with care.</p>
-          <div class="chips"><span class="chip">poem</span></div>
-          <a class="card-open" href="writing-floating-away.html">Read &rarr;</a>
-        </article>
-
-        <!-- Poem: Think Too Much -->
-        <article class="card rise writing-card" data-type="poem">
-          <span class="stamp stamp--ship">Poem</span>
-          <h3 class="card-title" style="margin-top:10px">Think Too Much</h3>
-          <p class="card-spec">High school</p>
-          <p class="card-body">Overthinking as a way of life. Relatable content.</p>
-          <div class="chips"><span class="chip">poem</span></div>
-          <a class="card-open" href="writing-think-too-much.html">Read &rarr;</a>
-        </article>
-
-        <!-- Sonnet: Hidden Devil -->
-        <article class="card rise writing-card" data-type="poem">
-          <span class="stamp stamp--ship">Sonnet</span>
-          <h3 class="card-title" style="margin-top:10px">Hidden Devil</h3>
-          <p class="card-spec">May 2025</p>
-          <p class="card-body">A Shakespearean sonnet about deception dressed as virtue.</p>
-          <div class="chips"><span class="chip">poem</span><span class="chip">sonnet</span></div>
-          <a class="card-open" href="writing-hidden-devil.html">Read &rarr;</a>
-        </article>
-
-        <!-- Essay: Common Sense -->
-        <article class="card rise writing-card" data-type="essay">
-          <span class="stamp stamp--ship">Essay</span>
-          <h3 class="card-title" style="margin-top:10px">Common Sense</h3>
-          <p class="card-spec">Feb 2024</p>
-          <p class="card-body">An argument about what common sense actually is and why it isn't.</p>
-          <div class="chips"><span class="chip">essay</span></div>
-          <a class="card-open" href="writing-common-sense.html">Read &rarr;</a>
-        </article>
-
-        <!-- Narrative poem: Against the Cold -->
-        <article class="card rise writing-card" data-type="poem">
-          <span class="stamp stamp--ship">Narrative poem</span>
-          <h3 class="card-title" style="margin-top:10px">Against the Cold</h3>
-          <p class="card-spec">Feb 2024</p>
-          <p class="card-body">A narrative poem about endurance in winter. The cold as metaphor; also just cold.</p>
-          <div class="chips"><span class="chip">poem</span></div>
-          <a class="card-open" href="writing-against-cold.html">Read &rarr;</a>
-        </article>
-
-      </div>
-
-      <div id="writingMore" style="text-align:center;margin-top:24px" hidden>
-        <button class="btn" id="writingMoreBtn" type="button">Load more &darr;</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section class="band foot" id="contact">
-    <div class="wrap">
-      <span class="eyebrow rise">Say hello</span>
-      <h2 class="band-title rise">Let's <em>talk</em></h2>
-      <p class="band-sub rise" style="margin:0 auto">Research, collaborations, or someone who needs a problem solved.</p>
-
-      <div class="links rise">
-        <button class="link" type="button" id="emailToggle" aria-expanded="false" aria-controls="emailForm">Email</button>
-        <a class="link" href="https://github.com/Salix-Science" target="_blank" rel="noopener">GitHub</a>
-        <a class="link" href="https://circuitspractice.org" target="_blank" rel="noopener">circuitspractice.org</a>
-        <a class="link" href="https://www.linkedin.com/in/willow-pichardo-a209b2363/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-<form id="emailForm" class="email-form" hidden>
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Research, collaborations, or someone who needs a problem solved.</p>
+    <p class="plainlinks"><a href="https://github.com/Salix-Science">GitHub</a> <a href="https://www.linkedin.com/in/willow-pichardo-a209b2363/">LinkedIn</a></p>
+    <details class="mailbox"><summary>Email me</summary>
+<form id="emailForm" class="email-form" action="https://api.web3forms.com/submit" method="POST">
   <input type="hidden" name="access_key" value="b4fb7253-c1fd-4412-a8bb-616a40b1d05c">
   <input type="hidden" name="from_name" value="willowpichardo.com">
   <input type="checkbox" name="botcheck" class="ef-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -443,67 +127,16 @@
   <button type="submit" class="ef-send">Send message</button>
   <p id="emailStatus" class="ef-status" role="status" aria-live="polite"></p>
 </form>
-      <div class="barcode" aria-hidden="true"></div>
-      <p class="colophon">Willow Valeria Pichardo &middot; Storrs, CT &middot; updated June 2026</p>
-      <span class="badge">Work like you're running out of time.</span>
-    </div>
+    </details>
   </section>
 
 </main>
 
-<style>
-  .wf-btn{
-    font-family:var(--mono);font-weight:700;font-size:.72rem;letter-spacing:.1em;
-    text-transform:uppercase;cursor:pointer;padding:.45em .85em;
-    border:2px solid var(--ink);background:var(--scrap);color:var(--ink);
-    transition:background-color .15s,color .15s,border-color .15s;
-  }
-  .wf-btn:hover{color:var(--pink);border-color:var(--pink)}
-  .wf-btn.active{background:var(--ink);color:var(--paper)}
-  [data-theme="dark"] .wf-btn.active{background:var(--ink);color:var(--paper)}
-</style>
-<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<footer class="wrap homefoot">
+  <p>Willow Valeria Pichardo &middot; Storrs, CT &middot; updated December 2026 &middot; <a href="#top">Top</a></p>
+  <p><b>Work like you're running out of time.</b></p>
+</footer>
+
 <script src="app.js"></script>
-<script>
-(function(){
-  var PAGE = 6;
-  var grid = document.getElementById('writingGrid');
-  var moreWrap = document.getElementById('writingMore');
-  var moreBtn  = document.getElementById('writingMoreBtn');
-  if(!grid) return;
-  var activeFilter = 'all';
-  var allCards = Array.prototype.slice.call(grid.querySelectorAll('.writing-card'));
-  function getVisible(){
-    return allCards.filter(function(c){
-      return activeFilter === 'all' || c.dataset.type === activeFilter;
-    });
-  }
-  var shown = {};
-  function shownFor(f){ return shown[f] || PAGE; }
-  function render(showCount){
-    var visible = getVisible();
-    allCards.forEach(function(c){ c.setAttribute('hidden',''); });
-    visible.forEach(function(c,i){ if(i < showCount) c.removeAttribute('hidden'); });
-    if(visible.length > showCount){ moreWrap.removeAttribute('hidden'); }
-    else { moreWrap.setAttribute('hidden',''); }
-  }
-  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.wf-btn'));
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      filterBtns.forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); });
-      btn.classList.add('active'); btn.setAttribute('aria-pressed','true');
-      activeFilter = btn.dataset.filter;
-      render(shownFor(activeFilter));
-    });
-  });
-  if(moreBtn){
-    moreBtn.addEventListener('click', function(){
-      shown[activeFilter] = shownFor(activeFilter) + PAGE;
-      render(shownFor(activeFilter));
-    });
-  }
-  render(shownFor('all'));
-})();
-</script>
 </body>
 </html>

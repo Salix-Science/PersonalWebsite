@@ -31,15 +31,15 @@
   }
   .math-block p { margin: .3em 0; font-size: .88rem; color: var(--ink); }
   .math-block .eq-label {
-    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
+    font-size: .88rem; letter-spacing: .18em; text-transform: uppercase;
     color: var(--muted); display: block; margin-bottom: .5em;
   }
   /* code snippet */
   .code-block {
     font-family: var(--mono);
-    font-size: .82rem;
-    background: var(--ink);
-    color: var(--paper);
+    font-size: .88rem;
+    background: #171411;   /* stays dark in both themes so the syntax colors read */
+    color: #f1ede2;
     padding: 14px 16px;
     margin: 1.2em 0;
     overflow-x: auto;
@@ -49,7 +49,7 @@
   .code-block .kw  { color: #ff3d8b; }
   .code-block .fn  { color: #7ecfff; }
   .code-block .num { color: #f5c518; }
-  .code-block .cm  { color: #888; font-style: italic; }
+  .code-block .cm  { color: #aaa; font-style: italic; }
   /* inline code */
   code {
     font-family: var(--mono);
@@ -68,15 +68,15 @@
     transition: background-color .35s ease, border-color .35s ease, box-shadow .35s ease;
   }
   .result-box .r-label {
-    font-size: .62rem; letter-spacing: .18em; text-transform: uppercase;
-    color: var(--pink); font-weight: 700; display: block; margin-bottom: .4em;
+    font-size: .88rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--pink-text); font-weight: 700; display: block; margin-bottom: .4em;
   }
   .result-box .r-val {
     font-family: var(--display); font-size: 1.6rem; line-height: 1.05;
   }
-  .result-box .r-val span { color: var(--pink); }
+  .result-box .r-val span { color: var(--pink-text); }
   .result-box .r-note {
-    font-size: .82rem; color: var(--muted); margin-top: .4em;
+    font-size: .88rem; color: var(--muted); margin-top: .4em;
   }
 </style>
 </head>
@@ -221,8 +221,7 @@
   </div>
 
   <nav class="wrap proj-nav" aria-label="More writing">
-    <a class="pn pn-prev" href="writing-template.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Previous piece</span></a>
-    <a class="pn pn-next" href="writing-template.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Next piece</span></a>
+    <a class="pn pn-prev" href="project-sio2-thickness.html"><span class="pn-dir">&larr; Project page</span><span class="pn-title">SiO₂ Thin-Film Thickness</span></a>
   </nav>
 
   <footer class="proj-footer wrap">
