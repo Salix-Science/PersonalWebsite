@@ -123,7 +123,7 @@
 
       <!-- Hero: efficiency graph as the lead visual -->
       <figure class="proj-fig">
-        <img src="Graph1.png" alt="Efficiency curve: peak output 8.70 W at 77.3% efficiency on an 8 Ω load driven from 30 V">
+        <img src="img/amp-efficiency.png" alt="Efficiency curve: peak output 8.70 W at 77.3% efficiency on an 8 Ω load driven from 30 V">
         <figcaption>Efficiency vs. output power &mdash; peaks at 77.3 % near full drive on an 8 Ω load at 30 V supply.</figcaption>
       </figure>
 
@@ -167,15 +167,15 @@
 
         <div class="results-grid">
           <figure class="result-fig">
-            <img src="Graph1.png" alt="Efficiency curve showing peak at 77.3% near 8.70 W output">
+            <img src="img/amp-efficiency.png" alt="Efficiency curve showing peak at 77.3% near 8.70 W output">
             <figcaption>Efficiency vs. output power &mdash; 77.3% peak, approaches the ~78.5% Class AB theoretical max near clip.</figcaption>
           </figure>
           <figure class="result-fig">
-            <img src="Graph3.png" alt="Stacked bar chart of power dissipated, output, and supply power at each Vpp level">
+            <img src="img/amp-power-budget.png" alt="Stacked bar chart of power dissipated, output, and supply power at each Vpp level">
             <figcaption>Power budget at each drive level: dissipated (red), delivered to load (blue), supply draw (green).</figcaption>
           </figure>
           <figure class="result-fig">
-            <img src="Graph2.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor">
+            <img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor">
             <figcaption>FFT at 2.5 kHz &mdash; dominant fundamental, harmonic floor well below the noise. No THD analyzer on hand, but this is cleaner than protoboard usually gives you.</figcaption>
           </figure>
         </div>
@@ -194,30 +194,30 @@
       <section class="proj-section">
         <span class="eyebrow">05 &middot; Demo</span>
         <h2 class="proj-h2">Demo videos</h2>
-        <p>Bench clip: the 2.5 kHz FFT. The scope is a TBS1064.</p>
+        <p>Bench clip: output waveform responding to music. The scope is a TBS1064.</p>
         <div class="video-grid">
-          <!-- Vid1.mov is not in the repo. Add the file, then uncomment.
+          <!-- The 2.5 kHz FFT clip is not in the repo. Add the file, then uncomment.
           <figure class="vid-card">
             <video controls preload="metadata">
-              <source src="Vid1.mov" type="video/mp4">
-              Your browser doesn't support video. <a href="Vid1.mov">Download Vid1.mov</a>
+              <source src="img/amp-fft.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-fft.mp4">Download img/amp-fft.mp4</a>
             </video>
-            <figcaption>Output waveform responding to music input &mdash; scope CH1/CH2 overlaid.</figcaption>
+            <figcaption>FFT at 2.5 kHz &mdash; clean fundamental, harmonic floor well below noise.</figcaption>
           </figure> -->
-          <!-- Vid2.mov is not in the repo. Add the file, then uncomment.
+          <!-- The idle bias clip is not in the repo. Add the file, then uncomment.
           <figure class="vid-card">
             <video controls preload="metadata">
-              <source src="Vid2.mov" type="video/mp4">
-              Your browser doesn't support video. <a href="Vid2.mov">Download Vid2.mov</a>
+              <source src="img/amp-idle-bias.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-idle-bias.mp4">Download img/amp-idle-bias.mp4</a>
             </video>
             <figcaption>Idle bias measurement &mdash; 42 Hz resonance visible, 839 mV quiescent output.</figcaption>
           </figure> -->
           <figure class="vid-card">
             <video controls preload="metadata">
-              <source src="Vid3.mov" type="video/mp4">
-              Your browser doesn't support video. <a href="Vid3.mov">Download Vid3.mov</a>
+              <source src="img/amp-music-waveform.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-music-waveform.mp4">Download the clip</a>
             </video>
-            <figcaption>FFT at 2.5 kHz &mdash; clean fundamental, harmonic floor well below noise.</figcaption>
+            <figcaption>Output waveform responding to music input &mdash; scope CH1/CH2 overlaid.</figcaption>
           </figure>
         </div>
       </section>
@@ -228,15 +228,15 @@
         <h2 class="proj-h2">Gallery</h2>
         <div class="gallery">
           <figure class="shot">
-            <img src="Graph1.png" alt="Efficiency vs output power curve">
+            <img src="img/amp-efficiency.png" alt="Efficiency vs output power curve">
             <figcaption>Efficiency curve &mdash; 77.3% peak</figcaption>
           </figure>
           <figure class="shot">
-            <img src="Graph3.png" alt="Power budget bar chart at each Vpp">
+            <img src="img/amp-power-budget.png" alt="Power budget bar chart at each Vpp">
             <figcaption>Power budget by drive level</figcaption>
           </figure>
           <figure class="shot">
-            <img src="Graph2.png" alt="Oscilloscope FFT at 2.5 kHz">
+            <img src="img/amp-fft.png" alt="Oscilloscope FFT at 2.5 kHz">
             <figcaption>FFT &mdash; 2.5 kHz fundamental</figcaption>
           </figure>
         </div>
