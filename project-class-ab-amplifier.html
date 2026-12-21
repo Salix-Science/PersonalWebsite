@@ -14,7 +14,7 @@
     }catch(e){document.documentElement.setAttribute('data-theme','light');}
   })();
 </script>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <style>
   /* ---- video grid ---- */
   .video-grid{
@@ -181,7 +181,7 @@
             <figcaption>Calculated output transistor temperature &mdash; junction peaks at 31.9 °C at 14 Vpp, against a 125 °C safe limit. Uses the same 8 Ω assumption.</figcaption>
           </figure>
           <figure class="result-fig">
-            <img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor">
+            <a href="img/amp-fft.png"><img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor"></a>
             <figcaption>FFT at 2.5 kHz &mdash; dominant fundamental, harmonic floor well below the noise. No THD analyzer on hand, but this is cleaner than protoboard usually gives you.</figcaption>
           </figure>
         </div>
@@ -232,7 +232,16 @@
       <section class="proj-section">
         <span class="eyebrow">06 &middot; Gallery</span>
         <h2 class="proj-h2">Gallery</h2>
-        <!-- To add a photo, copy one <figure>. The viewer picks it up by itself. -->
+        <!-- CAPTIONS: edit the words between <figcaption> and </figcaption>. They show under the photo here and in the viewer.
+             Any length works, and so do <b>bold</b>, <sub>subscripts</sub> and links.
+
+             NEW PHOTO: put the file in img/, paste this below, and fill it in (alt describes the photo for people who can't see it):
+
+          <figure class="shot">
+            <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
+            <figcaption>CAPTION</figcaption>
+          </figure>
+        -->
         <div class="gallery">
           <figure class="shot">
             <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%" loading="lazy"></a>
@@ -279,6 +288,7 @@
 </main>
 
 <button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
-<script src="app.js"></script>
+<!-- Raise the ?v= number here and on styles.css when you change those files, so browsers fetch the new copy. -->
+<script src="app.js?v=2"></script>
 </body>
 </html>
