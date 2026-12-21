@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Class AB Amplifier — Willow</title>
-<meta name="description" content="Class AB Amplifier: MJL3281A / MJL1302A outputs - ~77% efficiency near peak">
+<meta name="description" content="Class AB Amplifier: MJL3281A / MJL1302A outputs &middot; 23.6 Vpp from a 30 V supply">
 <script>
   (function(){
     try{
@@ -115,7 +115,7 @@
       <span class="proj-kicker">Hardware &middot; analog</span>
     </div>
     <h1 class="proj-title">Class AB Amplifier</h1>
-    <p class="proj-spec">MJL3281A / MJL1302A outputs &middot; ~77% efficiency near peak</p>
+    <p class="proj-spec">MJL3281A / MJL1302A outputs &middot; 23.6 Vpp from a 30 V supply</p>
     <div class="chips"><span class="chip">analog</span><span class="chip">audio</span><span class="chip">ltspice</span></div>
   </header>
 
@@ -124,8 +124,8 @@
 
       <!-- Hero: efficiency graph as the lead visual -->
       <figure class="proj-fig">
-        <img src="img/amp-efficiency.png" alt="Efficiency curve: peak output 8.70 W at 77.4% efficiency on an 8 Ω load driven from 30 V">
-        <figcaption>Efficiency vs. output power &mdash; peaks at 77.4 % near full drive on an 8 Ω load at 30 V supply.</figcaption>
+        <img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%">
+        <figcaption>Theoretical efficiency vs. output swing &mdash; an ideal Class B stage reaches 61.8% at my 23.6 Vpp maximum on a 30 V supply.</figcaption>
       </figure>
 
       <!-- 01 Overview -->
@@ -155,29 +155,30 @@
 
         <div class="stat-strip">
           <div class="stat"><span>Peak output</span>8.70 W</div>
-          <div class="stat"><span>Peak efficiency</span>77.4 %</div>
+          <div class="stat"><span>Ideal efficiency, 23.6 Vpp</span>61.8 %</div>
           <div class="stat"><span>Load</span>8 Ω</div>
           <div class="stat"><span>Supply</span>30 V</div>
           <div class="stat"><span>Idle dissipation</span>0.90 W</div>
           <div class="stat"><span>Max dissipation</span>4.89 W</div>
         </div>
 
-        <p>77.4% peak efficiency at 8.70 W into 8 Ω from a 30 V supply. The theoretical ceiling for Class AB into a resistive load from a single dual-rail supply is around 78.5%, so we're 1.1 percentage points off ideal &mdash; most of that is the bias current and the diode string doing their jobs. Idle dissipation sitting at 0.90 W with max at 4.89 W means the heatsink is adequately sized; it got warm but not uncomfortable to touch at sustained full drive.</p>
-        <p>The efficiency curve climbs steeply with output power, which is the whole point of Class AB over Class A &mdash; you don't pay the idle dissipation penalty unless you're sitting quiet. The power budget chart below shows where the watts are going at each drive level: at low power most of it is heat, and that flips as you approach clip.</p>
+        <p>Maximum swing was 23.6 Vpp on a 30 V supply, which is 8.70 W if the load is a true 8 Ω. An ideal Class B stage at that swing is 61.8% efficient; the well-known 78.5% limit needs the output to swing the full 30 V. My bench readings work out to 77.4%, which is higher than ideal, so something in them is off &mdash; most likely the 8 Ω, since that's the woofer's nominal rating and not a measured impedance. Until that's retested, the curve here is theoretical.</p>
+        <p>Idle dissipation sitting at 0.90 W with max at 4.89 W means the heatsink is adequately sized; it got warm but not uncomfortable to touch at sustained full drive.</p>
+        <p>Efficiency climbs with output swing, which is the whole point of Class AB over Class A &mdash; you don't pay the idle dissipation penalty unless you're sitting quiet. The power budget chart below shows where the watts are going at each drive level: at low power most of it is heat, and that flips as you approach clip.</p>
         <p>FFT at 2.5 kHz showed a clean fundamental well above the harmonic floor. I don't have a proper distortion analyzer so I can't give you a THD number, but the scope FFT was cleaner than I expected from a protoboard build.</p>
 
         <div class="results-grid">
           <figure class="result-fig result-fig--wide">
-            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Efficiency curve showing peak at 77.4% near 8.70 W output"></a>
-            <figcaption>Efficiency vs. output power &mdash; 77.4% peak, approaches the ~78.5% Class AB theoretical max near clip.</figcaption>
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%"></a>
+            <figcaption>Theoretical efficiency vs. output swing, with my tested swings marked. The 78.5% limit needs a full-rail swing.</figcaption>
           </figure>
           <figure class="result-fig result-fig--wide">
             <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp"></a>
-            <figcaption>Power budget at each drive level: dissipated as heat (red), delivered to the load (blue). The full bar is the supply draw.</figcaption>
+            <figcaption>Power budget at each drive level: dissipated as heat (red), delivered to the load (blue). The full bar is the supply draw. Load power assumes 8 Ω.</figcaption>
           </figure>
           <figure class="result-fig result-fig--wide">
             <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum"></a>
-            <figcaption>Calculated output transistor temperature &mdash; junction peaks at 31.9 °C at 14 Vpp, against a 125 °C safe limit.</figcaption>
+            <figcaption>Calculated output transistor temperature &mdash; junction peaks at 31.9 °C at 14 Vpp, against a 125 °C safe limit. Uses the same 8 Ω assumption.</figcaption>
           </figure>
           <figure class="result-fig">
             <img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor">
@@ -231,17 +232,22 @@
       <section class="proj-section">
         <span class="eyebrow">06 &middot; Gallery</span>
         <h2 class="proj-h2">Gallery</h2>
+        <!-- To add a photo, copy one <figure>. The viewer picks it up by itself. -->
         <div class="gallery">
           <figure class="shot">
-            <img src="img/amp-efficiency.png" alt="Efficiency vs output power curve">
-            <figcaption>Efficiency curve &mdash; 77.4% peak</figcaption>
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%" loading="lazy"></a>
+            <figcaption>Theoretical efficiency</figcaption>
           </figure>
           <figure class="shot">
-            <img src="img/amp-power-budget.png" alt="Power budget bar chart at each Vpp">
+            <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp" loading="lazy"></a>
             <figcaption>Power budget by drive level</figcaption>
           </figure>
           <figure class="shot">
-            <img src="img/amp-fft.png" alt="Oscilloscope FFT at 2.5 kHz">
+            <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum" loading="lazy"></a>
+            <figcaption>Calculated transistor temperature</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/amp-fft.png"><img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor" loading="lazy"></a>
             <figcaption>FFT &mdash; 2.5 kHz fundamental</figcaption>
           </figure>
         </div>

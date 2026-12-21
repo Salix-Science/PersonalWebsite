@@ -69,3 +69,96 @@
   });
 })();
 
+
+// ---- Gallery viewer: click a photo, then scroll, swipe or use the arrow keys ----
+// Works on any <div class="gallery"> whose photos are wrapped in <a href="full-size image">.
+// Without JavaScript the links simply open the image.
+(function(){
+  if(!window.HTMLDialogElement) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, cls, text){
+    var n = document.createElement(tag);
+    n.className = cls;
+    if(text) n.textContent = text;
+    return n;
+  }
+  function button(cls, label, text){
+    var b = el('button', cls, text);
+    b.type = 'button';
+    b.setAttribute('aria-label', label);
+    return b;
+  }
+  document.querySelectorAll('.gallery').forEach(function(gallery){
+    var links = Array.prototype.slice.call(gallery.querySelectorAll('.shot > a'));
+    if(!links.length) return;
+    var box = el('dialog', 'viewer'), bar = el('div', 'viewer-bar'), track = el('div', 'viewer-track');
+    var count = el('p', 'viewer-count');
+    var prev = button('viewer-btn', 'Previous photo', '\u2190');
+    var next = button('viewer-btn', 'Next photo', '\u2192');
+    var close = button('viewer-btn', 'Close photos', '\u2715');
+    var now = 0;
+    box.setAttribute('aria-label', 'Photo viewer');
+    count.setAttribute('aria-live', 'polite');
+    track.tabIndex = 0;
+    track.setAttribute('role', 'group');
+    track.setAttribute('aria-label', 'Photos');
+
+    links.forEach(function(a){
+      var slide = el('figure', 'viewer-slide'), img = document.createElement('img');
+      var caption = a.parentNode.querySelector('figcaption');
+      img.src = a.href;
+      img.alt = a.querySelector('img').alt;
+      img.loading = 'lazy';
+      slide.appendChild(img);
+      slide.appendChild(el('figcaption', '', caption ? caption.textContent : ''));
+      track.appendChild(slide);
+    });
+    [count, prev, next, close].forEach(function(n){ bar.appendChild(n); });
+    box.appendChild(bar);
+    box.appendChild(track);
+    document.body.appendChild(box);
+
+    function mark(i){
+      now = i;
+      var text = 'Photo ' + (i + 1) + ' of ' + links.length;
+      if(count.textContent !== text) count.textContent = text;
+      prev.setAttribute('aria-disabled', String(i === 0));
+      next.setAttribute('aria-disabled', String(i === links.length - 1));
+    }
+    function go(i, jump){
+      i = Math.max(0, Math.min(links.length - 1, i));
+      mark(i);
+      track.scrollTo({ left: i * track.clientWidth, behavior: jump || reduce ? 'instant' : 'smooth' });
+    }
+    // Read the position once scrolling settles, so quick key presses are not undone mid-slide
+    var settle;
+    track.addEventListener('scroll', function(){
+      clearTimeout(settle);
+      settle = setTimeout(function(){
+        if(box.open && track.clientWidth) mark(Math.round(track.scrollLeft / track.clientWidth));
+      }, 120);
+    }, { passive: true });
+    window.addEventListener('resize', function(){ if(box.open) go(now, true); });
+
+    links.forEach(function(a, i){
+      a.addEventListener('click', function(e){
+        if(e.ctrlKey || e.metaKey || e.shiftKey) return;   // still allow "open in new tab"
+        e.preventDefault();
+        box.showModal();
+        document.documentElement.classList.add('viewer-open');
+        go(i, true);
+      });
+    });
+    prev.addEventListener('click', function(){ go(now - 1); });
+    next.addEventListener('click', function(){ go(now + 1); });
+    close.addEventListener('click', function(){ box.close(); });
+    box.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowLeft'){ e.preventDefault(); go(now - 1); }
+      if(e.key === 'ArrowRight'){ e.preventDefault(); go(now + 1); }
+    });
+    box.addEventListener('close', function(){
+      document.documentElement.classList.remove('viewer-open');
+      links[now].focus();
+    });
+  });
+})();
