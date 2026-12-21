@@ -70,8 +70,9 @@
 })();
 
 
-// ---- Gallery viewer: click a photo, then scroll, swipe or use the arrow keys ----
-// Works on any <div class="gallery"> whose photos are wrapped in <a href="full-size image">.
+// ---- Photo viewer: opens on the same page; arrows loop, or scroll, swipe or use the arrow keys ----
+// Works on any <div class="gallery"> or <div class="results-grid"> whose photos are wrapped in
+// <a href="full-size image">. The caption shown is each photo's <figcaption>.
 // Without JavaScript the links simply open the image.
 (function(){
   if(!window.HTMLDialogElement) return;
@@ -88,13 +89,13 @@
     b.setAttribute('aria-label', label);
     return b;
   }
-  document.querySelectorAll('.gallery').forEach(function(gallery){
-    var links = Array.prototype.slice.call(gallery.querySelectorAll('.shot > a'));
+  document.querySelectorAll('.gallery, .results-grid').forEach(function(gallery){
+    var links = Array.prototype.slice.call(gallery.querySelectorAll('figure > a'));
     if(!links.length) return;
     var box = el('dialog', 'viewer'), bar = el('div', 'viewer-bar'), track = el('div', 'viewer-track');
     var count = el('p', 'viewer-count');
-    var prev = button('viewer-btn', 'Previous photo', '\u2190');
-    var next = button('viewer-btn', 'Next photo', '\u2192');
+    var prev = button('viewer-btn viewer-arrow viewer-prev', 'Previous photo', '\u2190');
+    var next = button('viewer-btn viewer-arrow viewer-next', 'Next photo', '\u2192');
     var close = button('viewer-btn', 'Close photos', '\u2715');
     var now = 0;
     box.setAttribute('aria-label', 'Photo viewer');
@@ -110,23 +111,22 @@
       img.alt = a.querySelector('img').alt;
       img.loading = 'lazy';
       slide.appendChild(img);
-      slide.appendChild(el('figcaption', '', caption ? caption.textContent : ''));
+      if(caption) slide.appendChild(caption.cloneNode(true));   // keeps links, bold and subscripts
       track.appendChild(slide);
     });
-    [count, prev, next, close].forEach(function(n){ bar.appendChild(n); });
-    box.appendChild(bar);
-    box.appendChild(track);
+    if(links.length < 2) prev.hidden = next.hidden = true;
+    bar.appendChild(count);
+    bar.appendChild(close);
+    [bar, prev, track, next].forEach(function(n){ box.appendChild(n); });
     document.body.appendChild(box);
 
     function mark(i){
       now = i;
       var text = 'Photo ' + (i + 1) + ' of ' + links.length;
       if(count.textContent !== text) count.textContent = text;
-      prev.setAttribute('aria-disabled', String(i === 0));
-      next.setAttribute('aria-disabled', String(i === links.length - 1));
     }
     function go(i, jump){
-      i = Math.max(0, Math.min(links.length - 1, i));
+      if(i < 0 || i >= links.length){ i = (i + links.length) % links.length; jump = true; }   // loop around
       mark(i);
       track.scrollTo({ left: i * track.clientWidth, behavior: jump || reduce ? 'instant' : 'smooth' });
     }
