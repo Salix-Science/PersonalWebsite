@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIY Oscilloscope — Willow</title>
+<meta name="description" content="A DIY oscilloscope built around the dsPIC33AK32MC102">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<!--
+  HOW TO UPDATE THIS PAGE
+  * Overview is live now. The other sections are hidden inside comments so visitors never see blanks.
+  * To publish a section: write it, then delete the "HIDDEN" line above it and the "END HIDDEN" line below it.
+  * New paragraph: <p>Your words.</p>
+  * Photos: put the file in img/ first, then use the Gallery section. Captions go between <figcaption> and </figcaption>.
+  * The short blurb on the home page is in index.html, under "On the bench".
+-->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--wip">In progress</span>
+      <span class="proj-kicker">Hardware &middot; test equipment</span>
+    </div>
+    <h1 class="proj-title">DIY Oscilloscope</h1>
+    <p class="proj-spec">dsPIC33AK32MC102 &middot; 12-bit &middot; mid-bandwidth</p>
+    <div class="chips"><span class="chip">analog</span><span class="chip">embedded</span><span class="chip">measurement</span></div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <section class="proj-section">
+        <span class="eyebrow">01 &middot; Overview</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>I'm building an oscilloscope around Microchip's dsPIC33AK32MC102. The goal is a level above hobby grade.</p>
+        <p>The big decision so far was how to digitize the signal. I could have used an FPGA with a separate high-speed ADC and chased bandwidth. I chose precision at mid bandwidth, with the dsPIC doing the digitizing itself.</p>
+      </section>
+
+      <!-- HIDDEN: delete this line to publish
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; How it works</span>
+        <h2 class="proj-h2">How it works / the build</h2>
+        <p>Front end, trigger, sampling, display. What does the signal pass through, and why those parts?</p>
+      </section>
+      END HIDDEN: delete this line too -->
+
+      <!-- HIDDEN: delete this line to publish
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Results</span>
+        <h2 class="proj-h2">Results &amp; measurements</h2>
+        <p>Measured bandwidth, noise floor, sample rate, and how it compares to a bench scope.</p>
+      </section>
+      END HIDDEN: delete this line too -->
+
+      <!-- HIDDEN: delete this line to publish
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Notes</span>
+        <h2 class="proj-h2">Challenges &amp; what's next</h2>
+        <p>What broke, what you learned, what comes next.</p>
+      </section>
+      END HIDDEN: delete this line too -->
+
+      <!-- HIDDEN: delete this line to publish
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Gallery</span>
+        <h2 class="proj-h2">Gallery</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
+            <figcaption>CAPTION</figcaption>
+          </figure>
+        </div>
+      </section>
+      END HIDDEN: delete this line too -->
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
+      <div class="meta-row"><span class="meta-k">Digitizer</span><span class="meta-v">dsPIC33AK32MC102, on-chip ADC</span></div>
+      <div class="meta-row"><span class="meta-k">Resolution</span><span class="meta-v">12-bit</span></div>
+      <div class="meta-row"><span class="meta-k">Goal</span><span class="meta-v">A level above hobby grade</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://www.microchip.com/en-us/product/dspic33ak32mc102">dsPIC33AK32MC102</a></span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="project-class-ab-amplifier.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Class AB Amplifier</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+    <div style="margin-top:16px"><span class="badge">Work like you're running out of time.</span></div>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=2"></script>
+</body>
+</html>
