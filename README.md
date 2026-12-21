@@ -1,0 +1,29 @@
+# willowpichardo.com
+
+My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and a little JavaScript, hosted on GitHub Pages. No build step.
+
+## What goes where
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Home page: a plain list of everything |
+| `about.html` | Full bio |
+| `project-*.html` | Project write-ups |
+| `writing-*.html` | Poems, stories, essays, lab reports |
+| `styles.css`, `app.js` | Styles, plus the theme switch and contact form |
+| `img/`, `fonts/` | Pictures, video and self-hosted fonts |
+| `_drafts/` | Unfinished pages. GitHub Pages does not publish this folder |
+| `SiO2Report.pdf`, the `.pptx`, `OxideThickness.py` | Downloads, kept at the top level so existing links still work |
+| `CNAME` | Custom domain. Do not delete |
+
+## Publish a draft
+
+1. Fill in every placeholder in the page.
+2. Move it from `_drafts/` to the top level. Its links only work from there.
+3. Add an `<li>` for it in `index.html`. Newest goes first.
+
+## Before adding a video
+
+Phone videos can carry GPS coordinates. Convert to MP4 and strip the metadata:
+
+    ffmpeg -i clip.mov -map 0:v:0 -map 0:a:0? -map_metadata -1 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart img/clip.mp4

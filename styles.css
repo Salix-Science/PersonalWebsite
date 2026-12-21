@@ -1,12 +1,12 @@
 /* ===== self-hosted fonts (no third-party requests) ===== */
 @font-face{font-family:'Archivo Black';font-style:normal;font-weight:400;font-display:swap;
-  src:url('ArchivoBlack-Regular.woff2') format('woff2');}
+  src:url('fonts/ArchivoBlack-Regular.woff2') format('woff2');}
 @font-face{font-family:'Space Mono';font-style:normal;font-weight:400;font-display:swap;
-  src:url('SpaceMono-Regular.woff2') format('woff2');}
+  src:url('fonts/SpaceMono-Regular.woff2') format('woff2');}
 @font-face{font-family:'Space Mono';font-style:normal;font-weight:700;font-display:swap;
-  src:url('SpaceMono-Bold.woff2') format('woff2');}
+  src:url('fonts/SpaceMono-Bold.woff2') format('woff2');}
 @font-face{font-family:'Space Mono';font-style:italic;font-weight:400;font-display:swap;
-  src:url('SpaceMono-Italic.woff2') format('woff2');}
+  src:url('fonts/SpaceMono-Italic.woff2') format('woff2');}
 
   :root{
     color-scheme:light;
@@ -436,3 +436,5 @@
 .homefoot{max-width:760px;margin-top:56px;padding-top:20px;padding-bottom:48px;border-top:4px solid var(--ink)}
 @media(max-width:680px){.home h2{font-size:1.6rem}.nav{align-items:flex-start;padding:8px 14px}}
 .proj-fig img{display:block;max-width:100%;height:auto;margin:0 auto}
+.counter{margin-top:12px;color:var(--muted)}
+.counter img{display:inline-block;vertical-align:middle}
