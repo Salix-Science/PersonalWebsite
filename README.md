@@ -22,6 +22,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 
 The thickness software lives in [FilmThickness](https://github.com/Salix-Science/FilmThickness). `OxideThickness.py` here is the older version; no page links to it now.
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The bone in the browser tab |
+| `code/` | Code that project pages offer for download |
 | `CNAME` | Custom domain. Do not delete |
 
 ## Publish a draft

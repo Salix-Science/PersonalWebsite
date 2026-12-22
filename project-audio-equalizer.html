@@ -112,6 +112,11 @@
   .listen{margin:0 0 16px}
   .listen figcaption{font-weight:700;margin-bottom:.35em}
   .listen audio{width:100%;display:block}
+  .code-details summary{display:inline-flex;align-items:center;min-height:44px;padding:0 1.2em;cursor:pointer;font-weight:700;border:2px solid var(--ink);background:var(--scrap)}
+  .proj-section .code-view{margin-top:14px;padding:16px;overflow-x:auto;background:#171411;color:#f1ede2;font-size:.88rem;line-height:1.55}
+  .proj-section .code-view code{font-size:inherit;overflow-wrap:normal;white-space:pre}
+  .code-view .cm{color:#9ccf8a}
+  .code-view .st{color:#f5c518}
 </style>
 </head>
 <body>
@@ -300,7 +305,103 @@
       </section>
 
       <section class="proj-section">
-        <span class="eyebrow">05 &middot; Notes</span>
+        <span class="eyebrow">05 &middot; Code</span>
+        <h2 class="proj-h2">The MATLAB code</h2>
+        <p>The full script, set to a flat EQ and white noise. Change the four gains near the top to try your own mix. It needs the Signal Processing Toolbox.</p>
+        <p><a href="code/Project3101_Pichardo.m" download>Download Project3101_Pichardo.m</a></p>
+        <details class="code-details">
+          <summary>Show the code</summary>
+          <pre class="code-view" tabindex="0" role="region" aria-label="MATLAB code"><code>close all; clc;
+fs = 44100; <span class="cm">%Sampling rate</span>
+rng(0); <span class="cm">%Makes the white noise the same for all my trials</span>
+x = randn(44100*10, 1); <span class="cm">%white noise generator. Replaced with x = load('ProjectData4.mat'); signal = x.X; for music</span>
+signal = x;
+<span class="cm">%%</span>
+<span class="cm">%You can change the gains here.</span>
+GLP = 0; <span class="cm">%Bass1 Gain (dB)</span>
+GBP1 = 0; <span class="cm">%Bass 2 Gain (dB)</span>
+GBP2 = 0; <span class="cm">%Midrange Gain (dB)</span>
+GHP = 0;  <span class="cm">%Treble Gain (dB)</span>
+<span class="cm">%%</span>
+<span class="cm">%Lowpass</span>
+Wp_LP = 100; Ws_LP = 200;
+Rp_LP = 3; Rs_LP = 30;
+[n_LP, Wn_LP] = cheb1ord(Wp_LP/(fs/2), Ws_LP/(fs/2), Rp_LP, Rs_LP);
+[b_LP,a_LP] = cheby1(n_LP,Rp_LP,Wn_LP);
+
+lowpassOut=filter(b_LP,a_LP,signal);
+
+<span class="cm">%I used these console printouts in order to debug. It helped me catch</span>
+<span class="cm">%issues with forgetting to update variables. It also looks cool.</span>
+fprintf(<span class="st">'Lowpass Filter\n'</span>);
+fprintf(<span class="st">'Wp = %d Hz    Ws = %d Hz\nRp = %d dB     Rs = %d dB\n'</span>, Wp_LP, Ws_LP, Rp_LP, Rs_LP);
+fprintf(<span class="st">'Order required: %d\n\n'</span>, n_LP);
+
+<span class="cm">%%</span>
+<span class="cm">%Bandpass 1</span>
+Wp_BP1 = [75 250]; Ws_BP1 = [50 300];
+Rp_BP1 = 3; Rs_BP1 = 20;
+[n_BP1, Wn_BP1] = cheb1ord(Wp_BP1/(fs/2), Ws_BP1/(fs/2), Rp_BP1, Rs_BP1);
+fprintf(<span class="st">'Bandpass Filter 1\n'</span>);
+fprintf(<span class="st">'Wp = %d-%d Hz     Ws = %d-%d Hz\nRp = %d dB     Rs = %d dB\n'</span>, Wp_BP1(1), Wp_BP1(2), Ws_BP1(1), Ws_BP1(2), Rp_BP1, Rs_BP1);
+fprintf(<span class="st">'Order required: %d\n\n'</span>, 2*n_BP1);
+
+<span class="cm">%I couldn't use filter() for this because one of the poles landed outside</span>
+<span class="cm">%the unit circle, likely due to just the computational rounding. So I</span>
+<span class="cm">%looked up how to use SOS instead.</span>
+[z, p, k] = cheby1(n_BP1, Rp_BP1, Wn_BP1);
+sos_BP1 = zp2sos(z, p, k);
+bandpass1Out=sosfilt(sos_BP1, signal);
+
+<span class="cm">%%</span>
+<span class="cm">%Bandpass 2</span>
+Wp_BP2 = [250 1500]; Ws_BP2 = [200 2000];
+Rp_BP2 = 3; Rs_BP2 = 20;
+[n_BP2, Wn_BP2] = cheb1ord(Wp_BP2/(fs/2), Ws_BP2/(fs/2), Rp_BP2, Rs_BP2);
+[b_BP2,a_BP2] = cheby1(n_BP2,Rp_BP2,Wn_BP2);
+fprintf(<span class="st">'Bandpass Filter 2\n'</span>);
+fprintf(<span class="st">'Wp = %d-%d Hz     Ws = %d-%d Hz\nRp = %d dB     Rs = %d dB\n'</span>, Wp_BP2(1),Wp_BP2(2), Ws_BP2(1), Ws_BP2(2), Rp_BP2, Rs_BP2);
+fprintf(<span class="st">'Order required: %d\n\n'</span>, 2*n_BP2);
+bandpass2Out=filter(b_BP2,a_BP2,signal);
+
+<span class="cm">%%</span>
+<span class="cm">%Highpass</span>
+Wp_HP = 1500; Ws_HP = 1000;
+Rp_HP = 3; Rs_HP = 30;
+[n_HP, Wn_HP] = cheb1ord(Wp_HP/(fs/2), Ws_HP/(fs/2), Rp_HP, Rs_HP);
+[b_HP,a_HP] = cheby1(n_HP,Rp_HP,Wn_HP, <span class="st">'high'</span>);
+
+highpassOut=filter(b_HP,a_HP,signal);
+fprintf(<span class="st">'Highpass Filter\n'</span>);
+fprintf(<span class="st">'Wp = %d Hz    Ws = %d Hz\nRp = %d dB     Rs = %d dB\n'</span>, Wp_HP, Ws_HP, Rp_HP, Rs_HP);
+fprintf(<span class="st">'Order required: %d\n\n'</span>, n_HP);
+
+
+<span class="cm">%%</span>
+<span class="cm">%Figures of the frequency responses of the filters. The freqz() command I</span>
+<span class="cm">%learned in the examples from the MATLAB Help Center for cheb1ord()</span>
+figure; freqz(b_LP, a_LP, 11000, fs);
+figure; freqz(sos_BP1, 11000, fs);
+figure; freqz(b_BP2, a_BP2, 11000, fs);
+figure; freqz(b_HP, a_HP, 11000, fs);
+
+<span class="cm">%%</span>
+final = (10^(GLP/20) * lowpassOut) + (10^(GBP1/20) * bandpass1Out) + (10^(GBP2 /20) * bandpass2Out) + (10^(GHP/20) * highpassOut);
+[Pin,  f] = pwelch(mean(signal,2), 8192, [], [], fs); <span class="cm">%Averaged to make stereo mono</span>
+[Pout, ~] = pwelch(mean(final,2),  8192, [], [], fs); <span class="cm">%Averaged to make stereo mono</span>
+figure; plot(f, 10*log10(Pin), f, 10*log10(Pout)); legend(<span class="st">'Input'</span>,<span class="st">'Output'</span>); grid on; xlim([20 fs/2]); xlabel(<span class="st">'Frequency (Hz)'</span>); ylabel(<span class="st">'Power Spectral Density (dB/Hz)'</span>);
+title(<span class="st">'White Noise: Flat-EQ'</span>); set(gca,<span class="st">'XScale'</span>,<span class="st">'log'</span>) <span class="cm">%PSD plot</span>
+idx = round(size(signal,1)/2) + (1:round(0.03*fs)); <span class="cm">%sets the time for 30ms in the middle of the track</span>
+t = (idx - 1) / fs;  
+figure; plot(t,mean(signal(idx,:), 2), t,mean(final(idx,:), 2)); legend(<span class="st">'Input'</span>,<span class="st">'Output'</span>); grid on; xlabel(<span class="st">'Time (s)'</span>); ylabel(<span class="st">'Amplitude'</span>);
+title(<span class="st">'White Noise: Flat-EQ'</span>); axis tight; <span class="cm">%Amplitude plot of 30ms from the middle of the audio</span>
+
+audiowrite(<span class="st">'EQ0WhiteNoise_Pichardo.wav'</span>,final/max(abs(final)),fs,<span class="st">'BitsPerSample'</span>,16); <span class="cm">%Wav file generation with normalized audio</span></code></pre>
+        </details>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">06 &middot; Notes</span>
         <h2 class="proj-h2">What I learned &amp; what's next</h2>
         <p>At first, I genuinely didn’t want to do this project, but I quickly came to appreciate MATLAB as a tool particularly for audio manipulation. I am thankful to have done this, and it gives me a lot more insight into what equalizers are doing. I think in the future I’d like to see how MATLAB can be used to model filtering circuits.</p>
       </section>
@@ -315,6 +416,7 @@
       <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">MATLAB</span></div>
       <div class="meta-row"><span class="meta-k">Filters</span><span class="meta-v">4, 8, 8 and 5th order Chebyshev Type 1</span></div>
       <div class="meta-row"><span class="meta-k">Tested on</span><span class="meta-v">Music and white noise</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="code/Project3101_Pichardo.m" download>MATLAB code</a></span></div>
     </aside>
   </div>
 
