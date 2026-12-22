@@ -609,7 +609,7 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
   --pink:#8fbbe6;--pink-text:#8fbbe6;--on-pink:#000;
   --red:#c3cbd4;--line:#66707b;--muted:#aeb7c1;--muted-strong:#ccd3da;--nav-bg:#14181d;
 }
-[data-site="professional"] .banners,
+[data-site="professional"] :is(.banners-left,.banners-bottom,.banners-right > :not(.retro-trans-banner)),
 [data-site="professional"] .radio,
 [data-site="professional"] .visitors,
 [data-site="professional"] .badge,
@@ -631,3 +631,9 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
 [data-site="professional"] svg [stroke="#e92a7c"]{stroke:var(--pink)}
 [data-site="professional"] svg [fill="#e92a7c"]{fill:var(--pink)}
 [data-site="professional"] svg text{font-family:var(--mono)}
+.version-link{margin-top:16px}
+/* the trans rights banner stays in both versions; here it is a plain sign on the flag */
+[data-site="professional"] .retro-trans-banner{padding:16px;border:1px solid var(--line);box-shadow:none;font-family:var(--mono);
+  background:linear-gradient(to bottom,#5BCEFA 0 20%,#F5A9B8 20% 40%,#FFF 40% 60%,#F5A9B8 60% 80%,#5BCEFA 80% 100%)}
+[data-site="professional"] .retro-trans-banner .terminal-box{background:#fff;color:#1c2430;border:0;padding:8px 12px;font-weight:600;letter-spacing:0;text-transform:none}
+[data-site="professional"] .retro-trans-banner .blink{display:none}

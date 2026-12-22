@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<!-- PROFESSIONAL COPY. The personal one is project-sio2-thickness.html. They are separate: a change here does not change that page. -->
+<html lang="en" data-copy="professional">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiO₂ Thickness Measurement — Willow</title>
+<meta name="description" content="SiO₂ Thickness Measurement: OceanOptics HR2000+ · thin-film interference · Python">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+  /* ── lightbox ── */
+  .lb-trigger { cursor: zoom-in; }
+
+  #lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(23,20,17,.92);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 16px; padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .22s ease;
+  }
+  #lightbox.open { opacity: 1; pointer-events: auto; }
+
+  #lb-img {
+    max-width: min(92vw, 1100px);
+    max-height: 80vh;
+    width: auto; height: auto;
+    object-fit: contain;
+    border: 2px solid var(--ink);
+    box-shadow: 8px 10px 0 var(--pink);
+    transform: scale(.94);
+    transition: transform .25s ease;
+  }
+  #lightbox.open #lb-img { transform: scale(1); }
+
+  #lb-caption {
+    font-family: var(--mono);
+    font-size: .82rem;
+    color: var(--ink);
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    padding: .55em 1em;
+    max-width: min(92vw, 680px);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  #lb-close {
+    position: fixed; top: 16px; right: 18px;
+    font-family: var(--mono); font-size: 1rem; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    background: var(--pink); color: var(--scrap);
+    border: 2px solid var(--ink);
+    padding: .4em .8em; cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .1s, box-shadow .1s;
+  }
+  #lb-close:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--ink); }
+  #lb-close:focus-visible { outline: 3px solid var(--paper); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html?site=professional">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html?site=professional#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--ship">Complete</span>
+      <span class="proj-kicker">Research &middot; Semiconductor Fabrication</span>
+    </div>
+    <h1 class="proj-title">SiO&#x2082; Thickness Measurement</h1>
+    <p class="proj-spec">OceanOptics HR2000+ &middot; thin-film interference &middot; Python &middot; least-squares optimization</p>
+    <div class="chips">
+      <span class="chip">python</span>
+      <span class="chip">spectroscopy</span>
+      <span class="chip">semiconductor</span>
+    </div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <figure class="proj-fig">
+        <img src="img/sio2-lab-setup.jpg" alt="The full measurement rig: Mitutoyo microscope with blue OceanOptics HR2000+ fiber cable routing into the eyepiece tube, gold wafer stage below the objective, and DCM motorized stage to the right." style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center top;">
+        <figcaption>The setup: Mitutoyo microscope with the OceanOptics HR2000+ fiber (blue cable) routed into the eyepiece tube. The tungsten halogen source is connected through a waveguide to the microscope; reflected light travels back up into the spectrometer.</figcaption>
+      </figure>
+
+      <section class="proj-section">
+        <span class="eyebrow">01 &middot; Overview</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>
+          When a Silicon wafer grows an oxide layer it picks up a visible color. This thin-film interference can be seen in more common things like soap bubbles. The color for Silicon Oxide however, encodes its thickness. I built a Python tool to decode it by measuring the reflectance spectrum using an OceanOptics HR2000+ and get back a SiO&#x2082; thickness in nanometers.
+        </p>
+        <p>
+          This is used in Prof. Gokirmak's semiconductor fabrication lab to ensure proper characterization of wafers. Oxide thickness governs dielectric characteristics, anti-contamination, masking capability, and isolation potential. Being able to measure it with any physical contact on a nanometer-scale film is essentially impossible without damaging the structure. This is an optical, non destructive means of measuring the wafer with high accuracy.
+        </p>
+        <p>
+          The tool targets thin films in the 1–200 nm range, where the oxide is too thin to produce repeating interference fringes. That rules out the Fast Fourier Transform approach used for thicker films. Instead, thickness is extracted by fitting a Fresnel reflection model to the absolute reflectance measurements using bounded least-squares optimization.
+        </p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; How it works</span>
+        <h2 class="proj-h2">How it works / the build</h2>
+
+        <p>
+          <strong>The Optical Fiber.</strong> The coupled fiber sits in a specialized 3D-printed mount that positions it in the center of a microscope eyepiece tube. A tungsten halogen source illuminates the sample and the HR2000+ captures the reflected spectrum to within 0.2 nm resolution.
+        </p>
+
+        <p>
+          <strong>Getting clean reflectance.</strong> Raw intensity from the spectrometer is contaminated by a wavelength-dependent coefficient S(&#955;) derived from the fiber coupling, lamp spectral shape, and ambient light. It can't be characterized directly, so instead you take a reference measurement off bare silicon with the exact same setup, and it divides out:
+        </p>
+
+        <p style="font-family:var(--mono);font-size:.88rem;background:var(--scrap);border:2px solid var(--ink);padding:14px 16px;display:inline-block;max-width:100%;margin-bottom:1em;line-height:1.9;">
+          I<sub>sample</sub> = S(&#955;) &times; R<sub>sample</sub><br>
+          I<sub>Si</sub>&nbsp;&nbsp;&nbsp;&nbsp; = S(&#955;) &times; R<sub>Si</sub><br>
+          I<sub>sample</sub> / I<sub>Si</sub> = R<sub>sample</sub> / R<sub>Si</sub><br>
+          (R<sub>sample</sub> / R<sub>Si</sub>) &times; R<sub>Si</sub> = R<sub>sample</sub>
+        </p>
+
+        <p>
+          <strong>Dark measurements.</strong> These are taken with a silicon wafer at a 45 degree angle under the light to reflect away all incident light and ideally expose sources of light leakage in. These are subtracted from both sample and reference first, like zeroing a scale before weighing. Skipping this step can lead to nanometers of error.
+        </p>
+
+        <p>
+          <strong>The Fresnel model.</strong> The SiO&#x2082; can be treated as a thin film on a "semi-infinite" silicon substrate. Silicon's high absorption means light never reaches the back face, so only two interfaces matter: air–oxide and oxide–silicon. Summing the partial reflections with Fresnel equations gives the total amplitude reflectance coefficient r<sub>total</sub>, which depends only on known wavelength &#955; and unknown oxide thickness d:
+        </p>
+
+        <p style="font-family:var(--mono);font-size:.88rem;background:var(--scrap);border:2px solid var(--ink);padding:14px 16px;display:inline-block;max-width:100%;margin-bottom:1em;line-height:1.9;">
+          r<sub>total</sub> = (r<sub>12</sub> + r<sub>23</sub> e<sup>i2&#948;</sup>) / (1 + r<sub>12</sub>r<sub>23</sub> e<sup>i2&#948;</sup>)<br>
+          &#948; = 2&#960; n<sub>2</sub>(&#955;) d / &#955; &nbsp;&nbsp;<span style="opacity:.6;">// phase round-trip through the film</span><br>
+          Power Reflectance = |r<sub>total</sub>|<sup>2</sup>
+        </p>
+
+        <figure class="proj-fig" style="margin-bottom:1.4em;">
+          <img src="img/sio2-fresnel-derivation.png" alt="Handwritten derivation of the Fresnel thin-film model showing beam splitting at two interfaces, the geometric series sum for r_total, and the final closed-form expression." style="display:block;width:100%;height:auto;max-height:380px;object-fit:contain;">
+          <figcaption>Working out r<sub>total</sub> by hand. Total sum of partial reflections Beam 1, Beam 2… as a geometric series, then collapsing to the closed form used in the optimizer.</figcaption>
+        </figure>
+
+        <p>
+          <strong>Wavelength-dependent indices.</strong> SiO&#x2082;'s index uses the Sellmeier equation with well-documented coefficients. Silicon's complex index (real + imaginary, accounting for absorption) is trickier so I inserted 400 data points each for the real and imaginary components and fit a linear interpolation across the visible range. It's close enough for the application, and much simpler than a full dispersion model.
+        </p>
+
+        <p>
+          <strong>Optimization.</strong> The program runs the model at every wavelength in the measured spectrum and finds the value of d that minimizes error using <code>scipy.optimize.minimize_scalar</code> with <code>method='bounded'</code>. The bounds (currently 1–300 nm) prevent the optimizer from converging on a mirrored fringe cycle that would give the same reflectance curve at the wrong thickness.
+        </p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Results</span>
+        <h2 class="proj-h2">Results &amp; measurements</h2>
+        <p>
+          The strongest result is a wafer found in the lab labeled as ~100 nm with unknown fabrication history. Without dark subtraction: <strong>96.70 nm, RMSE 0.0356.</strong> After dark subtraction: <strong>90.36 nm, RMSE 0.0097.</strong> The fit is visibly cleaner with the vertical offset removed.
+        </p>
+        <p>
+          The noise is structural. Between the short integration time due to oversaturating the spectrometer, as well as the spectrometer possibly having a steep falloff range for wavelengths 450nm or less (according to Ocean Optics' website), it is possible I may need to truncate that data to promote accuracy.
+        </p>
+        <p>
+          The model currently returns no result outside the 1–300 nm bounds — it fails explicitly, flagging that it isn't prepared to handle thick films. The FFT coarse-ranging planned for the next version will relax this constraint.
+        </p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Notes</span>
+        <h2 class="proj-h2">Challenges &amp; what's next</h2>
+        <p>
+          The fixed optimization bounds are the main limitation. SiO&#x2082; reflectance curves repeat at fringe multiples, so the optimizer can converge confidently on the wrong alias if the bounds don't already bracket the true thickness. The solution is a coarse FFT pass first: use the frequency-domain fringe spacing to identify which ~100 nm window the thickness falls in, then let the Fresnel model refine to single-digit nanometers within that window.
+        </p>
+        <p>
+          The thin-film model also breaks for thicker oxides as once fringes become dense enough to resolve the FFT is actually the better primary tool anyway, and the two methods should hand off automatically. The current code handles neither case gracefully.
+        </p>
+        <p>
+          Longer term: the model is material-agnostic. With the right index tables it could measure oxide on silver, or nitride stacks, or anything with a well-characterized refractive index. That's prospectively interesting once the thin-SiO&#x2082; case is fully validated.
+        </p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Gallery</span>
+        <h2 class="proj-h2">Gallery</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="img/sio2-lab-setup.jpg" alt="Mitutoyo microscope with OceanOptics HR2000+ fiber cable, gold wafer stage, and motorized positioning stage." style="display:block;width:100%;height:180px;object-fit:cover;object-position:center;">
+            <figcaption>The measurement rig — Mitutoyo scope, HR2000+ (blue fiber), and knobs that move the scope for repositioning between spots.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/sio2-gui-single-frame.png" alt="GUI output showing measured (blue noisy) vs fitted model (red dashed) reflectance. Single frame result: 96.70 nm, RMSE 0.0356." style="display:block;width:100%;height:180px;object-fit:cover;object-position:top;">
+            <figcaption>Single-frame result — 96.70 nm, RMSE 0.0356. UV noise from the 50 ms integration pulls the measured curve above the model at short wavelengths.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="img/sio2-gui-averaged.png" alt="Same GUI after averaging multiple acquisitions. Measured curve is visibly smoother and sits much closer to the fitted model. Result: 90.36 nm, RMSE 0.0097." style="display:block;width:100%;height:180px;object-fit:cover;object-position:top;">
+            <figcaption>After dark subtraction — 90.36 nm, RMSE 0.0097. The vertical offset is removed and the fit is much more appealing.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Complete</span></div>
+      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v">Summer 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v">Programmer &mdash; Graphic Artist</span></div>
+      <div class="meta-row"><span class="meta-k">Lab</span><span class="meta-v">Prof. Ali Gokirmak</span></div>
+      <div class="meta-row"><span class="meta-k">Instrument</span><span class="meta-v">OceanOptics HR2000+</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">Python &middot; Wide Spectrum Bulb</span></div>
+      <div class="meta-row"><span class="meta-k">Best result</span><span class="meta-v">90.36 nm &middot; RMSE 0.0097</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="SiO2Report.pdf">Report</a><span class="meta-v"><br><a href="https://github.com/Salix-Science/FilmThickness">Software on GitHub</a></span><br><span class="meta-v"><a href="SiO2 Thickness Presenation.pptx">Presentation</a></span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-prev" href="professional-class-ab-amplifier.html"><span class="pn-dir">&larr; Previous</span><span class="pn-title">Class AB Amplifier</span></a>
+    <a class="pn pn-next" href="writing-sio2-thickness.html"><span class="pn-dir">Lab report &rarr;</span><span class="pn-title">SiO₂ Lab Report</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <p class="version-link"><a href="project-sio2-thickness.html?site=personal">Personal version</a></p>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+
+<!-- ── lightbox overlay ── -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lb-close" aria-label="Close image viewer">&#x2715; Close</button>
+  <img id="lb-img" src="" alt="">
+  <p id="lb-caption"></p>
+</div>
+
+<script src="app.js"></script>
+<script>
+(function(){
+  var lb      = document.getElementById('lightbox');
+  var lbImg   = document.getElementById('lb-img');
+  var lbCap   = document.getElementById('lb-caption');
+  var lbClose = document.getElementById('lb-close');
+  var prevFocus = null;
+
+  function open(img) {
+    prevFocus = document.activeElement;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    // grab caption from the nearest <figcaption>
+    var fig = img.closest('figure');
+    var cap = fig ? fig.querySelector('figcaption') : null;
+    lbCap.innerHTML = cap ? cap.innerHTML : '';
+    lbCap.style.display = cap ? '' : 'none';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+    // wait for fade-out before clearing src so image doesn't snap away
+    setTimeout(function(){ lbImg.src = ''; }, 230);
+    if(prevFocus) prevFocus.focus();
+  }
+
+  // make every <img> inside a <figure> clickable
+  document.querySelectorAll('figure img').forEach(function(img){
+    img.classList.add('lb-trigger');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'View full size');
+    img.addEventListener('click', function(){ open(img); });
+    img.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(img); }
+    });
+  });
+
+  lbClose.addEventListener('click', close);
+
+  // click outside image = close
+  lb.addEventListener('click', function(e){
+    if(e.target === lb) close();
+  });
+
+  // Esc = close
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
+</script>
+</body>
+</html>
