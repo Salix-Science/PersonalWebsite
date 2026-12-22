@@ -598,6 +598,27 @@
 .mood-bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:32px;margin-top:10px;border-bottom:2px solid var(--ink)}
 .mood-bars span{width:7px;background:var(--line)}
 .mood-bars span:last-child{background:var(--pink)}
+/* click the meter for every mood */
+.mood{position:relative}
+.mood-open{margin-top:8px;min-height:32px;padding:0 4px;border:0;background:none;color:var(--pink-text);font:inherit;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.mood-open::after{content:"";position:absolute;inset:0}
+.mood:hover{border-color:var(--pink)}
+.mood-open:focus-visible{outline:none}
+.mood-open:focus-visible::after{outline:3px solid var(--pink);outline-offset:3px}
+.mood-log{width:min(560px,calc(100vw - 32px));max-height:min(80vh,720px);margin:auto;padding:0;border:2px solid var(--ink);background:var(--scrap);color:var(--ink);box-shadow:7px 8px 0 var(--shadow);overflow-y:auto}
+.mood-log::backdrop{background:rgba(0,0,0,.6)}
+.mood-log-in{padding:0 18px 18px}
+.mood-log-top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;background:var(--scrap);border-bottom:2px solid var(--ink)}
+.mood-log h2{font-family:var(--display);font-weight:400;font-size:1.4rem;line-height:1.1;text-transform:uppercase}
+.mood-log ol{list-style:none}
+.mood-log li{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.mood-log li:last-child{border-bottom:0}
+.ml-date{color:var(--muted);font-size:15px}
+.ml-n{text-align:right}
+.ml-bar{grid-column:1/-1;height:8px;border:1px solid var(--ink);background:var(--paper)}
+.ml-bar i{display:block;height:100%;background:var(--pink)}
+.ml-note{grid-column:1/-1;overflow-wrap:anywhere}
+.ml-note:empty{display:none}
 @media(prefers-reduced-motion:no-preference){.mood-needle{transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}}
 
 /* ============ PROFESSIONAL / PERSONAL (see site.js) ============ */
