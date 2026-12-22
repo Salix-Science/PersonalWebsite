@@ -45,6 +45,28 @@
     return e;
   }
 
+  // every mood, newest first
+  function history(all){
+    var d = document.createElement('dialog');
+    d.className = 'mood-log';
+    d.setAttribute('aria-labelledby', 'mood-log-title');
+    d.innerHTML = '<div class="mood-log-in"><div class="mood-log-top"><h2 id="mood-log-title">Every mood</h2><button type="button" class="viewer-btn" aria-label="Close">\u2715</button></div><ol></ol></div>';
+    var list = d.querySelector('ol');
+    all.forEach(function(m){
+      var li = document.createElement('li');
+      li.innerHTML = '<span class="ml-date"></span><b class="ml-n"></b><span class="ml-bar" aria-hidden="true"><i></i></span><span class="ml-note"></span>';
+      li.children[0].textContent = m.date ? day(m.date) : 'No date';
+      li.children[1].textContent = m.n + '/10';
+      li.querySelector('i').style.width = m.n * 10 + '%';
+      li.children[3].textContent = m.note;
+      list.appendChild(li);
+    });
+    d.querySelector('button').addEventListener('click', function(){ d.close(); });
+    d.addEventListener('click', function(e){ if(e.target === d) d.close(); });   // a click outside the box
+    document.body.appendChild(d);
+    return d;
+  }
+
   fetch('mood.txt', { cache: 'no-cache' }).then(function(r){ if(!r.ok) throw 0; return r.text(); }).then(function(t){
     var all = parse(t), now = all[0];
     if(!now) return;
@@ -63,6 +85,11 @@
         bars.appendChild(b);
       });
     }
+    // the button covers the whole meter, so a click anywhere opens the history
+    var open = add('button', 'mood-open', 'All moods'), log = history(all);
+    open.type = 'button';
+    open.setAttribute('aria-haspopup', 'dialog');
+    open.addEventListener('click', function(){ log.showModal(); });
     box.hidden = false;
     var needle = box.querySelector('.mood-needle');
     needle.getBoundingClientRect();               // start at zero, then swing
