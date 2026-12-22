@@ -627,7 +627,7 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
 [data-site="professional"] .nav{border-bottom:1px solid var(--line)}
 [data-site="professional"] :is(.home a,.homefoot a){text-decoration-thickness:1px}
 [data-site="professional"] :is(.bio-hero-inner,.lab,.fact,.stack-pill,.chip,.stamp,.modesel,.tl-dot){border-width:1px;border-style:solid;border-color:var(--line)}
-[data-site="professional"] .bio-portrait img{filter:grayscale(1);border-width:1px}
+[data-site="professional"] .bio-portrait img{border-width:1px}
 [data-site="professional"] svg [stroke="#e92a7c"]{stroke:var(--pink)}
 [data-site="professional"] svg [fill="#e92a7c"]{fill:var(--pink)}
 [data-site="professional"] svg text{font-family:var(--mono)}
