@@ -539,6 +539,7 @@
 .banners .side-photo a{display:block;cursor:zoom-in}
 .banners .side-photo img{image-rendering:auto;border:2px solid var(--ink);box-sizing:border-box}
 .banners .sticker-photo img{border:0}
+.banners .book img{border:2px solid var(--ink);box-sizing:border-box}
 /* two per row on phones */
 @media(max-width:1159px){.banners>[data-viewer]{width:calc(50% - 8px);max-width:160px}}
 .banners .side-figure{margin:0;width:160px}
