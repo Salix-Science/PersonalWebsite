@@ -535,6 +535,9 @@
 .banners .side-photo{margin:0}
 .banners .side-photo a{display:block;cursor:zoom-in}
 .banners .side-photo img{image-rendering:auto;border:2px solid var(--ink);box-sizing:border-box}
+.banners .sticker-photo img{border:0}
+/* two per row on phones */
+@media(max-width:1159px){.banners>[data-viewer]{width:calc(50% - 8px);max-width:160px}}
 .banners .side-figure{margin:0;width:160px}
 .banners .side-figure figcaption{margin-top:10px;font-size:15px;line-height:1.35;text-align:center;color:var(--ink)}
 .banners .side-graph{width:160px;box-sizing:border-box;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shadow)}
