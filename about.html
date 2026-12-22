@@ -14,7 +14,8 @@
     }catch(e){document.documentElement.setAttribute('data-theme','light');}
   })();
 </script>
-<link rel="stylesheet" href="styles.css">
+<script src="site.js"></script>
+<link rel="stylesheet" href="styles.css?v=13">
 <style>
 /* ===== ABOUT PAGE EXTRAS ===== */
 
@@ -244,7 +245,8 @@
       <div class="bio-hero-inner rise">
         <span class="bio-hero-kicker">EE &middot; UConn &middot; Storrs, CT &middot; she/her</span>
         <h1 class="bio-hero-title">Willow <em>V.</em><br>Pichardo</h1>
-        <p class="bio-hero-sub">Junior electrical engineering student. Two labs. Too many projects. Strong believer that you can be a master of <em>some</em> things if you move fast enough.</p>
+        <p class="bio-hero-sub" data-only="professional">Junior electrical engineering student.</p>
+        <p class="bio-hero-sub" data-only="personal">Junior electrical engineering student. Two labs. Too many projects. Strong believer that you can be a master of <em>some</em> things if you move fast enough.</p>
       </div>
     </header>
 
@@ -275,7 +277,7 @@
     </section>
 
     <!-- ===== BY THE NUMBERS ===== -->
-    <section class="bio-section rise" id="numbers">
+    <section class="bio-section rise" id="numbers" data-only="personal">
       <span class="eyebrow">02 &middot; By the numbers</span>
       <div class="fact-grid">
         <div class="fact">

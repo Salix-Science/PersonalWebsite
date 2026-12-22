@@ -11,6 +11,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `project-*.html` | Project write-ups |
 | `writing-*.html` | Poems, stories, essays, lab reports |
 | `styles.css`, `app.js` | Styles, plus the theme switch and contact form |
+| `site.js` | Professional or personal version. Send professors to `willowpichardo.com/?site=professional` |
 | `mp3/` | Songs for the home page player. Drop MP3s in; see `mp3/README.txt` |
 | `radio.js`, `radio.html`, `playlist.json` | The player, its pop-out window, and the song list GitHub fills in |
 | `visitors.js` | Visitor counter in the home page footer. The number is stored by [Abacus](https://abacus.jasoncameron.dev) |
