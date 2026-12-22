@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DIY Oscilloscope — Willow</title>
-<meta name="description" content="A DIY oscilloscope built around the dsPIC33AK32MC102">
+<title>4 Channel Oscilloscope — Willow</title>
+<meta name="description" content="A four-channel oscilloscope built with a dsPIC33AK512MPS506 and an ESP32-S3">
 <script>
   (function(){
     try{
@@ -94,6 +94,7 @@
     opacity:.7;
     margin-bottom:.15em;
   }
+  .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
 </style>
 </head>
 <body>
@@ -126,8 +127,8 @@
       <span class="stamp stamp--wip">In progress</span>
       <span class="proj-kicker">Hardware &middot; test equipment</span>
     </div>
-    <h1 class="proj-title">DIY Oscilloscope</h1>
-    <p class="proj-spec">dsPIC33AK32MC102 &middot; 12-bit &middot; mid-bandwidth</p>
+    <h1 class="proj-title">4 Channel Oscilloscope</h1>
+    <p class="proj-spec">dsPIC33AK512MPS506 &middot; ESP32-S3 &middot; signals up to 1 MHz</p>
     <div class="chips"><span class="chip">analog</span><span class="chip">embedded</span><span class="chip">measurement</span></div>
   </header>
 
@@ -141,14 +142,37 @@
       <section class="proj-section">
         <span class="eyebrow">01 &middot; Overview</span>
         <h2 class="proj-h2">Overview</h2>
-        <p>I'm building an oscilloscope around Microchip's dsPIC33AK32MC102. The goal is a level above hobby grade.</p>
-        <p>The big decision so far was how to digitize the signal. I could have used an FPGA with a separate high-speed ADC and chased bandwidth. I chose precision at mid bandwidth, with the dsPIC doing the digitizing itself.</p>
+        <p>When Professor Ali Gokirmak directed students to produce an oscilloscope for the newest UConn course, Printed Circuit Board Design II, I thought the idea was beyond the scope of the course. Such a tremendous jump in design level, from simple oscillators, light detectors, ATMega boards, and a <a href="project-class-ab-amplifier.html">class AB amplifier</a>, almost all of which we had already designed on breadboards the year before, to a fully working oscilloscope seemed like a too far reaching goal. Then I remembered- I love far reaching goals! Thankfully, I am not alone in these ambitions, as my brilliant girlfriend Madelyn Scott joined me in this project.</p>
+        <p>Utilizing a dsPIC33AK512MPS506 microcontroller for sampling and an ESP32-S3 for graphics control, we developed a four-channel oscilloscope that can sample up to 1 MHz signals at a minimum 3mVpp. This design includes both high voltage protection at the inputs, customizable display, and Bluetooth data transfer, all while meeting a cost under $300. It is designed to be highly portable with a 6”x5”x2” body.</p>
+        <!-- Design specs from the write-up. Move measured numbers to Results. -->
+        <div class="stat-strip">
+          <div class="stat"><span>Channels</span>4</div>
+          <div class="stat"><span>Max signal</span>1 MHz</div>
+          <div class="stat"><span>Min signal</span>3 mVpp</div>
+          <div class="stat"><span>ADC rate</span>40 MSPS</div>
+          <div class="stat"><span>Input impedance</span>1 MΩ</div>
+          <div class="stat"><span>Cost</span>Under $300</div>
+        </div>
       </section>
 
       <section class="proj-section">
         <span class="eyebrow">02 &middot; How it works</span>
-        <h2 class="proj-h2">How it works / the build</h2>
-        <p class="placeholder">Coming soon: the front end, trigger, sampling and display.</p>
+        <h2 class="proj-h2">The schematic</h2>
+        <h3 class="proj-sub">Beginning</h3>
+        <p>We must all come from humble beginnings, and I certainly did. My first rendition of the stages between the inputs and the ADCs were… something, and there were many flaws with my design. This is symbolic of how I worked, attempting things, and realizing why they were wrong.</p>
+        <p>This I believe made me a better designer, as I learned a great deal about building towards the goal and refining the steps in between. Additionally, I quickly realized building all 4 channels simultaneously was a foolish endeavor, so I decided on building channel 1 and copying and pasting at the very end.</p>
+        <h3 class="proj-sub">Inputs &amp; attenuation</h3>
+        <p>The first section of the input channel is an AC/DC mode selector and a 1x/10x mode selector. Both are controlled by relays toggled by the dsPIC33 chip, and by default are in DC and 10x. This decision was made to best protect the oscilloscope in the event of a connected voltage exceeding the maximum ratings.</p>
+        <p>The oscilloscope detects the presence of overvoltage through the dsPIC’s fast analog comparators with 5ns response times, immediately switching the lines from AC to DC, and 1x to 10X, so that the circuitry down the line sees 10x less voltage. Additionally, before reaching the Programmable Gain Amplifier (PGA), two clamping diodes with a 1kohm power resistor, dissipate any voltage beyond ±3.3 V.</p>
+        <p>Each of the relays has its own driver toggled by a GPIO pin and has a flyback diode to dissipate inductive spikes. The 1x/10x modes are carefully calculated alongside the overvoltage detection load in order to produce a 1 megaohm impedance before being buffered by the PGA.</p>
+        <p>The parallel capacitors to the resistors form a frequency compensated voltage divider. Since stray capacitance can result in a standard voltage divider acting as a lowpass filter, parallel capacitors are used to match the RC constants and cancel out the lowpass filter effects. Particularly, if we were to look at a square wave on the oscilloscope, if it had spikes near the edges, that would very likely be a result of a non-matched system. The oscilloscope must be calibrated using the variable capacitor to minimize the overshoot in square wave measurements.</p>
+        <h3 class="proj-sub">PGA and offset</h3>
+        <p>The PGA is created using a series of Op-Amps and analog multiplexers. I decided on the multiplexers because relays are expensive (these multiplexers were $0.46 per piece while the relays were $2.76). Additionally, relays are prone to wearing out over time, and they also take up a lot of space. They were used in the interface because they can tolerate higher voltages. I would also need 6 relays, or 2 multiplexers per PGA, and controlling those relays would need 6 GPIO pins while the multiplexers simply needed 4. Anyways, the resistor dividers offer 1x/2x/5x/10x &amp; 1x/10x gain for a maximum gain of 100x, allowing the oscilloscope to detect signals 2 mV in size. The op-amps have capacitors (not filled) parallel to the output and input just in case there is too much phase lag based on the board design. If there is oscillating from the op-amp, you can fill the capacitor pads and introduce phase lead to cancel out the phase lag.</p>
+        <p>Finally, at the very end, there is an opamp that introduces a steady 1.65v offset. The dsPIC33 ADCs can only read 0 to 3.3 V so 0v is read as 1.65V. Anything below that is negative and anything above is positive.</p>
+        <h3 class="proj-sub">Signal conditioning</h3>
+        <p>Finally, the halving of the signal is undone through a non-inverting amplifier, buffering the signal before sending it to the 2nd order Bessel filter. The Bessel filter is used to prevent ringing in the output, and it is acting as a lowpass filter for any signal above 5MHz. Since the ADC samples at 40MHz (with a Nyquist frequency of 20MHz), I have capped the maximum frequency we can sample at 1MHz, and set the lowpass filter at 5MHz. This ensures that passband attenuation doesn’t impact our sampling.</p>
+        <p>Finally, as a “Hail Mary” to protect the microchip, there are clamping diodes to clamp the voltage at the microchip pins to 0 to 3.3 V.</p>
+        <p>This design is consistent across all 4 channels.</p>
       </section>
 
       <section class="proj-section">
@@ -160,7 +184,7 @@
       <section class="proj-section">
         <span class="eyebrow">04 &middot; Notes</span>
         <h2 class="proj-h2">Challenges &amp; what's next</h2>
-        <p class="placeholder">Coming soon.</p>
+        <p>Future renditions of the project look to implement a battery for portable use and USB-C connection for streaming of data &amp; rechargeability. Additionally, there is ambition to implement the data collection using an FPGA to significantly increase our maximum sampling frequency.</p>
       </section>
 
       <section class="proj-section">
@@ -190,12 +214,14 @@
     <aside class="proj-meta">
       <h2 class="meta-h">At a glance</h2>
       <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
-      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v meta-todo">to be added</span></div>
-      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v meta-todo">to be added</span></div>
-      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v meta-todo">to be added</span></div>
-      <div class="meta-row"><span class="meta-k">Digitizer</span><span class="meta-v">dsPIC33AK32MC102, on-chip 12-bit ADC</span></div>
-      <div class="meta-row"><span class="meta-k">Goal</span><span class="meta-v">A level above hobby grade</span></div>
-      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://www.microchip.com/en-us/product/dspic33ak32mc102">dsPIC33AK32MC102</a></span></div>
+      <div class="meta-row"><span class="meta-k">Started</span><span class="meta-v">November 16, 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Last updated</span><span class="meta-v">December 13, 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Course</span><span class="meta-v">Printed Circuit Board Design II, UConn</span></div>
+      <div class="meta-row"><span class="meta-k">Team</span><span class="meta-v">Willow Pichardo and Madelyn Scott</span></div>
+      <div class="meta-row"><span class="meta-k">Sampling</span><span class="meta-v">dsPIC33AK512MPS506, 12-bit ADC at 40 MSPS</span></div>
+      <div class="meta-row"><span class="meta-k">Graphics</span><span class="meta-v">ESP32-S3</span></div>
+      <div class="meta-row"><span class="meta-k">Size</span><span class="meta-v">6 × 5 × 2 in</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://www.microchip.com/en-us/product/dspic33ak512mps506">dsPIC33AK512MPS506</a></span></div>
     </aside>
   </div>
 
