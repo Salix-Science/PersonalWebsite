@@ -16,6 +16,7 @@
     return '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="' + path + '"/></svg>';
   }
   var ICON = {
+    note: icon('M9 3l11-2v14.5a3.5 3.5 0 1 1-2-3.2V6L11 7.3v10.2a3.5 3.5 0 1 1-2-3.2z'), down: icon('M4 11h16v3H4z'),
     play: icon('M7 4l13 8-13 8z'), pause: icon('M6 4h4v16H6zM14 4h4v16h-4z'),
     prev: icon('M5 4h3v16H5zM20 4v16L9 12z'), next: icon('M16 4h3v16h-3zM4 4l11 8-11 8z')
   };
@@ -91,8 +92,31 @@
     });
     [title, controls, bar, status, more].forEach(function(n){ box.appendChild(n); });
 
+    // Floating version: shrinks to a small button. Starts open only where there is an empty margin to sit in.
     if(!popped){
-      var out = el('button', 'radio-out', 'Pop out to keep playing while you browse');
+      box.classList.add('radio-float');
+      document.documentElement.classList.add('has-radio');
+      var fold = button('radio-btn radio-fold', '', '');
+      var setMini = function(mini){
+        box.classList.toggle('is-mini', mini);
+        fold.innerHTML = mini ? ICON.note : ICON.down;
+        fold.setAttribute('aria-label', mini ? 'Open music player' : 'Shrink music player');
+        fold.setAttribute('aria-expanded', String(!mini));
+      };
+      var saved = null;
+      try{ saved = localStorage.getItem('willow-radio-mini'); }catch(e){}
+      setMini(window.matchMedia('(min-width:1160px)').matches ? saved === '1' : true);
+      fold.addEventListener('click', function(){
+        var mini = !box.classList.contains('is-mini');
+        setMini(mini);
+        if(!mini) fit();
+        try{ localStorage.setItem('willow-radio-mini', mini ? '1' : '0'); }catch(e){}
+      });
+      box.appendChild(fold);
+    }
+
+    if(!popped){
+      var out = el('button', 'radio-out', 'Pop out player');
       out.type = 'button';
       out.addEventListener('click', function(){
         try{ localStorage.setItem('willow-radio', JSON.stringify({ url: tracks[now].url, time: audio.currentTime || 0 })); }catch(e){}
@@ -112,11 +136,7 @@
       now = (i + tracks.length) % tracks.length;
       audio.src = tracks[now].url;
       text.textContent = tracks[now].name;
-      title.classList.remove('is-long');
-      if(text.offsetWidth > title.clientWidth){
-        title.style.setProperty('--slide', (title.clientWidth - text.offsetWidth) + 'px');
-        title.classList.add('is-long');
-      }
+      fit();
       at.textContent = total.textContent = '0:00';
       seek.value = 0;
       seek.disabled = true;
@@ -129,6 +149,14 @@
         navigator.mediaSession.metadata = new MediaMetadata({ title: tracks[now].name });
       if(start) begin();
     }
+    function fit(){   // scroll the title only when it is too long for the box
+      title.classList.remove('is-long');
+      if(text.offsetWidth > title.clientWidth){
+        title.style.setProperty('--slide', (title.clientWidth - text.offsetWidth) + 'px');
+        title.classList.add('is-long');
+      }
+    }
+    window.addEventListener('resize', fit);
     function begin(){
       var p = audio.play();
       if(p) p.catch(function(e){
@@ -185,5 +213,6 @@
     }catch(e){}
     var i = resume ? tracks.findIndex(function(t){ return t.url === resume.url; }) : -1;
     if(i > -1) load(i, true, resume.time); else load(0, false);
+    if(document.fonts) document.fonts.ready.then(fit);
   }
 })();
