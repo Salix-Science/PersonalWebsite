@@ -111,7 +111,7 @@
       <span class="proj-kicker">Calculator &middot; analog filters</span>
     </div>
     <h1 class="proj-title">MFB Bandpass Filter Calculator</h1>
-    <p class="mfb-lead">Type in your parts to see what the filter does, or type in the filter you want to get the parts. It also tells you how fast the op-amp has to be.</p>
+    <p class="mfb-lead">Type in your parts to see what the filter does, or type in the filter you want to get the parts. It also tells you how fast the op-amp has to be. This was very helpful when working on my audio equalizer project!</p>
     <noscript><p class="mfb-note">This calculator needs JavaScript turned on.</p></noscript>
   </header>
 
@@ -237,11 +237,11 @@
 
   <section class="mfb-math">
     <h2>The math</h2>
-    <p>This is the inverting multiple feedback bandpass, also called Deliyannis-Friend. It is not a Sallen-Key circuit: the op-amp works as an inverting integrator with two feedback paths. Its transfer function is</p>
+    <p>This is the inverting multiple feedback bandpass, also called Deliyannis-Friend. Its transfer function is</p>
     <div class="mfb-eq" tabindex="0" role="region" aria-label="Transfer function"><math display="block"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mfrac><mi>s</mi><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mfrac><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac><mo>+</mo><mfrac><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></mrow></mfrac></mrow></math></div>
     <p>which gives the center frequency, Q and gain:</p>
     <div class="mfb-eqs"><math display="block"><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mfrac><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></msqrt></mrow></math><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mi>ω</mi><mn>0</mn></msub><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mrow><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div>
-    <p>These assume an ideal op-amp. The gain bandwidth result is the larger of two rules of thumb. The slew rate is the steepest the output can get at any single frequency, which can land above the center frequency.</p>
+    <p>These assume an ideal op-amp. The gain bandwidth result is the larger of either GBW >= 20 f0 Q sqrt(A+1) or GBW ≥ 10·NG·f0 . The slew rate is the steepest the output can get at any single frequency, which can land above the center frequency.</p>
   </section>
 
   <footer class="proj-footer">
