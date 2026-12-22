@@ -530,6 +530,7 @@
 .banners img{display:block;max-width:100%;height:auto}
 .banners a:hover{background:none;outline:3px solid var(--pink);outline-offset:3px}
 .banners a img{image-rendering:pixelated}
+.banners .sticker img{image-rendering:auto}
 @media(min-width:1160px){
   .banners-left,.banners-right{position:absolute;top:36px;width:160px;flex-direction:column;margin:0}
   .banners-left{right:100%;margin-right:24px}
