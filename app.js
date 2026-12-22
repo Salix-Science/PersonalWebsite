@@ -71,7 +71,7 @@
 
 
 // ---- Photo viewer: opens on the same page; arrows loop, or scroll, swipe or use the arrow keys ----
-// Works on any <div class="gallery"> or <div class="results-grid"> whose photos are wrapped in
+// Works on any <div class="gallery">, <div class="results-grid"> or element marked data-viewer whose photos are wrapped in
 // <a href="full-size image">. The caption shown is each photo's <figcaption>.
 // Without JavaScript the links simply open the image.
 (function(){
@@ -89,7 +89,7 @@
     b.setAttribute('aria-label', label);
     return b;
   }
-  document.querySelectorAll('.gallery, .results-grid').forEach(function(gallery){
+  document.querySelectorAll('.gallery, .results-grid, [data-viewer]').forEach(function(gallery){
     var links = Array.prototype.slice.call(gallery.querySelectorAll('figure > a'));
     if(!links.length) return;
     var box = el('dialog', 'viewer'), bar = el('div', 'viewer-bar'), track = el('div', 'viewer-track');
