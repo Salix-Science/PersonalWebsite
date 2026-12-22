@@ -17,6 +17,7 @@
 <script src="site.js?v=2"></script>
 <link rel="stylesheet" href="styles.css?v=15">
 <style>
+.gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
   /* ---- video grid ---- */
   .video-grid{
     display:grid;
@@ -217,30 +218,152 @@
       <section class="proj-section">
         <span class="eyebrow">06 &middot; Gallery</span>
         <h2 class="proj-h2">Gallery</h2>
+        <h3 class="proj-sub">3D renders</h3>
+        <p>Rendered in KiCad, first version to last.</p>
         <div class="gallery">
           <figure class="shot">
-            <a href="img/scope-board-final.webp"><img src="img/scope-board-final.webp" alt="3D render of the green circuit board: four identical input channels along the bottom, the microcontrollers and power supply above them, and a drawing of a cat on the left with the words Will I or Willow?" loading="lazy"></a>
-            <figcaption>The board as of November 30 (3D render)</figcaption>
+            <a href="img/scope-render-nov23.webp"><img src="img/scope-render-nov23.webp" alt="3D render of the green board seen from above, with four matching input channels along the bottom and the power supply at top right" width="1114" height="642" loading="lazy"></a>
+            <figcaption>November 23: the first full render</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-render-back.webp"><img src="img/scope-render-back.webp" alt="3D render of the back of the board, bare green with only solder points showing" width="1056" height="757" loading="lazy"></a>
+            <figcaption>November 24: the back</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-render-nov24.webp"><img src="img/scope-render-nov24.webp" alt="3D render of the board with a mounting hole in each corner" width="1057" height="702" loading="lazy"></a>
+            <figcaption>November 24: mounting holes added</figcaption>
           </figure>
           <figure class="shot">
             <a href="img/scope-board-nov25.webp"><img src="img/scope-board-nov25.webp" alt="3D render of an earlier, wider version of the board with the same four channels, a cat drawing, and the words Will I or Willow? and This is not for you" loading="lazy"></a>
-            <figcaption>A wider version from November 25</figcaption>
+            <figcaption>November 25: cat added</figcaption>
           </figure>
           <figure class="shot">
-            <a href="img/scope-layout.png"><img src="img/scope-layout.png" alt="PCB layout editor view with every copper layer shown, including thick orange and red power traces" loading="lazy"></a>
-            <figcaption>PCB layout with all layers showing, November 25</figcaption>
+            <a href="img/scope-render-angle.webp"><img src="img/scope-render-angle.webp" alt="3D render of the board standing at a steep angle, showing how tall the relays are next to the other parts" width="1594" height="944" loading="lazy"></a>
+            <figcaption>November 25: from the side</figcaption>
           </figure>
           <figure class="shot">
-            <a href="img/scope-four-channels.png"><img src="img/scope-four-channels.png" alt="PCB layout editor view of one input channel repeated four times side by side, with thin lines marking unrouted connections" loading="lazy"></a>
-            <figcaption>One channel, copied four times</figcaption>
+            <a href="img/scope-board-final.webp"><img src="img/scope-board-final.webp" alt="3D render of the green circuit board: four identical input channels along the bottom, the microcontrollers and power supply above them, and a drawing of a cat on the left with the words Will I or Willow?" loading="lazy"></a>
+            <figcaption>November 30: the current, narrower board</figcaption>
+          </figure>
+        </div>
+        <h3 class="proj-sub">Schematics</h3>
+        <p>From four channels at once to one channel done properly.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/scope-sch-four.webp"><img src="img/scope-sch-four.webp" alt="Schematic with four identical channels stacked, each with one relay and two op-amps" width="1097" height="806" loading="lazy"></a>
+            <figcaption>November 16: still drawing all four channels at once</figcaption>
           </figure>
           <figure class="shot">
-            <a href="img/scope-antenna.png"><img src="img/scope-antenna.png" alt="Close-up of a zigzag antenna drawn in red copper at the edge of the board" loading="lazy"></a>
-            <figcaption>Antenna drawn into the copper</figcaption>
+            <a href="img/scope-sch-divider.webp"><img src="img/scope-sch-divider.webp" alt="Schematic of one channel with a 900k and 100k resistor divider and three relays" width="1066" height="415" loading="lazy"></a>
+            <figcaption>November 16: down to one channel, with a 1x/10x divider</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-trim.webp"><img src="img/scope-sch-trim.webp" alt="Schematic of the input with two clamping diodes, the AC/DC relay, and a 40 pF variable capacitor under the divider" width="817" height="526" loading="lazy"></a>
+            <figcaption>November 16: clamping diodes and a trim capacitor</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-transistors.webp"><img src="img/scope-sch-transistors.webp" alt="Schematic of one channel with a transistor driving each of the two relays" width="1084" height="340" loading="lazy"></a>
+            <figcaption>November 16: transistors to switch the relays</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-relay.webp"><img src="img/scope-sch-relay.webp" alt="Close-up schematic of a relay, its driver transistor and a 1N4007 diode across the coil" width="322" height="661" loading="lazy"></a>
+            <figcaption>November 16: relay driver with a flyback diode</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-filter-10mhz.webp"><img src="img/scope-sch-filter-10mhz.webp" alt="Schematic of one channel ending in a filter, with a note reading ADC samples at 40 MHz, 40/4 = 10 MHz lowpass" width="1104" height="265" loading="lazy"></a>
+            <figcaption>November 16: first try at the lowpass filter, set for 10 MHz</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-filter-5mhz.webp"><img src="img/scope-sch-filter-5mhz.webp" alt="Schematic of the filter with notes reading ADC samples at 40 MHz, 40/8 = 5 MHz lowpass, and Analog Filter Wizard my goat" width="1045" height="340" loading="lazy"></a>
+            <figcaption>November 18: filter lowered to 5 MHz</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-gain-relay.webp"><img src="img/scope-sch-gain-relay.webp" alt="Schematic of a gain stage with a resistor ladder feeding a multiplexer, then a second divider switched by a relay" width="1227" height="537" loading="lazy"></a>
+            <figcaption>November 18: first gain stage, one multiplexer and one relay</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-gain-mux.webp"><img src="img/scope-sch-gain-mux.webp" alt="Schematic of the gain stage with two op-amps, two resistor ladders and two multiplexers" width="1048" height="625" loading="lazy"></a>
+            <figcaption>November 18: relay swapped for a second multiplexer</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-channel.webp"><img src="img/scope-sch-channel.webp" alt="Wide schematic of a complete channel, from the coaxial connector on the left to the ADC output on the right" width="1327" height="250" loading="lazy"></a>
+            <figcaption>November 19: one whole channel, input to ADC</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-limits.webp"><img src="img/scope-sch-limits.webp" alt="Schematic note reading Max plus or minus 220V on 10x, Gang. Max plus or minus 3.3V on 1x" width="405" height="129" loading="lazy"></a>
+            <figcaption>November 19: voltage limits</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-notes.webp"><img src="img/scope-sch-notes.webp" alt="Tables on the schematic listing control signals, the multiplexer settings for each gain, and the overvoltage detection range" width="973" height="394" loading="lazy"></a>
+            <figcaption>November 21: control pins, gain settings and overvoltage limits</figcaption>
           </figure>
           <figure class="shot">
             <a href="img/scope-schematic-power.png"><img src="img/scope-schematic-power.png" alt="Power supply schematic: barrel jack, eFuse protection, a 5 volt buck converter and separate regulators for analog and digital power" loading="lazy"></a>
-            <figcaption>Power supply schematic</figcaption>
+            <figcaption>November 23: power supply</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-sch-micro.webp"><img src="img/scope-sch-micro.webp" alt="Schematic page with the large dsPIC33 chip on the left and the ESP32-S3 and display connector on the right" width="1060" height="748" loading="lazy"></a>
+            <figcaption>November 23: dsPIC33, ESP32-S3 and display connections</figcaption>
+          </figure>
+        </div>
+        <h3 class="proj-sub">Board layout</h3>
+        <p>Placing and wiring the parts.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/scope-pcb-power-parts.webp"><img src="img/scope-pcb-power-parts.webp" alt="Layout view of power supply parts scattered in a tall cluster on a dark background" width="502" height="634" loading="lazy"></a>
+            <figcaption>November 22: power supply parts, loosely grouped</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-all-parts.webp"><img src="img/scope-pcb-all-parts.webp" alt="Layout view of hundreds of parts packed in blocks, with thin lines showing connections still to be made" width="520" height="300" loading="lazy"></a>
+            <figcaption>November 22: every section, before careful placement</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-power-placed.webp"><img src="img/scope-pcb-power-placed.webp" alt="Layout view of the power supply parts arranged tightly in a corner of the board" width="918" height="645" loading="lazy"></a>
+            <figcaption>November 22: power supply placed</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-power-routed.webp"><img src="img/scope-pcb-power-routed.webp" alt="Layout view of the power supply with thick red copper between parts" width="933" height="685" loading="lazy"></a>
+            <figcaption>November 22: power supply being wired</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-channel-first.webp"><img src="img/scope-pcb-channel-first.webp" alt="Layout view of one channel with two relays and a large round coaxial connector" width="475" height="693" loading="lazy"></a>
+            <figcaption>November 22: first layout of one channel, with a larger input connector</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-channel-wiring.webp"><img src="img/scope-pcb-channel-wiring.webp" alt="Layout view of one channel with a small square connector and the first red and orange traces" width="649" height="802" loading="lazy"></a>
+            <figcaption>November 23: smaller connector, first traces</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-channel-routed.webp"><img src="img/scope-pcb-channel-routed.webp" alt="Layout view of one channel packed closer together with most traces drawn" width="607" height="778" loading="lazy"></a>
+            <figcaption>November 23: one channel, mostly wired</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-four-channels.png"><img src="img/scope-four-channels.png" alt="PCB layout editor view of one input channel repeated four times side by side, with thin lines marking unrouted connections" loading="lazy"></a>
+            <figcaption>November 23: that channel, copied four times</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-antenna.png"><img src="img/scope-antenna.png" alt="Close-up of a zigzag antenna drawn in red copper at the edge of the board" loading="lazy"></a>
+            <figcaption>November 23: antenna drawn into the copper</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-full-nov23.webp"><img src="img/scope-pcb-full-nov23.webp" alt="Layout view of the full board with four channels, both microcontrollers and the power supply" width="1320" height="790" loading="lazy"></a>
+            <figcaption>November 23: all sections on one board</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-full-nov24.webp"><img src="img/scope-pcb-full-nov24.webp" alt="Layout view of the full board with wide yellow and blue power traces crossing the top half" width="1150" height="760" loading="lazy"></a>
+            <figcaption>November 24: wide power traces added</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-full-nov25.webp"><img src="img/scope-pcb-full-nov25.webp" alt="Layout view of the full board with one wide orange trace running along the top left to the connector" width="1240" height="742" loading="lazy"></a>
+            <figcaption>November 25: power moved to one wide path</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-pcb-cat.webp"><img src="img/scope-pcb-cat.webp" alt="Layout view of the full board with a line drawing of a cat near the power supply" width="1354" height="822" loading="lazy"></a>
+            <figcaption>November 25: the cat goes on</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/scope-layout.png"><img src="img/scope-layout.png" alt="PCB layout editor view with every copper layer shown, including thick orange and red power traces" loading="lazy"></a>
+            <figcaption>November 25: all layers showing</figcaption>
           </figure>
         </div>
       </section>
@@ -257,7 +380,7 @@
       <div class="meta-row"><span class="meta-k">Sampling</span><span class="meta-v">dsPIC33AK512MPS506, 12-bit ADC at 40 MSPS</span></div>
       <div class="meta-row"><span class="meta-k">Graphics</span><span class="meta-v">ESP32-S3</span></div>
       <div class="meta-row"><span class="meta-k">Size</span><span class="meta-v">6 × 5 × 2 in</span></div>
-      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://www.microchip.com/en-us/product/dspic33ak512mps506">dsPIC33AK512MPS506</a></span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://github.com/Salix-Science/dsPIC33AK-Oscilloscope">KiCad files on GitHub</a><br><a href="https://www.microchip.com/en-us/product/dspic33ak512mps506">dsPIC33AK512MPS506</a></span></div>
     </aside>
   </div>
 
