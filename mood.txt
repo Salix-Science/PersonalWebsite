@@ -1,0 +1,11 @@
+# HOW TO UPDATE YOUR MOOD
+# Add a line under the row of dashes. Newest goes first. Keep the old lines: they become the little bars.
+#
+#   date | number from 0 to 10 | a few words
+#
+# Example:
+#   2026-12-25 | 8 | soldering in pajamas
+#
+# The date and the words can be left out. Lines starting with # are ignored.
+# With no lines below, the meter stays hidden.
+# ----------------------------------------------------------------

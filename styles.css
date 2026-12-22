@@ -580,6 +580,26 @@
 .termlink-big{font-size:16px;font-weight:bold;letter-spacing:1.5px}
 @media(min-width:520px){.termlink-stats{text-align:right}}
 
+/* ============ MOOD METER (mood.js) ============ */
+.mood{width:160px;box-sizing:border-box;padding:10px 10px 12px;text-align:center;border:2px solid var(--ink);background:var(--scrap);box-shadow:4px 4px 0 var(--shadow)}
+.mood[hidden]{display:none}
+.hero .mood{margin-top:24px}
+.home .mood .mood-title{font-family:var(--display);font-size:1rem;line-height:1.2;text-transform:uppercase;border:0;padding:0;margin:0}
+.mood svg{display:block;width:100%;height:auto}
+.mood svg path{fill:none;stroke:var(--ink);stroke-width:2}
+.mood svg .mood-hot{stroke:var(--pink);stroke-width:6}
+.mood svg text{fill:var(--ink);font-family:var(--mono);font-size:15px;text-anchor:middle}
+.mood svg .mood-needle path{stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+.mood-needle{transform-origin:80px 92px;transform:rotate(-50deg)}
+.mood-hub{fill:var(--ink)}
+.mood p{font-size:15px;line-height:1.35;margin-top:6px;overflow-wrap:anywhere}
+.mood .mood-now{font-weight:700}
+.mood .mood-date{color:var(--muted);font-size:14px}
+.mood-bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;height:32px;margin-top:10px;border-bottom:2px solid var(--ink)}
+.mood-bars span{width:7px;background:var(--line)}
+.mood-bars span:last-child{background:var(--pink)}
+@media(prefers-reduced-motion:no-preference){.mood-needle{transition:transform 1.4s cubic-bezier(.3,1.5,.5,1)}}
+
 /* ============ PROFESSIONAL / PERSONAL (see site.js) ============ */
 html:not([data-site="professional"]) [data-only="professional"],
 html[data-site="professional"] [data-only="personal"]{display:none!important}
