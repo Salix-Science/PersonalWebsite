@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<!-- PROFESSIONAL COPY. The personal one is project-audio-equalizer.html. They are separate: a change here does not change that page. -->
+<html lang="en" data-copy="professional">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATLAB Audio Equalizer — Willow</title>
+<meta name="description" content="A four-band audio equalizer built in MATLAB with Chebyshev filters, tested on music and white noise.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=15">
+<style>
+.gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+  .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
+  .schem{margin:4px 0 18px}
+  .results-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));align-items:start}
+  .proj-section .results-grid{margin-bottom:22px}
+  .table-scroll{overflow-x:auto;margin:14px 0 6px}
+  .spec-table{border-collapse:collapse;width:100%;font-size:.94rem}
+  .spec-table th,.spec-table td{text-align:left;padding:.5em .6em;border-bottom:1px solid var(--line);vertical-align:top}
+  .spec-table thead th{border-bottom:2px solid var(--ink)}
+  .table-note{color:var(--muted);font-size:.94rem}
+  .proj-section code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1em;overflow-wrap:anywhere}
+  .listen{margin:0 0 16px}
+  .listen figcaption{font-weight:700;margin-bottom:.35em}
+  .listen audio{width:100%;display:block}
+</style>
+</head>
+<body>
+
+<!-- There are two copies of this page: project-audio-equalizer.html and professional-audio-equalizer.html. Update both. -->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html?site=professional">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html?site=professional#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--ship">Complete</span>
+      <span class="proj-kicker">Software &middot; signal processing</span>
+    </div>
+    <h1 class="proj-title">MATLAB Audio Equalizer</h1>
+    <p class="proj-spec">Chebyshev Type 1 filters &middot; 4 bands &middot; 44.1 kHz</p>
+    <div class="chips"><span class="chip">matlab</span><span class="chip">dsp</span><span class="chip">audio</span></div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <div data-viewer>
+        <figure class="proj-fig">
+          <a href="img/eq3-noise-psd.webp"><img src="img/eq3-noise-psd.webp" alt="White noise power spectral density with bass and treble boosted: the output sits about 20 dB above the input below 100 Hz and above 1500 Hz, with a flat trench in between" width="1500" height="732" loading="lazy"></a>
+          <figcaption>White noise with Bass1 and Treble boosted by 20 dB. Blue is the input, orange is the output.</figcaption>
+        </figure>
+      </div>
+
+      <section class="proj-section">
+        <span class="eyebrow">01 &middot; Overview</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>Frequency response distortion plagues the pleasantries of listening to music for people around the world. Speakers can have characteristic non-flat frequency responses and rooms can introduce their own filtering effects. The creation of audio equalizers allows individuals to tune their sound according to their need, to cancel out the errors introduced by the environment. The goal of this project is to construct an elementary audio equalizer containing 4 channels and demonstrate the effects of tuning various low, bandpass, and high pass filters on audio and white noise.</p>
+        <p>I must construct the filters to meet the following specifications:</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Filter specifications"><table class="spec-table"><thead><tr><th>Band</th><th>Filter</th><th>Passes</th><th>Stops at</th><th>Stopband loss</th><th>Order</th></tr></thead><tbody>
+          <tr><th scope="row">Bass1</th><td>Lowpass</td><td>0 to 100 Hz</td><td>200 Hz</td><td>30 dB</td><td>4</td></tr>
+          <tr><th scope="row">Bass2</th><td>Bandpass</td><td>75 to 250 Hz</td><td>50 and 300 Hz</td><td>20 dB</td><td>8</td></tr>
+          <tr><th scope="row">Midrange</th><td>Bandpass</td><td>250 to 1500 Hz</td><td>200 and 2000 Hz</td><td>20 dB</td><td>8</td></tr>
+          <tr><th scope="row">Treble</th><td>Highpass</td><td>1500 Hz and up</td><td>1000 Hz</td><td>30 dB</td><td>5</td></tr>
+        </tbody></table></div>
+        <p class="table-note">Every band allows up to 3 dB of ripple in the passband.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; How it works</span>
+        <h2 class="proj-h2">How it works</h2>
+        <p>This audio equalizer uses the Chebyshev Type 1 filter, notable for its ripple in the passband and steeper roll off compared to the Butterworth filter. This filter is implemented in MATLAB using the <code>cheb1ord()</code> and <code>cheby1()</code> functions (and, in the case for Bass2 I had to use <code>zp2sos()</code>).</p>
+        <p>Four different Chebyshev filters are used, with one lowpass being used for Bass1, two bandpass filters being used for Bass 2 and Midrange, and one highpass filter being used for Treble.</p>
+        <p>The code uses a standardized 44,100 samples/second meaning the Nyquist frequency is 22,050Hz. In the implementation of cheb1ord to determine the order filter required for the requested specs, the variables Wp and Ws represent the pass band and stop bands, which must be normalized to the Nyquist frequency. Thus, in my implementation, I divide Wp and Ws by the Nyquist frequency (sampling rate/2).</p>
+        <p>I then use cheby1 which takes in the order and passband corner calculated using cheb1ord, and the max loss in the passband Rp, to acquire the coefficients of the transfer function of this filter.</p>
+        <p>Finally, I apply the filter to the audio using the <code>filter()</code> command which takes in the transfer function coefficients and applies it to the signal: music or white noise.</p>
+        <p>For debugging purposes, I used console outputs of Wp, Ws, Rp, Rs, and the output of <code>cheb1ord()</code> to have clear visualization of whether my calculations were reasonable. I also output the frequency response as a graph to literally see whether the bands were correct. This was done across all 4 filters.</p>
+        <div class="results-grid">
+          <figure class="result-fig result-fig--wide">
+            <a href="img/eq-filters.webp"><img src="img/eq-filters.webp" alt="Magnitude and phase response of the four filters: Bass1, Bass2, Midrange and Treble. Each passband ripples by 3 dB" width="1908" height="853" loading="lazy"></a>
+            <figcaption>Magnitude and phase of all four filters: Bass1, Bass2, Midrange and Treble.</figcaption>
+          </figure>
+        </div>
+        <h3 class="proj-sub">The unstable filter</h3>
+        <p>For Bass2 I was unable to use the filter command. When I tested using the frequency response graph, the filter looked terrible, although I triple checked my code and it looked correct. When using <code>pwelch()</code> I received an error expecting to be non-NaN. Essentially, one of my filters went to infinity. I used <code>any(~isfinite())</code> to determine which filter trended to infinity: Bass2. I then used <code>max(abs(roots(a_BP1)))</code> to determine the pole of the filter which was 1.0025- slightly above one. This means that the filter is unstable, as the magnitude of the poles must be less than 1 in order to be stable (or 1 to be marginally stable).</p>
+        <p>Higher order transfer functions are very sensitive to coefficient rounding (which computers naturally do) and so using <code>zp2sos()</code> to split the filter into second order biquad stages reduces rounding errors. After implementing the zp2sos and <code>sosfilt()</code> instead of <code>filter()</code>, the frequency response looked much better.</p>
+        <div class="results-grid">
+          <figure class="result-fig">
+            <a href="img/eq-bass2-broken.webp"><img src="img/eq-bass2-broken.webp" alt="Bass2 magnitude response from the unstable version: jagged spikes instead of a clean band" width="681" height="382" loading="lazy"></a>
+            <figcaption>Bass2 with <code>filter()</code>: unstable</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq-bass2-fixed.webp"><img src="img/eq-bass2-fixed.webp" alt="Bass2 magnitude response after the fix: four clean ripples between 75 and 250 Hz, all within 3 dB" width="474" height="408" loading="lazy"></a>
+            <figcaption>Bass2 with <code>sosfilt()</code>: fixed</figcaption>
+          </figure>
+        </div>
+        <h3 class="proj-sub">Mixing the bands</h3>
+        <p>Finally, I used a weighted sum of all the filters to produce the final audio. I didn’t want to go all the way to the bottom of my code every time, so I wrote the gains as GLP, GBP1, GBP2, and GHP in terms of dB, and converted them to scalar in the actual weighted sum function using 10<sup>GLP/20</sup>.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Results</span>
+        <h2 class="proj-h2">Results</h2>
+        <p class="table-note">In every graph, blue is the input and orange is the output.</p>
+        <h3 class="proj-sub">Flat EQ</h3>
+        <div class="results-grid">
+          <figure class="result-fig">
+            <a href="img/eq0-noise-time.webp"><img src="img/eq0-noise-time.webp" alt="White noise over 30 ms, Flat EQ: output closely follows the input" width="1500" height="716" loading="lazy"></a>
+            <figcaption>White noise, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq0-music-time.webp"><img src="img/eq0-music-time.webp" alt="Music over 30 ms, Flat EQ: output closely follows the input" width="1500" height="749" loading="lazy"></a>
+            <figcaption>Music, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq0-noise-psd.webp"><img src="img/eq0-noise-psd.webp" alt="White noise power spectral density, Flat EQ: output is mostly level with the input but has a peak near 90 Hz and a narrow dip near 250 Hz" width="1500" height="753" loading="lazy"></a>
+            <figcaption>White noise, power spectral density</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq0-music-psd.webp"><img src="img/eq0-music-psd.webp" alt="Music power spectral density, Flat EQ: output is mostly level with the input but has a peak near 90 Hz and a narrow dip near 250 Hz" width="1500" height="753" loading="lazy"></a>
+            <figcaption>Music, power spectral density</figcaption>
+          </figure>
+        </div>
+        <p>Because the filter is unideal, even at a complete Flat-EQ, we can still see the natural effects the Chebyshev filter has on a waveform. While clearly not as drastic, there are mild phase and magnitude shifts noticeable throughout the waveform. While hard to see in the noise waveform, the 30ms of audio demonstrated in the graph shows a few millisecond time shift between the input and the output. Additionally, there are marginal amplitude peaks that are filtered out from the input. This effect can best be seen through the Power Spectral Density plots, and although marginal in the music, the white noise clearly sees ripples near the corners of the filters. Thus, even with a Flat-Eq, the presence of a filter still has slight effects on the input waveform, being slightly delayed and slightly quieter except for a low frequency peak around 100Hz.</p>
+        <h3 class="proj-sub">EQ1: bass boost</h3>
+        <div class="results-grid">
+          <figure class="result-fig">
+            <a href="img/eq1-noise-time.webp"><img src="img/eq1-noise-time.webp" alt="White noise over 30 ms, EQ1: bass boost: output has slow, large swings with fast ripple on top" width="1500" height="707" loading="lazy"></a>
+            <figcaption>White noise, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq1-music-time.webp"><img src="img/eq1-music-time.webp" alt="Music over 30 ms, EQ1: bass boost: output has slow, large swings with fast ripple on top" width="1500" height="748" loading="lazy"></a>
+            <figcaption>Music, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq1-noise-psd.webp"><img src="img/eq1-noise-psd.webp" alt="White noise power spectral density, EQ1: bass boost: output is raised about 20 dB below 100 Hz and about 10 dB up to 250 Hz, then level" width="1500" height="765" loading="lazy"></a>
+            <figcaption>White noise, power spectral density</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq1-music-psd.webp"><img src="img/eq1-music-psd.webp" alt="Music power spectral density, EQ1: bass boost: output is raised about 20 dB below 100 Hz and about 10 dB up to 250 Hz, then level" width="1500" height="745" loading="lazy"></a>
+            <figcaption>Music, power spectral density</figcaption>
+          </figure>
+        </div>
+        <p>EQ1 is a bass boosted equalization, demanding a 20dB Bass1 and 10dB Bass2 equalization. The magnitude effects are significant, the low frequency waveform visual with high frequency waves rippling the form. This is characteristic of a small high frequency noises added to a large low frequency signal. The PSD chart shows an elevated gain for the Bass1 range, a slight decline to the elevated gain of the Bass2 pass band, and a relatively flat gain besides rippling in the rest of the frequencies. Period measurements in the music graph indicate that the dominant frequency of this signal is 100Hz which is within both Bass1 and Bass2’s passbands which is why it gets amplified the most out of all low frequencies. Phase difference is apparent. Audio wise, the white noise sounded much deeper than the original, and it reminded me of falling rain. The music had completely changed, before I was unable to really hear anything for the first few seconds, now the bass was immediately apparent. I can hear the deeper instruments at the expense of the vocals being much quieter. This indicated to me that maybe the frequency response of my headphones just isn’t that good for bass, a common issue among lower audio quality headphones.</p>
+        <h3 class="proj-sub">EQ2: midrange boost</h3>
+        <div class="results-grid">
+          <figure class="result-fig">
+            <a href="img/eq2-noise-time.webp"><img src="img/eq2-noise-time.webp" alt="White noise over 30 ms, EQ2: midrange boost: output swings several times larger than the input" width="1500" height="727" loading="lazy"></a>
+            <figcaption>White noise, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq2-music-time.webp"><img src="img/eq2-music-time.webp" alt="Music over 30 ms, EQ2: midrange boost: output swings several times larger than the input" width="1500" height="750" loading="lazy"></a>
+            <figcaption>Music, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq2-noise-psd.webp"><img src="img/eq2-noise-psd.webp" alt="White noise power spectral density, EQ2: midrange boost: output is raised about 20 dB from 250 to 1500 Hz and level elsewhere" width="1500" height="691" loading="lazy"></a>
+            <figcaption>White noise, power spectral density</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq2-music-psd.webp"><img src="img/eq2-music-psd.webp" alt="Music power spectral density, EQ2: midrange boost: output is raised about 20 dB from 250 to 1500 Hz and level elsewhere" width="1500" height="745" loading="lazy"></a>
+            <figcaption>Music, power spectral density</figcaption>
+          </figure>
+        </div>
+        <p>EQ2 prioritizes the Midrange commanding 20dB for Midrange and 0dB everywhere else. You can see that the outputs are no longer a dominant low frequency wave but instead a higher frequency. Using the period calculations, the dominant frequency is approximately 1kHz which sits centrally within Midrange’s passband. Slight phase shift is present. The amplitude of the output is much higher than that of the input, at the expense of higher Midrange and much lower audio anywhere else. I found it quite interesting that the amplitudes of the white noise are much higher than that of Bass1 and Bass2. However, this makes sense as the range of frequencies covered is greater, so a lot more noise is being amplified here and it just looks greater. You can see by comparing the PSD charts that the maximum gain is roughly equal, but the Midrange band is much wider. The music sounded unsettling to me. It was as if I were listening to music underwater. Most notably for me, the vocals sounded harsh. Our vocal cords spread across the full spectrum. Particularly, Midrange is for vowel clarity and tonal character, and people say too high Midrange can sound nasally or boxy. I wouldn’t describe this sounding as such, but it is interesting that the audio with less impactful lower frequencies responsible for warmth caused such difference in sound. The white noise in this case sounded more like television static which is weird because television static should encompass the full spectrum.</p>
+        <h3 class="proj-sub">EQ3: bass and treble boost</h3>
+        <div class="results-grid">
+          <figure class="result-fig">
+            <a href="img/eq3-noise-time.webp"><img src="img/eq3-noise-time.webp" alt="White noise over 30 ms, EQ3: bass and treble boost: output is much larger than the input, with fast swings" width="1500" height="768" loading="lazy"></a>
+            <figcaption>White noise, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq3-music-time.webp"><img src="img/eq3-music-time.webp" alt="Music over 30 ms, EQ3: bass and treble boost: output is much larger than the input, with fast swings" width="642" height="367" loading="lazy"></a>
+            <figcaption>Music, 30 ms</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq3-noise-psd.webp"><img src="img/eq3-noise-psd.webp" alt="White noise power spectral density, EQ3: bass and treble boost: output is raised about 20 dB below 100 Hz and above 1500 Hz, and level in between" width="1500" height="732" loading="lazy"></a>
+            <figcaption>White noise, power spectral density</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/eq3-music-psd.webp"><img src="img/eq3-music-psd.webp" alt="Music power spectral density, EQ3: bass and treble boost: output is raised about 20 dB below 100 Hz and above 1500 Hz, and level in between" width="1500" height="721" loading="lazy"></a>
+            <figcaption>Music, power spectral density</figcaption>
+          </figure>
+        </div>
+        <p>Finally, EQ3 boosts both Bass1 and Treble at 20dB each. The PSD illustrates a trench in the Midrange and Bass2 bands, where the Midrange/Bass2 sits around 0dB and Bass1/Treble sit around +20dB. With minor phase shift present, you can clearly see that despite both low frequencies and high frequencies being amplified, the dominant frequencies appear to be much higher. This makes sense, as the Treble covers a much broader range of frequencies and Bass1 only passes from 0 to 100 Hz. This EQ sounded the best to me. It boosts the bass that typically is hidden due to my speakers and still maintains the vocals and higher quality instruments. I honestly compare tuning Treble to using salt. The perfect amount is great, but if you put too much, the dish is too harsh, and if you use too little, the dish is bland. The white noise sounds much higher in frequency at a detriment.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Demo</span>
+        <h2 class="proj-h2">Listen</h2>
+        <p>Ten seconds of white noise through each setting. Start with your volume low.</p>
+        <figure class="listen">
+          <figcaption>EQ1: bass boost</figcaption>
+          <audio controls preload="none" src="audio/eq1-noise.mp3"><a href="audio/eq1-noise.mp3">Download the clip</a></audio>
+        </figure>
+        <figure class="listen">
+          <figcaption>EQ2: midrange boost</figcaption>
+          <audio controls preload="none" src="audio/eq2-noise.mp3"><a href="audio/eq2-noise.mp3">Download the clip</a></audio>
+        </figure>
+        <figure class="listen">
+          <figcaption>EQ3: bass and treble boost</figcaption>
+          <audio controls preload="none" src="audio/eq3-noise.mp3"><a href="audio/eq3-noise.mp3">Download the clip</a></audio>
+        </figure>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Notes</span>
+        <h2 class="proj-h2">What I learned &amp; what's next</h2>
+        <p>I quickly came to appreciate MATLAB as a tool particularly for audio manipulation. I am thankful to have done this, and it gives me a lot more insight into what equalizers are doing. I think in the future I’d like to see how MATLAB can be used to model filtering circuits.</p>
+      </section>
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Complete</span></div>
+      <div class="meta-row"><span class="meta-k">Finished</span><span class="meta-v">December 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Class</span><span class="meta-v">ECE 3101, Signals and Systems, UConn</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">MATLAB</span></div>
+      <div class="meta-row"><span class="meta-k">Filters</span><span class="meta-v">4, 8, 8 and 5th order Chebyshev Type 1</span></div>
+      <div class="meta-row"><span class="meta-k">Tested on</span><span class="meta-v">Music and white noise</span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="professional-class-ab-amplifier.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Class AB Amplifier</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <p class="version-link"><a href="project-audio-equalizer.html?site=personal">Personal version</a></p>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+</body>
+</html>
