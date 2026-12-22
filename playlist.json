@@ -1,0 +1,8 @@
+---
+layout: null
+---
+{% comment %} GitHub fills this in with every MP3 in the mp3 folder each time the site publishes. Nothing to edit. {% endcomment %}
+[
+{% for file in site.static_files %}{% assign ext = file.extname | downcase %}{% if ext == ".mp3" and file.path contains "/mp3/" %}{{ file.path | jsonify }},
+{% endif %}{% endfor %}null
+]
