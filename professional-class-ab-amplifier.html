@@ -138,7 +138,7 @@
         <span class="eyebrow">01 &middot; Overview</span>
         <h2 class="proj-h2">Overview</h2>
         <p>ECE 3201 final project, Spring 2026, built with Karen He. I had the option to build whatever I wanted using transistors, diodes, or fundamental components such as resistors/capacitors/inductors. We were expressly told no op-amps. I think audio amplifiers are super cool and I had only made a simple one with a bunch of 4556AD’s driving a 1 Watt speaker, so I wanted to really challenge us with an analog amplifier that drove more than just a small speaker. This project only cost around $40.</p>
-        <p>My first real start in research was with Rod Elliott's <a href="https://sound-au.com/project217.htm">P217</a>. Despite my interest, I had never seen a full analog amplifier design before. Our class was purely theoretical, and our application labs used only one or two transistors where we just measured basic characteristics like frequency response or biasing. I still remain astonished that people were just designing these things on the fly and I aspire to have their skills one day.</p>
+        <p>My first real start in research was with Rod Elliott's <a href="https://sound-au.com/index.html">P217</a>. Despite my interest, I had never seen a full analog amplifier design before. Our class was purely theoretical, and our application labs used only one or two transistors where we just measured basic characteristics like frequency response or biasing. I still remain astonished that people were just designing these things on the fly and I aspire to have their skills one day.</p>
         <p>I followed Elliott’s schematic but I hand-measured V<sub>be</sub> on each transistor and forward drop on each diode, then adjusted component values until the bench behavior matched what LTspice predicted with the real device parameters. I wasn’t expecting to need to do that until I quickly realized that my changing of parts could so drastically change the outcomes of the circuit. Not all parts are the same, and I’ve been learning to read the data sheet and understand low level characteristics ever since.</p>
         <p>Please visit Rod Elliott's site (<a href="https://sound-au.com/index.html">Elliott Sound Products</a>). It's one of the most genuinely useful resources on the internet for analog electronics.</p>
       </section>
@@ -147,7 +147,7 @@
       <section class="proj-section">
         <span class="eyebrow">02 &middot; How it works</span>
         <h2 class="proj-h2">How it works / the build</h2>
-        <p>Please go to <a href="https://sound-au.com/project217.htm">Elliott’s website</a> for the schematic, I’ll only talk about the component choices that weren't obvious to me, and what I changed.</p>
+        <p>Please go to <a href="https://sound-au.com/index.html">Elliott’s website</a> for the schematic, I’ll only talk about the component choices that weren't obvious to me, and what I changed.</p>
         <p>Topology: complementary push-pull Class AB. A 2N3906 PNP at the input feeds a VAS built around 2N2222 transistors. A six-diode string (1N4007 × 6) sets the bias across the output stage; a potentiometer (R14) adjusts quiescent current. The goal with the potentiometer is finding the point where crossover distortion is acceptably low without running idle dissipation up to the point where the heatsink gets unhappy.</p>
         <p>The output transistors are <strong>MJL3281A</strong> (NPN) and <strong>MJL1302A</strong> (PNP). The 8 Ω woofer at 8.70 W output draws roughly 1.65 A peak — well past what any 2N-series device in our kit could handle continuously. Both are mounted to a 150×100×18 mm aluminum heatsink. I checked the chip temperatures under full drive by touch.</p>
         <p>The speaker is a <strong>4PF-8 4″ surround woofer</strong>, f<sub>s</sub> ≈ 137 Hz, usable to about 10 kHz. I wanted to have 3 speakers with crossover, but I quickly realized that this project was taking a while and speakers are expensive.</p>
@@ -279,7 +279,7 @@
       <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">LTspice &middot; bench PSU &middot; TBS1064 oscilloscope &middot; hand measurements</span></div>
       <div class="meta-row"><span class="meta-k">Output transistors</span><span class="meta-v">MJL3281A (NPN) &middot; MJL1302A (PNP)</span></div>
       <div class="meta-row"><span class="meta-k">Speaker</span><span class="meta-v">4PF-8 4″ woofer &mdash; 8 Ω</span></div>
-      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://sound-au.com/project217.htm" target="_blank" rel="noopener">Rod Elliott P217</a></span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://sound-au.com/index.html" target="_blank" rel="noopener">Rod Elliott P217</a></span></div>
     </aside>
   </div>
 
