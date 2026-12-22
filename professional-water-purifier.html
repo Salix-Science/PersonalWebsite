@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<!-- PROFESSIONAL COPY. The personal one is project-water-purifier.html. They are separate: a change here does not change that page. -->
+<html lang="en" data-copy="professional">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Lab Water Purifier — Willow</title>
+<meta name="description" content="How a Barnstead EASYpure RoDi turns tap water into ultrapure water, and what its display is saying.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=15">
+<style>
+.gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+  .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
+  .schem{margin:4px 0 18px}
+  .table-scroll{overflow-x:auto;margin:14px 0 6px}
+  .spec-table{border-collapse:collapse;width:100%;font-size:.94rem}
+  .spec-table th,.spec-table td{text-align:left;padding:.5em .6em .5em 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .spec-table thead th{border-bottom:2px solid var(--ink)}
+  .table-note{color:var(--muted);font-size:.94rem}
+  .eq{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin-bottom:1em}
+  .eq math{font-size:1.25rem;width:max-content}
+  .flow{margin:20px 0 28px}
+  .flow-group{border:2px solid var(--ink);background:var(--scrap);padding:16px 18px}
+  .flow-group + .flow-group{margin-top:44px;position:relative}
+  .flow-group + .flow-group::before{content:"\2193" / "";position:absolute;top:-42px;left:0;right:0;text-align:center;font-size:1.5rem;line-height:38px}
+  .flow-loop{border-style:dashed}
+  .flow-group h3{font-size:1.05rem;line-height:1.3;margin-bottom:.4em;color:var(--pink-text)}
+  .flow-group ol,.flow-group ul{padding-left:1.3em}
+  .flow-group li + li{margin-top:.5em}
+  .proj-main sup{font-size:14px;line-height:0}
+</style>
+</head>
+<body>
+
+<!-- There are two copies of this page: project-water-purifier.html and professional-water-purifier.html. Update both. Replace each <p class="placeholder"> with your own words. -->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html?site=professional">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html?site=professional#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--wip">In progress</span>
+      <span class="proj-kicker">Lab equipment &middot; water</span>
+    </div>
+    <h1 class="proj-title">Lab Water Purifier</h1>
+    <p class="proj-spec">Barnstead EASYpure RoDi &middot; reverse osmosis, deionization and UV</p>
+    <div class="chips"><span class="chip">lab equipment</span><span class="chip">ultrapure water</span></div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <div data-viewer>
+        <figure class="proj-fig">
+          <a href="img/purifier.webp"><img src="img/purifier.webp" alt="Beige benchtop water purifier with a dispensing nozzle on the left. The green display reads 13.0 megohm centimeters, with one green light and one red light beside it" width="1412" height="1140" loading="lazy"></a>
+          <figcaption>Reading 13.0 MΩ&middot;cm. New, it is rated for 18.2.</figcaption>
+        </figure>
+      </div>
+
+      <section class="proj-section">
+        <span class="eyebrow">01 &middot; Overview</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>The Barnstead EASYpure RoDi turns tap water into ultrapure water at the bench. In semiconductor work, rinse water has to be this clean because whatever is dissolved in it stays on the wafer when it dries.</p>
+        <p class="placeholder">Coming soon: how I ended up with this machine and what I did to it.</p>
+        <div class="stat-strip">
+          <div class="stat"><span>Rated purity</span>18.2 MΩ&middot;cm</div>
+          <div class="stat"><span>First photo</span>12.3 MΩ&middot;cm</div>
+          <div class="stat"><span>Later photo</span>13.0 MΩ&middot;cm</div>
+        </div>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; How it works</span>
+        <h2 class="proj-h2">From tap to ultrapure</h2>
+        <p>The machine cleans water twice: a rough pass to fill a tank, then a loop that keeps polishing what is in the tank.</p>
+        <div class="flow">
+          <div class="flow-group">
+            <h3>Fill the tank</h3>
+            <ol>
+              <li><b>Carbon prefilter</b> (D50246). First stop for tap water.</li>
+              <li><b>Reverse osmosis membrane.</b> Pressure pushes water through and leaves most of the dissolved salt behind. The salty leftovers go down the drain.</li>
+              <li><b>Reservoir.</b> Holds about 6.5 liters.</li>
+            </ol>
+          </div>
+          <div class="flow-group flow-loop">
+            <h3>Polish it in a loop</h3>
+            <ul>
+              <li><b>Ultrapure cartridge</b> (D50233). Mixed resin beads swap the last ions for H<sup>+</sup> and OH<sup>&minus;</sup>, which make water.</li>
+              <li><b>UV lamp</b> (LMX13). Breaks organic molecules into small charged pieces.</li>
+              <li><b>High purity, low TOC cartridge</b> (D50229). More resin, for ions and leftover organics.</li>
+            </ul>
+          </div>
+          <div class="flow-group">
+            <h3>Dispense</h3>
+            <ul>
+              <li><b>0.2 µm final filter.</b> Catches particles and bacteria on the way out.</li>
+            </ul>
+          </div>
+        </div>
+        <h3 class="proj-sub">Why a UV lamp?</h3>
+        <p>Resin only grabs things with a charge, and many organic molecules have none. The lamp shines at 254 nm and 185 nm. Water absorbs the 185 nm light and splits, making hydroxyl radicals that tear organics apart. The charged pieces are something resin can catch.</p>
+        <p>The lamp contains mercury, which is what the Hg on the glass means. It can't go in the trash, and nobody should look at it while it's lit.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Results</span>
+        <h2 class="proj-h2">Reading the display</h2>
+        <p>The number on the front is resistivity: how badly the water conducts electricity. Ions carry current, so fewer ions means a higher number. Its inverse is conductivity:</p>
+        <div class="eq" tabindex="0" role="region" aria-label="Conductivity equation"><math display="block"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ρ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12.3</mn><mtext>&#160;MΩ·cm</mtext></mrow></mfrac><mo>=</mo><mn>0.081</mn><mtext>&#160;µS/cm</mtext></mrow></math></div>
+        <p>Even perfect water conducts a little, because some of it splits into H<sup>+</sup> and OH<sup>&minus;</sup>. That is why the scale tops out at 18.2 MΩ&middot;cm at 25 &deg;C. Anything conducting beyond that is contamination. If all of it were table salt:</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Readings"><table class="spec-table"><thead><tr><th>Reading</th><th>Conductivity</th><th>Salt equivalent</th></tr></thead><tbody><tr><th scope="row">12.3 MΩ&middot;cm</th><td>0.081 µS/cm</td><td>about 12 ppb</td></tr><tr><th scope="row">13.0 MΩ&middot;cm</th><td>0.077 µS/cm</td><td>about 10 ppb</td></tr><tr><th scope="row">18.2 MΩ&middot;cm</th><td>0.055 µS/cm</td><td>none</td></tr></tbody></table></div>
+        <p class="table-note">Calculated from the two photos, using 126.4 S&middot;cm&sup2;/mol for salt. The real mix of ions is unknown.</p>
+        <p>So 12.3 is still very clean water. It just isn't what the machine was built to make.</p>
+        <h3 class="proj-sub">The red light</h3>
+        <p>In both photos the red "Low RO Purity" light is on. It means the reverse osmosis membrane is removing less than it should. Below 75% rejection, the machine sends that water to the drain instead of the tank. The manual gives three causes: a new membrane still rinsing out, one installed wrong, or a fouled one that needs replacing.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Notes</span>
+        <h2 class="proj-h2">Challenges &amp; what's next</h2>
+        <p>Two of the cartridges are labeled as expired in July 2011. The manual gives cartridges a two-year shelf life and says they lose capacity after that. A worn-out cartridge is also the first cause it lists for low resistivity.</p>
+        <p class="placeholder">Coming soon: what got replaced and how the reading changed.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Gallery</span>
+        <h2 class="proj-h2">Gallery</h2>
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/purifier-first-reading.webp"><img src="img/purifier-first-reading.webp" alt="The same purifier on an optical table, reading 12.3 megohm centimeters with the green and red lights on" width="1400" height="1630" loading="lazy"></a>
+            <figcaption>12.3 MΩ&middot;cm</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/purifier.webp"><img src="img/purifier.webp" alt="Beige benchtop water purifier with a dispensing nozzle on the left. The green display reads 13.0 megohm centimeters, with one green light and one red light beside it" width="1412" height="1140" loading="lazy"></a>
+            <figcaption>13.0 MΩ&middot;cm</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/purifier-cartridges.webp"><img src="img/purifier-cartridges.webp" alt="Three tall clear cartridges side by side in the back of the machine: two filled with dark blue and white resin beads, and one filled with tan material" width="1512" height="2016" loading="lazy"></a>
+            <figcaption>The three cartridges: D50233, D50229 and D50246</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/purifier-uv-lamp.webp"><img src="img/purifier-uv-lamp.webp" alt="A hand holding a thin glass ultraviolet lamp marked Hg for mercury, with a dark, rainbow-colored band near its white ceramic base" width="1512" height="2016" loading="lazy"></a>
+            <figcaption>The UV lamp, part LMX13</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
+      <div class="meta-row"><span class="meta-k">Machine</span><span class="meta-v">Barnstead EASYpure RoDi, Thermo Scientific</span></div>
+      <div class="meta-row"><span class="meta-k">Output</span><span class="meta-v">Up to 15 L a day</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://documents.thermofisher.com/TFS-Assets/LED/manuals/D01317~.pdf">Manual (PDF)</a><br><a href="https://www.thermofisher.com/order/catalog/product/D13321">Thermo product page</a><br><a href="https://cdn.hach.com/MA3415EC/at/cr7g46snm45c5vgpnfhpb6c/AQ-AppNote-TOC_Reduction_v1_EN.pdf">How 185 nm UV works (PDF)</a></span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="professional-oscilloscope.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">4 Channel Oscilloscope</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <p class="version-link"><a href="project-water-purifier.html?site=personal">Personal version</a></p>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+</body>
+</html>
