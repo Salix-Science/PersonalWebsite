@@ -435,8 +435,12 @@
 .homefoot{max-width:760px;margin-top:56px;padding-top:20px;padding-bottom:48px;border-top:4px solid var(--ink)}
 @media(max-width:680px){.home h2{font-size:1.6rem}.nav{align-items:flex-start;padding:8px 14px}}
 .proj-fig img{display:block;max-width:100%;height:auto;margin:0 auto}
-.counter{margin-top:12px;color:var(--muted)}
-.counter img{display:inline-block;vertical-align:middle}
+.visitors{display:flex;align-items:center;gap:12px;margin-top:16px}
+.visitors[hidden]{display:none}
+.visitors-digits{display:inline-flex;gap:2px;padding:4px;background:#171411;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--shadow)}
+.visitors-digits span{width:1.35em;text-align:center;font-weight:700;font-size:1.25rem;line-height:1.6;color:#faf7ee;
+  background:linear-gradient(#3a342d 0 48%,#000 48% 52%,#2a251f 52%)}
+.visitors-digits span:last-child{background:linear-gradient(#f0468f 0 50%,#e92a7c 50%);color:#000}
 
 /* ============ GALLERY VIEWER ============ */
 .shot a,.result-fig a{display:block;cursor:zoom-in}
