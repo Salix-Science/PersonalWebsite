@@ -532,6 +532,9 @@
 .banners a img{image-rendering:pixelated}
 .banners .sticker img{image-rendering:auto}
 .banners .wide-link{width:468px}
+.banners .side-photo{margin:0}
+.banners .side-photo a{display:block;cursor:zoom-in}
+.banners .side-photo img{image-rendering:auto;border:2px solid var(--ink);box-sizing:border-box}
 .banners .side-graph{width:160px;box-sizing:border-box;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--shadow)}
 @media(min-width:1160px){
   .banners-left,.banners-right{position:absolute;top:36px;width:160px;flex-direction:column;margin:0}
