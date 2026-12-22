@@ -19,8 +19,8 @@
   })();
 </script>
 
-<script src="site.js"></script>
-<link rel="stylesheet" href="styles.css?v=13">
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <!-- Asked once, on a first visit. Skip it with ?site=professional or ?site=personal. See site.js. -->
@@ -64,19 +64,20 @@
   <!-- MP3 player. It plays whatever is in the mp3 folder; see mp3/README.txt. -->
   <section class="radio" hidden></section>
 
-  <!-- HOW TO ADD AN ENTRY: copy one <li>...</li>, change the link, the meta line and the sentence. Newest goes first. -->
+  <!-- HOW TO ADD AN ENTRY: copy one <li>...</li>, change the link, the meta line and the sentence. Newest goes first.
+       Project pages have two copies, so their entries have two links: data-only="personal" to project-*.html and data-only="professional" to professional-*.html. -->
 
   <section id="work">
     <h2>Projects</h2>
     <ul class="index">
-      <li><h3><a href="project-class-ab-amplifier.html">Class AB Amplifier</a></h3><p class="meta">Complete &middot; Spring 2026</p><p>A discrete power amp tweaked slightly from Rod Elliott's P217 with thermal analysis and efficiency plots.</p></li>
+      <li><h3><a data-only="personal" href="project-class-ab-amplifier.html">Class AB Amplifier</a><a data-only="professional" href="professional-class-ab-amplifier.html">Class AB Amplifier</a></h3><p class="meta">Complete &middot; Spring 2026</p><p>A discrete power amp tweaked slightly from Rod Elliott's P217 with thermal analysis and efficiency plots.</p></li>
       <li><h3><a href="https://circuitspractice.org">circuitspractice.org</a></h3><p class="meta">Live</p><p>An open educational resource for circuit analysis.</p></li>
     </ul>
 
     <h3 class="group">On the bench</h3>
     <p class="note">In progress. Each one gets a link when it has a write-up.</p>
     <ul class="index">
-      <li><h3><a href="project-oscilloscope.html">4 Channel Oscilloscope</a></h3><p>A portable four-channel scope for signals up to 1 MHz, built with a dsPIC33 and an ESP32-S3.</p></li>
+      <li><h3><a data-only="personal" href="project-oscilloscope.html">4 Channel Oscilloscope</a><a data-only="professional" href="professional-oscilloscope.html">4 Channel Oscilloscope</a></h3><p>A portable four-channel scope for signals up to 1 MHz, built with a dsPIC33 and an ESP32-S3.</p></li>
       <li><h3><span class="nolink">Printer Fleet Dashboard</span></h3><p>Full-stack monitoring for a fleet of 18 Bambu and Prusa printers.</p></li>
       <li><h3><span class="nolink">Flying-Probe PCB Tester</span></h3><p>Probes on a CoreXY motion system measuring impedance point-to-point, so a bare board gets tested without a custom fixture.</p></li>
       <li><h3><span class="nolink">Laser-Doped Diode</span></h3><p>Driving dopant into silicon with a laser to form a working junction using close to hobbyist equipment.</p></li>
@@ -87,7 +88,7 @@
   <section id="research">
     <h2>Research</h2>
     <ul class="index">
-      <li><h3><a href="project-sio2-thickness.html">SiO&#8322; Thin-Film Thickness</a></h3><p class="meta">Prof. Gokirmak &middot; semiconductor fabrication &middot; Spring 2026</p><p>I built a Python program to measure SiO&#8322; thickness on silicon with an OceanOptics HR2000+. Result: 90.36 nm, RMSE 0.0097. <a href="writing-sio2-thickness.html">Lab report</a></p></li>
+      <li><h3><a data-only="personal" href="project-sio2-thickness.html">SiO&#8322; Thin-Film Thickness</a><a data-only="professional" href="professional-sio2-thickness.html">SiO&#8322; Thin-Film Thickness</a></h3><p class="meta">Prof. Gokirmak &middot; semiconductor fabrication &middot; Spring 2026</p><p>I built a Python program to measure SiO&#8322; thickness on silicon with an OceanOptics HR2000+. Result: 90.36 nm, RMSE 0.0097. <a href="writing-sio2-thickness.html">Lab report</a></p></li>
       <li><h3><span class="nolink">Microring resonators</span></h3><p class="meta">Prof. Wang &middot; integrated photonics</p><p>Microring and microdisk resonators for dense wavelength-division multiplexing. I am now working towards designing systems in ANSYS Lumerical to address AI power dissipation bottlenecks.</p></li>
     </ul>
   </section>

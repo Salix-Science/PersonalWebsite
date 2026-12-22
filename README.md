@@ -8,7 +8,8 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | --- | --- |
 | `index.html` | Home page: a plain list of everything |
 | `about.html` | Full bio |
-| `project-*.html` | Project write-ups |
+| `project-*.html` | Project write-ups, personal copy |
+| `professional-*.html` | The same projects, professional copy. Separate files: fix a number in one and you must fix it in the other |
 | `writing-*.html` | Poems, stories, essays, lab reports |
 | `styles.css`, `app.js` | Styles, plus the theme switch and contact form |
 | `site.js` | Professional or personal version. Send professors to `willowpichardo.com/?site=professional` |
@@ -27,6 +28,7 @@ The thickness software lives in [FilmThickness](https://github.com/Salix-Science
 1. Fill in every placeholder in the page.
 2. Move it from `_drafts/` to the top level. Its links only work from there.
 3. Add an `<li>` for it in `index.html`. Newest goes first.
+4. For a professional copy, duplicate the page as `professional-NAME.html`, put `data-copy="professional"` on its `<html>` tag, and put `data-professional-copy="professional-NAME.html"` on the personal one. Copy how the home page links to the amplifier.
 
 ## Before adding a video
 

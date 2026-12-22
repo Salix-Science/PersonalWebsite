@@ -14,8 +14,18 @@
   var asked = null, saved = null;
   try{ asked = valid(new URLSearchParams(location.search).get('site')); }catch(e){}
   try{ saved = valid(localStorage.getItem(KEY)); }catch(e){}
+
+  // Project pages have two copies. The professional copy always looks professional, whatever was chosen before.
+  if(root.getAttribute('data-copy') === 'professional'){
+    if(asked === 'professional' || !saved) use('professional');
+    else root.setAttribute('data-site', 'professional');
+    return;
+  }
   if(asked) use(asked);
   else if(saved) root.setAttribute('data-site', saved);
+  // On the personal copy, send professional visitors to the other one.
+  var other = root.getAttribute('data-professional-copy');
+  if(other && root.getAttribute('data-site') === 'professional') location.replace(other + location.hash);
 
   document.addEventListener('DOMContentLoaded', function(){
     var chooser = document.querySelector('.chooser');

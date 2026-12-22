@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<!-- PROFESSIONAL COPY. The personal one is project-class-ab-amplifier.html. They are separate: a change here does not change that page. -->
+<html lang="en" data-copy="professional">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class AB Amplifier — Willow</title>
+<meta name="description" content="Class AB Amplifier: MJL3281A / MJL1302A outputs &middot; 23.6 Vpp from a 30 V supply">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=14">
+<style>
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html?site=professional">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html?site=professional#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--ship">Complete</span>
+      <span class="proj-kicker">Hardware &middot; analog</span>
+    </div>
+    <h1 class="proj-title">Class AB Amplifier</h1>
+    <p class="proj-spec">MJL3281A / MJL1302A outputs &middot; 23.6 Vpp from a 30 V supply</p>
+    <div class="chips"><span class="chip">analog</span><span class="chip">audio</span><span class="chip">ltspice</span></div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <!-- Hero: efficiency graph as the lead visual -->
+      <figure class="proj-fig">
+        <img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%">
+        <figcaption>Theoretical efficiency vs. output swing &mdash; an ideal Class B stage reaches 61.8% at my 23.6 Vpp maximum on a 30 V supply.</figcaption>
+      </figure>
+
+      <!-- 01 Overview -->
+      <section class="proj-section">
+        <span class="eyebrow">01 &middot; Overview</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>ECE 3201 final project, Spring 2026, built with Karen He. I had the option to build whatever I wanted using transistors, diodes, or fundamental components such as resistors/capacitors/inductors. We were expressly told no op-amps. I think audio amplifiers are super cool and I had only made a simple one with a bunch of 4556AD’s driving a 1 Watt speaker, so I wanted to really challenge us with an analog amplifier that drove more than just a small speaker. This project only cost around $40.</p>
+        <p>My first real start in research was with Rod Elliott's <a href="https://sound-au.com/project217.htm">P217</a>. Despite my interest, I had never seen a full analog amplifier design before. Our class was purely theoretical, and our application labs used only one or two transistors where we just measured basic characteristics like frequency response or biasing. I still remain astonished that people were just designing these things on the fly and I aspire to have their skills one day.</p>
+        <p>I followed Elliott’s schematic but I hand-measured V<sub>be</sub> on each transistor and forward drop on each diode, then adjusted component values until the bench behavior matched what LTspice predicted with the real device parameters. I wasn’t expecting to need to do that until I quickly realized that my changing of parts could so drastically change the outcomes of the circuit. Not all parts are the same, and I’ve been learning to read the data sheet and understand low level characteristics ever since.</p>
+        <p>Please visit Rod Elliott's site (<a href="https://sound-au.com/index.html">Elliott Sound Products</a>). It's one of the most genuinely useful resources on the internet for analog electronics.</p>
+      </section>
+
+      <!-- 02 Build -->
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; How it works</span>
+        <h2 class="proj-h2">How it works / the build</h2>
+        <p>Please go to <a href="https://sound-au.com/project217.htm">Elliott’s website</a> for the schematic, I’ll only talk about the component choices that weren't obvious to me, and what I changed.</p>
+        <p>Topology: complementary push-pull Class AB. A 2N3906 PNP at the input feeds a VAS built around 2N2222 transistors. A six-diode string (1N4007 × 6) sets the bias across the output stage; a potentiometer (R14) adjusts quiescent current. The goal with the potentiometer is finding the point where crossover distortion is acceptably low without running idle dissipation up to the point where the heatsink gets unhappy.</p>
+        <p>The output transistors are <strong>MJL3281A</strong> (NPN) and <strong>MJL1302A</strong> (PNP). The 8 Ω woofer at 8.70 W output draws roughly 1.65 A peak — well past what any 2N-series device in our kit could handle continuously. Both are mounted to a 150×100×18 mm aluminum heatsink. I checked the chip temperatures under full drive by touch.</p>
+        <p>The speaker is a <strong>4PF-8 4″ surround woofer</strong>, f<sub>s</sub> ≈ 137 Hz, usable to about 10 kHz. I wanted to have 3 speakers with crossover, but I quickly realized that this project was taking a while and speakers are expensive.</p>
+        <p>These were the values I used: R6 = 12 kΩ, R7 = R8 = 1.8 kΩ (VAS collectors), R9 = 82.5 Ω (bias), R15 = 20 kΩ (feedback). Supply bypassed with 47 µF ceramics; 4700 µF output cap; 330 µF AC input coupling. The feedback network was the main thing I tuned after measuring — the nominal P217 values gave a slightly different frequency response shape than what LTspice showed with the real V<sub>be</sub> measurements plugged in.</p>
+      </section>
+
+      <!-- 03 Results -->
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Results</span>
+        <h2 class="proj-h2">Results &amp; measurements</h2>
+
+        <div class="stat-strip">
+          <div class="stat"><span>Peak output</span>8.70 W</div>
+          <div class="stat"><span>Ideal efficiency, 23.6 Vpp</span>61.8 %</div>
+          <div class="stat"><span>Load</span>8 Ω</div>
+          <div class="stat"><span>Supply</span>30 V</div>
+          <div class="stat"><span>Idle dissipation</span>0.90 W</div>
+          <div class="stat"><span>Max dissipation</span>4.89 W</div>
+        </div>
+
+        <p>Maximum swing was 23.6 Vpp on a 30 V supply, which is 8.70 W if the load is a true 8 Ω. An ideal Class B stage at that swing is 61.8% efficient; the well-known 78.5% limit needs the output to swing the full 30 V. My readings worked out to 77.4%, which I presented in class and later realized is higher than ideal, so something in them is off. It’s likely the 8 Ω, since that's the woofer's nominal rating and not a measured impedance. I can’t retest that now, because after the project was graded, I doubled my supply voltage to 60 volts and destroyed the amplifier.</p>
+        <p>Idle dissipation sitting at 0.90 W with max at 4.89 W means the heatsink is adequately sized; it got warm but not uncomfortable to touch at sustained full drive. I used thermal paste and insulated the collectors using silicon pads.</p>
+        <p>Efficiency climbs with output swing as expected. The power budget chart below shows where the watts are going at each drive level: at low power most of it is heat, and that flips as you approach clip.</p>
+        <p>An FFT at 2.5 kHz showed a clean fundamental well above the harmonic floor. I don't have a proper distortion analyzer so I can't give you a THD number, but the scope FFT was cleaner than I expected from a breadboard build.</p>
+
+        <div class="results-grid">
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%"></a>
+            <figcaption>Theoretical efficiency vs. output swing, with my tested swings marked. The 78.5% limit needs a full-rail swing.</figcaption>
+          </figure>
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp"></a>
+            <figcaption>Power budget at each drive level: dissipated as heat (red), delivered to the load (blue). The full bar is the supply draw. Load power assumes 8 Ω.</figcaption>
+          </figure>
+          <figure class="result-fig result-fig--wide">
+            <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum"></a>
+            <figcaption>Calculated output transistor temperature — junction peaks at 31.9 °C at 14 Vpp, against a 125 °C safe limit. Uses the same 8 Ω assumption.</figcaption>
+          </figure>
+          <figure class="result-fig">
+            <a href="img/amp-fft.png"><img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor"></a>
+            <figcaption>FFT at 2.5 kHz — dominant fundamental, harmonic floor well below the noise.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 04 Notes -->
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Notes</span>
+        <h2 class="proj-h2">Challenges &amp; what's next</h2>
+        <p>The quiescent bias is where I was most troubled. Crossover distortion shows up immediately if you're too conservative, and idle dissipation climbs fast if you go too far the other way. I iterated the diode string count and the R14 potentiometer while watching both, which works but is slow. A dedicated bias circuit that stabilizes against temperature drift would make this a much less annoying procedure. Also, I replaced my diodes about 3 times because I accidentally used ones that weren’t properly rated.</p>
+        <p>The V<sub>be</sub> measurement pass was worth it. I measured each transistor on the bench before putting it in the circuit, plugged the real values into LTspice, and got a much tighter match between simulation and measured waveforms than I would have gotten with datasheet typicals. It takes maybe 20 extra minutes and it visibly improves the result. I used a FNIRSI component tester.</p>
+        <p>I’m not entirely sure if I’ll rebuild this particular project but if I do I will use a PCB and I’ll use a crossover circuit and split the bands between a subwoofer, the woofer, and a tweeter.</p>
+      </section>
+
+      <!-- 05 Demo Videos -->
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Demo</span>
+        <h2 class="proj-h2">Demo videos</h2>
+        <p>Bench clip: output waveform responding to music.</p>
+        <div class="video-grid">
+          <!-- The 2.5 kHz FFT clip is not in the repo. Add the file, then uncomment.
+          <figure class="vid-card">
+            <video controls preload="metadata">
+              <source src="img/amp-fft.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-fft.mp4">Download img/amp-fft.mp4</a>
+            </video>
+            <figcaption>FFT at 2.5 kHz &mdash; clean fundamental, harmonic floor well below noise.</figcaption>
+          </figure> -->
+          <!-- The idle bias clip is not in the repo. Add the file, then uncomment.
+          <figure class="vid-card">
+            <video controls preload="metadata">
+              <source src="img/amp-idle-bias.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-idle-bias.mp4">Download img/amp-idle-bias.mp4</a>
+            </video>
+            <figcaption>Idle bias measurement &mdash; 42 Hz resonance visible, 839 mV quiescent output.</figcaption>
+          </figure> -->
+          <figure class="vid-card">
+            <video controls preload="metadata">
+              <source src="img/amp-music-waveform.mp4" type="video/mp4">
+              Your browser doesn't support video. <a href="img/amp-music-waveform.mp4">Download the clip</a>
+            </video>
+            <figcaption>Output waveform responding to music input. CH1 = Output, CH2 = Input.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- 06 Gallery -->
+      <section class="proj-section">
+        <span class="eyebrow">06 &middot; Gallery</span>
+        <h2 class="proj-h2">Gallery</h2>
+        <!-- CAPTIONS: edit the words between <figcaption> and </figcaption>. They show under the photo here and in the viewer.
+             Any length works, and so do <b>bold</b>, <sub>subscripts</sub> and links.
+
+             NEW PHOTO: put the file in img/, paste this below, and fill it in (alt describes the photo for people who can't see it):
+
+          <figure class="shot">
+            <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
+            <figcaption>CAPTION</figcaption>
+          </figure>
+        -->
+        <div class="gallery">
+          <figure class="shot">
+            <a href="img/amp-efficiency.png"><img src="img/amp-efficiency.png" alt="Theoretical efficiency against output swing: a straight line from 0 to 78.5% at the full 30 Vpp, with the tested swings marked. 10 Vpp is 26.2%, 14 Vpp 36.7%, 18 Vpp 47.1%, 19.2 Vpp 50.3% and 23.6 Vpp 61.8%" loading="lazy"></a>
+            <figcaption>Theoretical efficiency</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/amp-power-budget.png"><img src="img/amp-power-budget.png" alt="Stacked bar chart of heat and load power. Supply power rises from 0.90 W at idle to 11.25 W at 23.6 Vpp; heat peaks at 4.89 W at 14 Vpp and falls to 2.55 W at 23.6 Vpp" loading="lazy"></a>
+            <figcaption>Power budget by drive level</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/amp-junction-temp.png"><img src="img/amp-junction-temp.png" alt="Calculated junction and heatsink temperature at each drive level. Junction goes from 26.3 °C at idle to a peak of 31.9 °C at 14 Vpp, then 28.6 °C at 23.6 Vpp, against a 125 °C safe limit and 150 °C absolute maximum" loading="lazy"></a>
+            <figcaption>Calculated transistor temperature</figcaption>
+          </figure>
+          <figure class="shot">
+            <a href="img/amp-fft.png"><img src="img/amp-fft.png" alt="Oscilloscope FFT showing a clean 2.5 kHz fundamental with low harmonic floor" loading="lazy"></a>
+            <figcaption>FFT &mdash; 2.5 kHz fundamental</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Complete</span></div>
+      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v">April 2026 – May 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v">Co-designer &amp; builder (w/ Karen He)</span></div>
+      <div class="meta-row"><span class="meta-k">Class</span><span class="meta-v">ECE 3201 &mdash; Spring 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">LTspice &middot; bench PSU &middot; TBS1064 oscilloscope &middot; hand measurements</span></div>
+      <div class="meta-row"><span class="meta-k">Output transistors</span><span class="meta-v">MJL3281A (NPN) &middot; MJL1302A (PNP)</span></div>
+      <div class="meta-row"><span class="meta-k">Speaker</span><span class="meta-v">4PF-8 4″ woofer &mdash; 8 Ω</span></div>
+      <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://sound-au.com/project217.htm" target="_blank" rel="noopener">Rod Elliott P217</a></span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="professional-sio2-thickness.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">SiO₂ Thin-Film Thickness</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html?site=professional#work">&larr; Back to all work</a>
+    <p class="version-link"><a href="project-class-ab-amplifier.html?site=personal">Personal version</a></p>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<!-- Raise the ?v= number here and on styles.css when you change those files, so browsers fetch the new copy. -->
+<script src="app.js?v=2"></script>
+</body>
+</html>
