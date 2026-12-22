@@ -21,6 +21,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `SiO2Report.pdf`, the `.pptx`, `OxideThickness.py` | Downloads, kept at the top level so existing links still work |
 
 The thickness software lives in [FilmThickness](https://github.com/Salix-Science/FilmThickness). `OxideThickness.py` here is the older version; no page links to it now.
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The bone in the browser tab |
 | `CNAME` | Custom domain. Do not delete |
 
 ## Publish a draft
