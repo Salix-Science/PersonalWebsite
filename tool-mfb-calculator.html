@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>MFB Bandpass Filter Calculator — Willow</title>
+<meta name="description" content="Analyze or design a multiple feedback bandpass filter in your browser: center frequency, Q, gain, E24 parts and op-amp requirements.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=15">
+<style>
+  .mfb{max-width:1120px}
+  .mfb .proj-hero{padding-bottom:0}
+  .mfb-lead{max-width:64ch}
+  .mfb-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+  .mfb-panel{border:2px solid var(--ink);background:var(--scrap);box-shadow:6px 7px 0 var(--shadow);padding:20px 18px;min-width:0}
+  .mfb-panel + .mfb-panel{margin-top:28px}
+  .mfb h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:1.25rem;line-height:1.1;margin-bottom:12px}
+  .mfb-tabs{display:flex;border:2px solid var(--ink);margin-bottom:18px}
+  .mfb-tabs button{flex:1;min-height:48px;padding:4px 10px;border:0;background:var(--paper);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+  .mfb-tabs button + button{border-left:2px solid var(--ink)}
+  .mfb-tabs button[aria-pressed="true"]{background:var(--pink);color:var(--on-pink)}
+  .mfb-fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 18px}
+  .mfb-field label{display:block;font-weight:700;font-size:.94rem;margin-bottom:4px}
+  .mfb-in{display:flex;align-items:center;gap:8px}
+  .mfb-in input{flex:1;min-width:0;width:100%;min-height:46px;padding:6px 10px;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0}
+  .mfb-in input:disabled{border-style:dashed;border-color:var(--line);color:var(--muted);-webkit-text-fill-color:var(--muted);opacity:1}
+  .mfb-in input[aria-invalid="true"]{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+  .mfb-in span{color:var(--muted);font-size:.94rem}
+  .mfb-err{display:block;color:var(--red);font-weight:700;font-size:.9rem;line-height:1.4}
+  .mfb-err:not(:empty){margin-top:4px}
+  .mfb-check{display:flex;align-items:center;gap:10px;min-height:46px;margin-top:8px;cursor:pointer}
+  .mfb-check input{width:20px;height:20px;flex:none;accent-color:var(--pink)}
+  .mfb-hint{color:var(--muted);font-size:.94rem;margin-top:14px}
+  .mfb fieldset{border:0;border-top:2px dashed var(--line);margin-top:18px;padding-top:14px}
+  .mfb legend{float:left;width:100%;font-weight:700;margin-bottom:10px}
+  .mfb legend + *{clear:both}
+  .mfb-send{min-height:48px;margin-top:10px;font-family:var(--mono);color:var(--ink)}
+  .mfb-send:disabled{opacity:.55;cursor:default}
+  .mfb-table{border-collapse:collapse;width:100%;margin-top:14px}
+  .mfb-table th,.mfb-table td{text-align:left;padding:.4em .5em .4em 0;border-bottom:1px solid var(--line)}
+  .mfb-table thead th{border-bottom:2px solid var(--ink)}
+  .mfb-note{font-weight:700;color:var(--red)}
+  .mfb-note:not(:empty){margin:10px 0}
+  .mfb-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 18px;padding:.45em 0;border-top:1px solid var(--line)}
+  .mfb-row:first-child{border-top:0}
+  .mfb-row dt{color:var(--muted)}
+  .mfb-row dd{font-weight:400;font-variant-numeric:tabular-nums}
+  .mfb-key dt{color:var(--ink)}
+  .mfb-key dd{font-weight:700;color:var(--pink-text)}
+  .mfb-row sub{font-size:14px;line-height:0}
+  .mfb-sch{container-type:inline-size}
+  .mfb-sch svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+  .mfb-sch path,.mfb-sch circle{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+  .mfb-sch .sc{stroke-width:3}
+  .mfb-sch .so{fill:var(--paper)}
+  .mfb-sch .sd circle{fill:var(--ink)}
+  .mfb-sch text{fill:var(--ink);font-family:var(--mono);font-size:15px}
+  .mfb-sch .sl{fill:var(--pink-text);font-weight:700}
+  .mfb-sch .sv{fill:var(--ink)}
+  @container (max-width:470px){.mfb-sch .sv{display:none}.mfb-sch text{font-size:25px}}
+  .mfb-plot{min-height:270px;touch-action:pan-y;cursor:crosshair}
+  .mfb-plot svg{display:block}
+  .mfb-plot text{fill:var(--ink);font-family:var(--mono);font-size:14px}
+  .mfb-plot .pg{stroke:var(--line);stroke-opacity:.4}
+  .mfb-plot .p3{stroke:var(--ink);stroke-dasharray:5 5}
+  .mfb-plot .pb{fill:none;stroke:var(--ink);stroke-width:2}
+  .mfb-plot .pc{fill:none;stroke:var(--pink);stroke-width:3;stroke-linejoin:round}
+  .mfb-plot .pu{stroke:var(--ink)}
+  .mfb-plot circle{fill:var(--pink);stroke:var(--ink);stroke-width:2}
+  .mfb-read{color:var(--muted);font-size:.94rem;margin-top:8px}
+  .mfb-math{margin-top:40px}
+  .mfb-math p{max-width:64ch;margin-bottom:1em}
+  .mfb-math math{font-size:1.3rem;width:max-content}
+  .mfb-eqs{display:flex;flex-wrap:wrap;gap:18px 48px;margin-bottom:1.2em}
+  .mfb-eq{overflow-x:auto;overflow-y:hidden;padding:6px 0;margin-bottom:1em}
+  [data-site="professional"] :is(.mfb-panel,.mfb-tabs,.mfb-in input){border-width:1px;border-color:var(--line)}
+  [data-site="professional"] .mfb-tabs button + button{border-left-width:1px}
+  @media(min-width:960px){.mfb-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+</style>
+</head>
+<body>
+
+<!-- One page for both versions of the site: it takes the professional or personal look from site.js. The math and drawing are in mfb.js. -->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main class="mfb wrap">
+  <header class="proj-hero">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--live">Live</span>
+      <span class="proj-kicker">Calculator &middot; analog filters</span>
+    </div>
+    <h1 class="proj-title">MFB Bandpass Filter Calculator</h1>
+    <p class="mfb-lead">Type in your parts to see what the filter does, or type in the filter you want to get the parts. It also tells you how fast the op-amp has to be.</p>
+    <noscript><p class="mfb-note">This calculator needs JavaScript turned on.</p></noscript>
+  </header>
+
+  <div class="mfb-grid">
+    <div>
+      <form class="mfb-panel" id="mfb-form">
+        <div class="mfb-tabs" role="group" aria-label="What to calculate">
+          <button type="button" id="mfb-tab-analyze" aria-pressed="true">Analyze parts</button>
+          <button type="button" id="mfb-tab-design" aria-pressed="false">Design a filter</button>
+        </div>
+
+        <div id="mfb-analyze">
+          <div class="mfb-fields">
+          <div class="mfb-field">
+            <label for="mfb-r1">R1 (input)</label>
+            <span class="mfb-in"><input id="mfb-r1" type="text" value="10k" data-eg="10k or 4k7" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-r1-err"><span>&Omega;</span></span>
+            <span class="mfb-err" id="mfb-r1-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-r2">R2 (to ground)</label>
+            <span class="mfb-in"><input id="mfb-r2" type="text" value="1k" data-eg="10k or 4k7" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-r2-err"><span>&Omega;</span></span>
+            <span class="mfb-err" id="mfb-r2-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-r3">R3 (feedback)</label>
+            <span class="mfb-in"><input id="mfb-r3" type="text" value="100k" data-eg="10k or 4k7" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-r3-err"><span>&Omega;</span></span>
+            <span class="mfb-err" id="mfb-r3-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-c1">C1 (to Vout)</label>
+            <span class="mfb-in"><input id="mfb-c1" type="text" value="10n" data-eg="10n or 2.2u" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-c1-err"><span>F</span></span>
+            <span class="mfb-err" id="mfb-c1-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-c2">C2 (to V&minus;)</label>
+            <span class="mfb-in"><input id="mfb-c2" type="text" value="10n" data-eg="10n or 2.2u" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-c2-err"><span>F</span></span>
+            <span class="mfb-err" id="mfb-c2-err"></span>
+          </div>
+          </div>
+          <label class="mfb-check"><input type="checkbox" id="mfb-same" checked> C2 = C1</label>
+        </div>
+
+        <div id="mfb-design" hidden>
+          <div class="mfb-fields">
+          <div class="mfb-field">
+            <label for="mfb-f0">Center frequency</label>
+            <span class="mfb-in"><input id="mfb-f0" type="text" value="1k" data-eg="1k or 440" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-f0-err"><span>Hz</span></span>
+            <span class="mfb-err" id="mfb-f0-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-q">Q</label>
+            <span class="mfb-in"><input id="mfb-q" type="text" value="5" data-eg="5" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-q-err"><span></span></span>
+            <span class="mfb-err" id="mfb-q-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-a">Gain at center</label>
+            <span class="mfb-in"><input id="mfb-a" type="text" value="2" data-eg="2" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-a-err"><span>V/V</span></span>
+            <span class="mfb-err" id="mfb-a-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-c">C1 and C2</label>
+            <span class="mfb-in"><input id="mfb-c" type="text" value="10n" data-eg="10n or 2.2u" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-c-err"><span>F</span></span>
+            <span class="mfb-err" id="mfb-c-err"></span>
+          </div>
+          </div>
+          <label class="mfb-check"><input type="checkbox" id="mfb-snap" checked> Round to E24 resistors</label>
+          <div id="mfb-parts"></div>
+          <p class="mfb-note" id="mfb-warn" role="status"></p>
+          <button class="btn mfb-send" type="button" id="mfb-send">Send to Analyze</button>
+        </div>
+
+        <fieldset>
+          <legend>Input amplitude, for slew rate</legend>
+          <div class="mfb-fields">
+          <div class="mfb-field">
+            <label for="mfb-vlo">Smallest peak</label>
+            <span class="mfb-in"><input id="mfb-vlo" type="text" value="100m" data-eg="100m or 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-vlo-err"><span>Vpk</span></span>
+            <span class="mfb-err" id="mfb-vlo-err"></span>
+          </div>
+          <div class="mfb-field">
+            <label for="mfb-vhi">Largest peak</label>
+            <span class="mfb-in"><input id="mfb-vhi" type="text" value="1" data-eg="100m or 1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="mfb-vhi-err"><span>Vpk</span></span>
+            <span class="mfb-err" id="mfb-vhi-err"></span>
+          </div>
+          </div>
+        </fieldset>
+        <p class="mfb-hint">Shorthand works: 10k, 4k7, 2.2n, 1meg. Capital M is mega, small m is milli.</p>
+      </form>
+
+      <section class="mfb-panel mfb-out" aria-label="Filter results">
+        <p class="mfb-note" id="mfb-stale" role="status"></p>
+        <h2>Filter</h2>
+        <dl id="mfb-filter"></dl>
+      </section>
+    </div>
+
+    <div>
+      <section class="mfb-panel">
+        <h2>Circuit</h2>
+        <div class="mfb-sch">
+          <svg viewBox="2 0 556 272" role="img" aria-label="Circuit: Vin goes through R1 to a middle node. From there R2 goes to ground, C1 goes to Vout, and C2 goes to the op-amp's inverting input. R3 connects Vout back to the inverting input. The non-inverting input is grounded.">
+            <path class="sw" d="M35 170L78.5 170L84.5 163L90.5 177L96.5 163L102.5 177L108.5 163L114.5 177L120.5 163L126.5 170L170 170M170 170L170 183.5L163 189.5L177 195.5L163 201.5L177 207.5L163 213.5L177 219.5L163 225.5L170 231.5L170 245M170 245V253M156 253H184M161 258H179M166 263H174M170 170H230M240 170H300M170 50H320M330 50H480M300 170H340M170 170V50M300 170V110M300 110L366 110L372 103L378 117L384 103L390 117L396 103L402 117L408 103L414 110L480 110M315 235V243M301 243H329M306 248H324M311 253H319M340 210H315V235M430 190H515M480 50V190"/><path class="sc" d="M230 156V184M240 156V184M320 36V64M330 36V64"/>
+            <path class="so" d="M340 145V235L430 190Z"/>
+            <path class="sw" d="M346 170H356M346 210H356M351 205V215"/>
+            <g class="sd"><circle cx="170" cy="170" r="4"/><circle cx="300" cy="170" r="4"/><circle cx="480" cy="110" r="4"/><circle cx="480" cy="190" r="4"/></g>
+            <circle class="so" cx="30" cy="170" r="5"/><circle class="so" cx="520" cy="190" r="5"/>
+            <text x="32" y="156" text-anchor="middle">Vin</text><text x="520" y="174" text-anchor="middle">Vout</text>
+            <text class="sl" x="104" y="156" text-anchor="middle">R1<tspan class="sv" id="sch-R1"></tspan></text><text class="sl" x="186" y="212" text-anchor="start">R2<tspan class="sv" id="sch-R2"></tspan></text><text class="sl" x="325" y="28" text-anchor="middle">C1<tspan class="sv" id="sch-C1"></tspan></text><text class="sl" x="235" y="148" text-anchor="middle">C2<tspan class="sv" id="sch-C2"></tspan></text><text class="sl" x="390" y="96" text-anchor="middle">R3<tspan class="sv" id="sch-R3"></tspan></text>
+          </svg>
+        </div>
+      </section>
+      <section class="mfb-panel">
+        <h2>Frequency response</h2>
+        <div class="mfb-plot" id="mfb-plot"></div>
+        <p class="mfb-read" id="mfb-read"></p>
+      </section>
+      <section class="mfb-panel" aria-label="Op-amp results">
+        <h2>Op-amp needs</h2>
+        <dl id="mfb-opamp"></dl>
+      </section>
+    </div>
+  </div>
+
+  <section class="mfb-math">
+    <h2>The math</h2>
+    <p>This is the inverting multiple feedback bandpass, also called Deliyannis-Friend. It is not a Sallen-Key circuit: the op-amp works as an inverting integrator with two feedback paths. Its transfer function is</p>
+    <div class="mfb-eq" tabindex="0" role="region" aria-label="Transfer function"><math display="block"><mrow><mi>H</mi><mo stretchy="false">(</mo><mi>s</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mfrac><mfrac><mi>s</mi><mrow><msub><mi>R</mi><mn>1</mn></msub><msub><mi>C</mi><mn>1</mn></msub></mrow></mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mi>s</mi><mfrac><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac><mo>+</mo><mfrac><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></mrow></mfrac></mrow></math></div>
+    <p>which gives the center frequency, Q and gain:</p>
+    <div class="mfb-eqs"><math display="block"><mrow><msub><mi>ω</mi><mn>0</mn></msub><mo>=</mo><msqrt><mfrac><mrow><mfrac><mn>1</mn><msub><mi>R</mi><mn>1</mn></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>R</mi><mn>2</mn></msub></mfrac></mrow><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></msqrt></mrow></math><math display="block"><mrow><mi>Q</mi><mo>=</mo><mfrac><mrow><msub><mi>ω</mi><mn>0</mn></msub><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>1</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow></mrow><mrow><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub></mrow></mfrac></mrow></math><math display="block"><mrow><msub><mi>A</mi><mn>0</mn></msub><mo>=</mo><mfrac><mrow><msub><mi>R</mi><mn>3</mn></msub><msub><mi>C</mi><mn>2</mn></msub></mrow><mrow><msub><mi>R</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>C</mi><mn>1</mn></msub><mo>+</mo><msub><mi>C</mi><mn>2</mn></msub><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div>
+    <p>These assume an ideal op-amp. The gain bandwidth result is the larger of two rules of thumb. The slew rate is the steepest the output can get at any single frequency, which can land above the center frequency.</p>
+  </section>
+
+  <footer class="proj-footer">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+    <div style="margin-top:16px"><span class="badge">Work like you're running out of time.</span></div>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+<script src="mfb.js"></script>
+</body>
+</html>
