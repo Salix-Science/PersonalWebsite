@@ -19,7 +19,7 @@
   })();
 </script>
 
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -48,6 +48,9 @@
     <p class="lead">I'm a UConn electrical engineering student, working in two research labs and as a Circuits TA.</p>
     <p>Ambitions by day. <b>Unfinished</b> projects by night (finished eventually...) <a href="about.html">Full bio</a></p>
   </header>
+
+  <!-- MP3 player. It plays whatever is in the mp3 folder; see mp3/README.txt. -->
+  <section class="radio" hidden></section>
 
   <!-- HOW TO ADD AN ENTRY: copy one <li>...</li>, change the link, the meta line and the sentence. Newest goes first. -->
 
@@ -141,5 +144,6 @@
 </footer>
 
 <script src="app.js"></script>
+<script src="radio.js"></script>
 </body>
 </html>

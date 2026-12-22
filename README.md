@@ -11,6 +11,8 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `project-*.html` | Project write-ups |
 | `writing-*.html` | Poems, stories, essays, lab reports |
 | `styles.css`, `app.js` | Styles, plus the theme switch and contact form |
+| `mp3/` | Songs for the home page player. Drop MP3s in; see `mp3/README.txt` |
+| `radio.js`, `radio.html`, `playlist.json` | The player, its pop-out window, and the song list GitHub fills in |
 | `img/`, `fonts/` | Pictures, video and self-hosted fonts |
 | `_drafts/` | Unfinished pages. GitHub Pages does not publish this folder |
 | `SiO2Report.pdf`, the `.pptx`, `OxideThickness.py` | Downloads, kept at the top level so existing links still work |
