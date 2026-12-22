@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Starlab Planetarium Shows — Willow</title>
+<meta name="description" content="Planetarium shows Willow gave to elementary students as president of the Ridgefield High School Astronomy Club.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=15">
+<style>
+  .sky{margin:0 0 30px}
+  .sky svg{max-width:none}
+  .sky .sk{fill:#171411;stroke:var(--ink);stroke-width:4}
+  .sky .st{fill:#f1ede2}
+  .sky .bgst{opacity:.6}
+  .sky .sl{fill:none;stroke:#f1ede2;stroke-width:1.6}
+  .sky .sp{stroke:#ff5c9e;stroke-width:2;stroke-dasharray:5 5}
+  .sky text{fill:#f1ede2;font-family:var(--mono);font-size:17px}
+  @media(max-width:560px){.sky text{font-size:25px}}
+  .sky .pe{fill:#5a544a}
+  .sky .gr{stroke:var(--ink);stroke-width:4}
+  [data-site="professional"] .sky .sp{stroke:#8fbbe6}
+  .talk{max-width:760px}
+  .talk p{max-width:64ch;margin-bottom:1em}
+  .talk h2{margin-top:1.6em}
+</style>
+</head>
+<body>
+
+<!-- One page for both versions of the site: it takes the professional or personal look from site.js. -->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html#teaching">&larr; teaching</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main class="talk wrap">
+  <header class="proj-hero">
+    <a class="proj-back" href="index.html#teaching">&larr; Back to teaching</a>
+    <h1 class="proj-title">Starlab Planetarium Shows</h1>
+    <p class="proj-spec">President, Ridgefield High School Astronomy Club</p>
+  </header>
+
+  <figure class="proj-fig sky">
+          <svg viewBox="0 0 480 290" role="img" aria-label="Drawing of people sitting inside a dome under projected stars. The two stars at the end of the Big Dipper's bowl point to Polaris, the North Star.">
+            <path class="sk" d="M28 262A212 222 0 0 1 452 262Z"/>
+            <g class="st bgst"><circle cx="201" cy="60" r="0.8"/><circle cx="160" cy="223" r="0.8"/><circle cx="134" cy="135" r="1"/><circle cx="346" cy="191" r="1"/><circle cx="131" cy="211" r="1.3"/><circle cx="357" cy="186" r="0.8"/><circle cx="380" cy="217" r="1"/><circle cx="83" cy="148" r="1.3"/><circle cx="144" cy="85" r="1.3"/><circle cx="161" cy="167" r="1"/><circle cx="372" cy="129" r="1"/><circle cx="149" cy="185" r="0.8"/><circle cx="157" cy="134" r="1"/><circle cx="316" cy="58" r="1.3"/><circle cx="124" cy="110" r="0.8"/><circle cx="291" cy="116" r="0.8"/><circle cx="185" cy="176" r="1"/><circle cx="173" cy="194" r="1.3"/><circle cx="137" cy="179" r="1.3"/><circle cx="81" cy="218" r="1"/><circle cx="329" cy="217" r="0.8"/><circle cx="173" cy="93" r="0.8"/><circle cx="345" cy="110" r="1.3"/><circle cx="285" cy="204" r="1"/><circle cx="102" cy="104" r="0.8"/><circle cx="348" cy="101" r="1"/><circle cx="267" cy="116" r="0.8"/><circle cx="114" cy="162" r="0.8"/><circle cx="280" cy="137" r="1.3"/><circle cx="145" cy="225" r="0.8"/><circle cx="217" cy="126" r="0.8"/><circle cx="388" cy="192" r="1"/><circle cx="146" cy="133" r="0.8"/><circle cx="174" cy="204" r="1"/><circle cx="265" cy="223" r="1"/><circle cx="213" cy="211" r="1.3"/><circle cx="392" cy="210" r="1"/><circle cx="163" cy="122" r="1.3"/><circle cx="170" cy="112" r="0.8"/><circle cx="299" cy="164" r="1"/><circle cx="179" cy="106" r="1"/><circle cx="78" cy="219" r="1.3"/><circle cx="291" cy="141" r="1.3"/><circle cx="203" cy="106" r="0.8"/><circle cx="200" cy="180" r="1"/><circle cx="384" cy="137" r="0.8"/></g>
+            <polyline class="sl" points="287.8,64.1 271.4,75.3 258.0,74.9 241.4,76.4 216.0,93.7 210.6,79.0 231.7,67.0 241.4,76.4"/>
+            <line class="sp" x1="216.0" y1="93.7" x2="238.8" y2="173.8"/>
+            <g class="st"><circle cx="216.0" cy="93.7" r="3.4"/><circle cx="210.6" cy="79.0" r="3.4"/><circle cx="231.7" cy="67.0" r="3.4"/><circle cx="241.4" cy="76.4" r="3.4"/><circle cx="258.0" cy="74.9" r="3.4"/><circle cx="271.4" cy="75.3" r="3.4"/><circle cx="287.8" cy="64.1" r="3.4"/><circle cx="238.8" cy="173.8" r="4.6"/></g>
+            <text x="250.8" y="179.8">Polaris</text>
+            <g class="pe"><path d="M77 262a15 17 0 0 1 30 0z"/><circle cx="92" cy="238" r="8"/><path d="M115 262a15 17 0 0 1 30 0z"/><circle cx="130" cy="238" r="8"/><path d="M153 262a15 17 0 0 1 30 0z"/><circle cx="168" cy="238" r="8"/><path d="M297 262a15 17 0 0 1 30 0z"/><circle cx="312" cy="238" r="8"/><path d="M335 262a15 17 0 0 1 30 0z"/><circle cx="350" cy="238" r="8"/><path d="M373 262a15 17 0 0 1 30 0z"/><circle cx="388" cy="238" r="8"/><path d="M226 262l5-30h18l5 30z"/><circle cx="240" cy="226" r="10"/></g>
+            <path class="gr" d="M10 263H470"/>
+          </svg>
+    <figcaption>Follow the two stars at the end of the Dipper's bowl and they lead you to Polaris.</figcaption>
+  </figure>
+
+  <p>I was president of the Ridgefield High School Astronomy Club, and we brought a Starlab to the public library. It's an inflatable planetarium: a dome you blow up indoors, with a projector in the middle and the audience on the floor.</p>
+  <p>At our March 2023 show for elementary students, I gave the tour of the spring sky inside the dome. We went through constellations like Orion and Leo, and used the Big Dipper to find the North Star.</p>
+  <p>The rest of the club covered why the constellations change with the seasons, how to read a star wheel, and the Greek myths behind the stars. Every student got a star wheel to take home.</p>
+
+  <h2 class="proj-h2">Try it tonight</h2>
+  <p>Find the Big Dipper. Take the two stars at the end of the bowl, farthest from the handle. Draw a line from the one at the bottom of the bowl through the one at the rim, and keep going about five times that distance. The star you land on is Polaris, and you're facing north.</p>
+
+  <footer class="proj-footer">
+    <a class="proj-back" href="index.html#teaching">&larr; Back to teaching</a>
+    <div style="margin-top:16px"><span class="badge">Work like you're running out of time.</span></div>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+</body>
+</html>

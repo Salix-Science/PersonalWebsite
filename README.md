@@ -22,6 +22,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The bone in the browser tab |
 | `code/` | Code that project pages offer for download |
 | `tool-mfb-calculator.html`, `mfb.js` | The MFB filter calculator. One page serves both versions of the site |
+| `teaching-starlab.html` | High school planetarium shows. One page serves both versions of the site |
 | `CNAME` | Custom domain. Do not delete |
 
 The thickness software lives in [FilmThickness](https://github.com/Salix-Science/FilmThickness). `OxideThickness.py` here is the older version; no page links to it now.
