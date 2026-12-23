@@ -24,6 +24,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `tool-mfb-calculator.html`, `mfb.js` | The MFB filter calculator. One page serves both versions of the site |
 | `teaching-starlab.html` | High school planetarium shows. One page serves both versions of the site |
 | `mood.txt`, `mood.js` | The mood meter on the home page. Edit `mood.txt` to change the mood; the file explains how |
+| `Willow_Pichardo_Resume.pdf` | Resume, linked from the home page. Contact details are removed on purpose: this repo is public, history included |
 | `CNAME` | Custom domain. Do not delete |
 
 The thickness software lives in [FilmThickness](https://github.com/Salix-Science/FilmThickness). `OxideThickness.py` here is the older version; no page links to it now.
