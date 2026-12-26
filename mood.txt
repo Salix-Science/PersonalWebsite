@@ -9,7 +9,8 @@
 # The date and the words can be left out. Lines starting with # are ignored.
 # With no lines below, the meter stays hidden.
 # ----------------------------------------------------------------
-2026-12-23 | 10 | I did not fuck up the pork shoulder!
+2026-12-25 | 10 | CHRISTMASSSSS
+2026-12-24 | 10 | I did not fuck up the pork shoulder!
 2026-12-23 | 8 | I better not fuck up the pork shoulder...
 2026-12-22 | 8 | making hot chocolate
 
