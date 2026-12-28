@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>The Importance of a Clean Lab — Willow</title>
+<meta name="description" content="How a cluttered shelf blew the top off an op-amp.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=22">
+<style>
+.gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+  .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
+  .schem{margin:4px 0 18px}
+  /* ---- story layout ---- */
+  .proj-wrap.solo-col{display:block}
+  .solo-col .story{max-width:680px}
+  .story p{line-height:1.7}
+  .story .beat{font-family:var(--display);font-size:1.35rem;line-height:1.3;margin:1.1em 0;color:var(--pink-text)}
+  .story-photos{display:flex;gap:16px;align-items:flex-start;margin:22px 0 28px}
+  .story-photos .shot{flex:var(--r) 1 0;min-width:0}
+  .story-photos.solo .shot{flex:0 1 calc(var(--r) * 400px)}
+  .story-photos .shot img{background:var(--scrap);box-shadow:4px 5px 0 var(--shadow)}
+  .story-photos .shot figcaption{margin-top:.8em}
+  @media(max-width:760px){main > .wrap{padding-left:16px;padding-right:16px}}
+  @media(max-width:560px){.story-photos:not(.solo){flex-direction:column}.story-photos:not(.solo) .shot{flex:none;width:100%}}
+</style>
+</head>
+<body>
+
+<!-- Personal site only: there is no professional copy. Words are between <p> and </p>; a line that should stand out is <p class="beat">. The blurb on the home page is in index.html, under "Miscellaneous". -->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html#misc">&larr; miscellaneous</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html#misc">&larr; Back to Miscellaneous</a>
+    <div class="proj-status"><span class="proj-kicker">Lab safety</span></div>
+    <h1 class="proj-title">The Importance of a Clean Lab</h1>
+  </header>
+
+  <div class="wrap proj-wrap solo-col">
+    <div class="proj-main story" data-viewer>
+
+      <section class="proj-section">
+        <p>So, I let the clutter accumulate, my work bench plagued with work, old and new. And then one night I was very tired and bumped… roughly… into the shelf that holds stuff above the optics bench.</p>
+        <p>At the time, I had been working on a 60V audio amplifier on a breadboard, and it had worked!</p>
+        <p>Well, when I bumped into the shelf, a bunch of stuff fell from the top and onto the breadboard. And so I just moved the stuff aside and was like whatever, I’ll just continue working. I turned the power supply on, then off, then on again and I was greeted with a shard of plastic that missed my eye and hit me in the head.</p>
+        <p class="beat">Oh, also a very loud pop.</p>
+        <div class="story-photos">
+          <figure class="shot" style="--r:1.063">
+            <a href="img/clean-lab-op-amp.webp"><img src="img/clean-lab-op-amp-small.webp" alt="Close-up of an 8-pin op-amp with the lower half of its plastic top blown off, showing the copper lead frame inside" width="594" height="559" loading="lazy"></a>
+            <figcaption>The op-amp, now open top</figcaption>
+          </figure>
+          <figure class="shot" style="--r:0.750">
+            <a href="img/clean-lab-breadboard.webp"><img src="img/clean-lab-breadboard-small.webp" alt="White breadboard with orange, yellow, green and black wires, blue resistors and capacitors around the broken op-amp" width="675" height="900" loading="lazy"></a>
+            <figcaption>The scene</figcaption>
+          </figure>
+        </div>
+        <p>In some ways, I am genuinely impressed this happens. I’ve had students run 3 amps through their boards, reverse biasing all their op-amps and nothing has been as crazy as what I witnessed that night. I had quickly turned my power supply off, burned my finger touching the op-amp because of course I wanted to touch it, and resolved to maintain a clean lab and a more secured upper shelf…</p>
+      </section>
+    </div>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="project-probing-station.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">Probe Station Shenanigans</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html#misc">&larr; Back to Miscellaneous</a>
+    <div style="margin-top:16px"><span class="badge">Work like you're running out of time.</span></div>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+</body>
+</html>
