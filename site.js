@@ -1,5 +1,5 @@
 // ---- Professional or personal version ----
-// One site, two looks. The choice is stored as data-site on <html>, and styles.css does the rest.
+// One site, two looks. The home pages are index.html (personal) and professional.html. The choice is stored as data-site on <html>, and styles.css does the rest.
 // Loaded in <head> so the right version is set before anything is drawn.
 //   Straight to one version, no question asked:  willowpichardo.com/?site=professional  or  ?site=personal
 //   Show something in one version only:          data-only="professional"  or  data-only="personal"
@@ -23,7 +23,7 @@
   }
   if(asked) use(asked);
   else if(saved) root.setAttribute('data-site', saved);
-  // On the personal copy, send professional visitors to the other one.
+  // On the personal copy of a page, the home page included, send professional visitors to the other one.
   var other = root.getAttribute('data-professional-copy');
   if(other && root.getAttribute('data-site') === 'professional') location.replace(other + location.hash);
 
@@ -36,6 +36,7 @@
       if(!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       use(a.getAttribute('data-pick'));
+      if(a.getAttribute('data-pick') === 'professional'){ location.replace(other + location.hash); return; }
       root.classList.remove('choosing');
       var main = document.getElementById('top'), target = null;
       if(location.hash.length > 1) target = document.getElementById(location.hash.slice(1));

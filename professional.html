@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<!-- PROFESSIONAL HOME PAGE. The personal one is index.html. They are separate: a change here does not change that page. -->
+<html lang="en" data-copy="professional" data-site="professional">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Willow Pichardo: projects, research, writing</title>
+<meta name="description" content="Willow's portfolio. I'm an electrical engineering student at UConn working in integrated photonics, silicon device fabrication, and circuits education.">
+
+<script>
+  /* Set theme before paint to avoid a flash of the wrong mode */
+  (function(){
+    try{
+      var s = localStorage.getItem('willow-theme');
+      var d = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s || (d ? 'dark' : 'light'));
+    }catch(e){
+      document.documentElement.setAttribute('data-theme','light');
+    }
+  })();
+</script>
+
+<script src="site.js?v=3"></script>
+<link rel="stylesheet" href="styles.css?v=22">
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<nav class="nav" aria-label="Primary">
+  <div class="tabs">
+    <a class="tab" href="#work">Projects</a>
+    <a class="tab" href="#misc">Miscellaneous</a>
+    <a class="tab" href="#research">Research</a>
+    <a class="tab" href="professional-probing-station.html">Probing Station</a>
+    <a class="tab" href="#teaching">Teaching</a>
+    <a class="tab" href="about.html?site=professional">About</a>
+    <a class="tab" href="#contact">Contact</a>
+  </div>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main id="top" class="wrap home" tabindex="-1">
+
+  <header class="hero">
+    <h1 class="plain-name">Willow Pichardo</h1>
+    <p class="lead">I'm a UConn electrical engineering student, Circuits TA, and Calculus Supplemental Instructor working in two research labs.</p>
+    <p><a href="about.html?site=professional">Full bio</a> &middot; <a href="Willow_Pichardo_Resume.pdf">Resume (PDF)</a></p>
+  </header>
+
+  <!-- HOW TO ADD AN ENTRY: copy one <li>...</li>, change the link, the meta line and the sentence. Newest goes first.
+       This is the professional home page only. The other one is index.html: add the entry there too, linking to its project-*.html page. -->
+
+  <section id="work">
+    <h2>Projects</h2>
+    <ul class="index">
+      <li><h3><a href="tool-mfb-calculator.html?site=professional">MFB Bandpass Filter Calculator</a></h3><p class="meta">Live &middot; December 2026</p><p>Analyze or design a multiple feedback bandpass filter in your browser, down to the op-amp it needs.</p></li>
+      <li><h3><a href="professional-audio-equalizer.html">MATLAB Audio Equalizer</a></h3><p class="meta">Complete &middot; Fall 2026</p><p>Four Chebyshev filters that boost bass, midrange or treble, tested on music and white noise.</p></li>
+      <li><h3><a href="professional-class-ab-amplifier.html">Class AB Amplifier</a></h3><p class="meta">Complete &middot; Spring 2026</p><p>A discrete power amp tweaked slightly from Rod Elliott's P217 with thermal analysis and efficiency plots.</p></li>
+    </ul>
+
+    <h3 class="group">On the bench</h3>
+    <p class="note">In progress. Some write-ups are still being filled in.</p>
+    <ul class="index">
+      <li><h3><a href="professional-oscilloscope.html">4 Channel Oscilloscope</a></h3><p>A portable four-channel scope for signals up to 1 MHz, built with a dsPIC33 and an ESP32-S3.</p></li>
+      <li><h3><a href="professional-laser-engraver-cnc.html">Modular Laser Engraver &amp; CNC Machine</a></h3><p>One three-axis machine for both laser engraving and CNC cutting.</p></li>
+      <li><h3><a href="professional-electroplating.html">DIY Electroplating</a></h3><p>A homemade electroplating setup for circuit boards.</p></li>
+    </ul>
+  </section>
+
+  <section id="misc">
+    <h2>Miscellaneous</h2>
+    <ul class="index">
+      <li><h3><a href="professional-water-purifier.html">Lab Water Purifier</a></h3><p>How a Barnstead EASYpure RoDi makes ultrapure water, and what its display is saying.</p></li>
+    </ul>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+    <ul class="index">
+      <li><h3><a href="professional-sio2-thickness.html">SiO&#8322; Thin-Film Thickness</a></h3><p class="meta">Prof. Gokirmak &middot; semiconductor fabrication &middot; Spring 2026</p><p>I built a Python program to measure SiO&#8322; thickness on silicon with an OceanOptics HR2000+. Result: 90.36 nm, RMSE 0.0097. <a href="writing-sio2-thickness.html">Lab report</a></p></li>
+      <li><h3><a href="professional-microring-resonators.html">Microring resonators</a></h3><p class="meta">Prof. Wang &middot; integrated photonics</p><p>Microring and microdisk resonators for dense wavelength-division multiplexing. I am now working towards designing systems in ANSYS Lumerical to address AI power dissipation bottlenecks.</p></li>
+    </ul>
+  </section>
+
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <p>TA, ECE 2001. I make videos to guide my students when the patches get rough, and practice sets that build intuition. All this lives free to the public on <a href="https://www.youtube.com/@SalixScience">YouTube</a> and <a href="https://circuitspractice.org">circuitspractice.org</a>.</p>
+    <ul class="index">
+      <li><h3><a href="https://circuitspractice.org">circuitspractice.org</a></h3><p class="meta">Live</p><p>An open educational resource for circuit analysis.</p></li>
+      <li><h3><a href="https://achieve.uconn.edu/">Supplemental Instructor, Calculus 1 and 2</a></h3><p class="meta">UConn Academic Achievement Center</p><p>I make presentations and run review sessions for calculus students.</p></li>
+      <li><h3><a href="https://stem.program.uconn.edu/">STEM PLUS Mentor</a></h3><p class="meta">UConn STEM PLUS</p><p>I helped incoming freshmen settle into the program.</p></li>
+      <li><h3><a href="teaching-starlab.html?site=professional">Starlab Planetarium Shows</a></h3><p class="meta">2022 to 2024</p><p>As president of the Ridgefield High School Astronomy Club, I gave planetarium shows to elementary students at the library.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Research, collaborations, or someone who needs a problem solved.</p>
+    <p class="plainlinks"><a href="https://github.com/Salix-Science">GitHub</a> <a href="https://www.linkedin.com/in/willow-pichardo-a209b2363/">LinkedIn</a></p>
+    <details class="mailbox"><summary>Email me</summary>
+<form id="emailForm" class="email-form" action="https://api.web3forms.com/submit" method="POST">
+  <input type="hidden" name="access_key" value="b4fb7253-c1fd-4412-a8bb-616a40b1d05c">
+  <input type="hidden" name="from_name" value="willowpichardo.com">
+  <input type="checkbox" name="botcheck" class="ef-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="ef-row">
+    <label for="ef-email">Your email</label>
+    <input id="ef-email" type="email" name="email" required placeholder="you@example.com">
+  </div>
+  <div class="ef-row">
+    <label for="ef-subject">Subject</label>
+    <input id="ef-subject" type="text" name="subject" placeholder="What's this about?">
+  </div>
+  <div class="ef-row">
+    <label for="ef-message">Message</label>
+    <textarea id="ef-message" name="message" required placeholder="Say hello…"></textarea>
+  </div>
+  <button type="submit" class="ef-send">Send message</button>
+  <p id="emailStatus" class="ef-status" role="status" aria-live="polite"></p>
+</form>
+    </details>
+  </section>
+
+  <aside class="banners banners-right" aria-label="Banner">
+    <div class="retro-trans-banner">
+      <div class="terminal-box">
+        <span aria-hidden="true"></span> Trans rights are human rights<span aria-hidden="true"></span><span class="blink" aria-hidden="true">_</span>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<footer class="wrap homefoot">
+  <p>Willow Valeria Pichardo &middot; Storrs, CT &middot; updated December 2026 &middot; <a href="#top">Top</a></p>
+  <p><a href="index.html?site=personal">Personal version</a></p>
+  <!-- Visitor counter, drawn by visitors.js -->
+  <div class="visitors" hidden></div>
+</footer>
+
+<script src="app.js?v=3"></script>
+<script src="visitors.js"></script>
+</body>
+</html>
