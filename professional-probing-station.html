@@ -168,7 +168,7 @@
       <section class="proj-section">
         <span class="eyebrow">02 &middot; Station one</span>
         <h2 class="proj-h2">First station: symptoms</h2>
-        <p>Now that I could test the device, the first thing I tried was making sure all the connectors were plugged in. They were. I had then turned it on and off again. The device still did not work.</p>
+        <p>Now that I could test the device, the first thing I tried was making sure all the connectors were plugged in. They were. I then turned it off and on again. The device still did not work.</p>
         <div class="story-photos solo">
           <figure class="shot" style="--r:0.750">
             <a href="img/probe-gpib-cable.webp"><img src="img/probe-gpib-cable-small.webp" alt="Hand holding the wide metal connector of a thick HP 10833D cable" width="675" height="900" loading="lazy"></a>
@@ -182,14 +182,14 @@
             <figcaption>IV plot before the repair, showing noise around one picoamp</figcaption>
           </figure>
         </div>
-        <p>Addressing this finding, I used alligator clips and put them on the probes. One of the issues these micron sharp probes have is that they would slowly develop an oxide layer. This oxide layer was heavily insulative and could ruin measurement data. The typical solution is to scratch the tip into the wafer being measured, or to just replace the probe. However, each individual probe was 60 dollars, and I didn’t want to risk damaging probes to get the machine to work. My work around was the alligator clips, if I could get the machine to work with the alligator clips, then the probes were the issue, and if not, then the probes weren’t the issue but I could still easily short the terminals. This test determined the probes weren’t the issue, as the results remained the same.</p>
+        <p>Addressing this finding, I used alligator clips and put them on the probes. One of the issues these micron sharp probes have is that they would slowly develop an oxide layer. This oxide layer was heavily insulative and could ruin measurement data. The typical solution is to scratch the tip into the wafer being measured, or to just replace the probe. However, each individual probe was 60 dollars, and I didn’t want to risk damaging probes to get the machine to work. My workaround was the alligator clips: if I could get the machine to work with the alligator clips, then the probes were the issue, and if not, then the probes weren’t the issue but I could still easily short the terminals. This test determined the probes weren’t the issue, as the results remained the same.</p>
       </section>
 
       <section class="proj-section">
         <span class="eyebrow">03 &middot; Station one</span>
         <h2 class="proj-h2">First station: diagnosis</h2>
         <p>One of the difficult things about trying to fix the probe station was that I was actively trying to learn how the program, parameter analyzer, probes, and devices all interacted with each other since I didn’t have prior experience with them. Thus, I shadowed a colleague who was working at the <em>working</em> probe station. I asked questions about how the program worked, I watched the devices turn on and off, the oscilloscope measure. There were a lot more devices here since the probe station was inside a vacuum chamber. And then I spotted a red light: “Measuring.” And a light in the top right that was never on for my analyzer: “RMT”. Remote.</p>
-        <p>The program wasn’t reaching the parameter analyzer in the first place. The program was just reading random noise, and the analyzer wasn’t reading anything. I opened device manager and the device was just an unknown device. Gokirmak mentioned that the device stopped working after a windows update. That pointed to an obvious cause, the drivers could be outdated.</p>
+        <p>The program wasn’t reaching the parameter analyzer in the first place. The program was just reading random noise, and the analyzer wasn’t reading anything. I opened device manager and the device was just an unknown device. Gokirmak mentioned that the device stopped working after a Windows update. That pointed to an obvious cause, the drivers could be outdated.</p>
         <div class="story-photos solo">
           <figure class="shot" style="--r:1.333">
             <a href="img/probe-4145b-remote.webp"><img src="img/probe-4145b-remote-small.webp" alt="Front panel of an HP 4145B semiconductor parameter analyzer with a green screen. In the top right, the RMT light is lit" width="900" height="675" loading="lazy"></a>
@@ -241,7 +241,7 @@
             <figcaption>Arduino and breadboard that control the switch box</figcaption>
           </figure>
         </div>
-        <p>This Arduino and breadboard hanging off the side of the tower of devices is what controls the thousands of dollars of equipment we have. Gokirmak, after inquiry, noted that the breadboard needed approximately 20v. I hooked up a power supply with current limiting to make sure I didn’t damage the hardware and the signal switch box worked. The second probe station was complete.</p>
+        <p>This Arduino and breadboard hanging off the side of the tower of devices is what controls the thousands of dollars of equipment we have. Gokirmak, after inquiry, noted that the breadboard needed approximately 20&nbsp;V. I hooked up a power supply with current limiting to make sure I didn’t damage the hardware and the signal switch box worked. The second probe station was complete.</p>
         <div class="story-photos">
           <figure class="shot" style="--r:1.333">
             <a href="img/probe-switch-box.webp"><img src="img/probe-switch-box-small.webp" alt="Agilent 16440A SMU and pulse generator selector with two green lights on, sitting on a power supply reading 9.93 and 9.95 volts" width="900" height="675" loading="lazy"></a>
