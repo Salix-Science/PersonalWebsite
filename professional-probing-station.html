@@ -8,7 +8,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Probing Station — Willow</title>
-<meta name="description" content="Getting the two room-temperature probe stations in Prof. Gokirmak's lab measuring again.">
+<meta name="description" content="How I repaired two probe stations in Prof. Gokirmak's semiconductor lab.">
 <script>
   (function(){
     try{
@@ -102,20 +102,25 @@
   }
   .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
   .schem{margin:4px 0 18px}
+  /* ---- story layout ---- */
+  .story p{line-height:1.7}
+  .story-photos{display:flex;gap:16px;align-items:flex-start;margin:22px 0 28px}
+  .story-photos .shot{flex:var(--r) 1 0;min-width:0}
+  .story-photos.solo .shot{flex:0 1 calc(var(--r) * 400px)}
+  .story-photos .shot img{background:var(--scrap);box-shadow:4px 5px 0 var(--shadow)}
+  .story-photos .shot figcaption{margin-top:.8em}
+  @media(max-width:760px){main > .wrap{padding-left:16px;padding-right:16px}}
+  @media(max-width:560px){.story-photos:not(.solo){flex-direction:column}.story-photos:not(.solo) .shot{flex:none;width:100%}}
 </style>
 </head>
 <body>
 
 <!--
-  HOW TO UPDATE THIS PAGE (same layout as the Class AB amplifier page)
-  * There are two copies of this page: project-probing-station.html and professional-probing-station.html. Update both.
-  * Text: replace each <p class="placeholder">...</p> with <p>Your words.</p>
-  * Photos: put the file in img/, then replace a whole <div class="...-ph">Photo coming</div> with
-      <a href="img/FILE.jpg"><img src="img/FILE.jpg" alt="DESCRIPTION" loading="lazy"></a>
-      <figcaption>CAPTION</figcaption>
-    Gallery and Results photos open in the viewer.
-  * Stats, graphs and videos: copy the "stat-strip", "results-grid" or "video-grid" block from
-    project-class-ab-amplifier.html. The styles are already here.
+  HOW TO UPDATE THIS PAGE
+  * This is the professional copy. The personal one is project-probing-station.html, and it is separate.
+  * Words: edit between <p> and </p>.
+  * Photos: copy a whole <div class="story-photos solo">...</div>. Two photos side by side go in one <div class="story-photos">.
+    --r is the photo's width divided by its height. All photos on the page open in one viewer.
   * The short blurb on the home page is in professional.html, under "Miscellaneous".
 -->
 
@@ -141,67 +146,129 @@
   </header>
 
   <div class="wrap proj-wrap">
-    <div class="proj-main">
-
-      <figure class="proj-fig">
-        <div class="img-ph">Photo coming</div>
-      </figure>
+    <div class="proj-main story" data-viewer>
 
       <section class="proj-section">
-        <span class="eyebrow">01 &middot; Overview</span>
-        <h2 class="proj-h2">Overview</h2>
-        <p>Getting the two room-temperature probe stations in Prof. Gokirmak's lab measuring again.</p>
-        <p class="placeholder">Coming soon: what the stations are for and what was wrong with them.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">02 &middot; How it works</span>
-        <h2 class="proj-h2">How it works</h2>
-        <p class="placeholder">Coming soon: the probes, the parameter analyzer, the LabVIEW program and the PCB replacing the breadboard.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">03 &middot; Results</span>
-        <h2 class="proj-h2">Results &amp; measurements</h2>
-        <p class="placeholder">Coming soon: measured device curves.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">04 &middot; Notes</span>
-        <h2 class="proj-h2">Challenges &amp; what's next</h2>
-        <p class="placeholder">Coming soon.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">05 &middot; Demo</span>
-        <h2 class="proj-h2">Demo videos</h2>
-        <p class="placeholder">Coming soon.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">06 &middot; Gallery</span>
-        <h2 class="proj-h2">Gallery</h2>
-        <div class="gallery">
-          <figure class="shot">
-            <div class="shot-ph">Photo coming</div>
+        <span class="eyebrow">01 &middot; Background</span>
+        <h2 class="proj-h2">Background</h2>
+        <p>Over the summer of 2026, I had the wonderful privilege to work with two professors across different disciplines, Professor Yuyang Wang in integrated photonics, and Professor Ali Gokirmak in semiconductor fabrication. While working with Professor Gokirmak, he mentioned that 2 out of 3 of the probe stations had stopped working, and that it would be great to get them up and running.</p>
+        <p>These probe stations have been around (to my knowledge) for decades. As such, all of the work that went behind their installation, the programs that directed their use, and the people associated were no longer able to be consulted. Before I could even test the hardware, I needed the software that interfaced with it. Thankfully, one of the amazing graduate students in Gokirmak’s lab was able to locate the code for me.</p>
+        <div class="story-photos">
+          <figure class="shot" style="--r:0.750">
+            <a href="img/probe-rack.webp"><img src="img/probe-rack-small.webp" alt="Tall wire rack packed with test instruments, two monitors and a tangle of cables, next to a large enclosure on legs" width="675" height="900" loading="lazy"></a>
+            <figcaption>Instrument rack</figcaption>
           </figure>
-          <figure class="shot">
-            <div class="shot-ph">Photo coming</div>
-          </figure>
-          <figure class="shot">
-            <div class="shot-ph">Photo coming</div>
+          <figure class="shot" style="--r:1.036">
+            <a href="img/probe-station.webp"><img src="img/probe-station-small.webp" alt="Open black box holding a microscope and probe stage, on a lab bench beside a nitrogen tank" width="900" height="869" loading="lazy"></a>
+            <figcaption>Probe station with its enclosure open</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">02 &middot; Station one</span>
+        <h2 class="proj-h2">First station: symptoms</h2>
+        <p>Now that I could test the device, the first thing I tried was making sure all the connectors were plugged in. They were. I had then turned it on and off again. The device still did not work.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:0.750">
+            <a href="img/probe-gpib-cable.webp"><img src="img/probe-gpib-cable-small.webp" alt="Hand holding the wide metal connector of a thick HP 10833D cable" width="675" height="900" loading="lazy"></a>
+            <figcaption>HP 10833D GPIB cable</figcaption>
+          </figure>
+        </div>
+        <p>I could tell that the probing station did not work because the IV graphs it gave had no correlation. While I was shorting the probes, instead of the pulse generator pulsing, causing the system to current limit (since the probes were shorted), I would get an IV that seemed to have no correlation between I and V. Additionally, the current leaving one probe did not equal the current going into the other probe, which indicated that there was something severely wrong with the readings.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:1.779">
+            <a href="img/probe-noise-iv.webp"><img src="img/probe-noise-iv-small.webp" alt="LabVIEW plot of current against voltage from 0 to 0.1 V. Two jagged lines wander between about 0.1 and 1.5 picoamps with no pattern" width="900" height="506" loading="lazy"></a>
+            <figcaption>IV plot before the repair, showing noise around one picoamp</figcaption>
+          </figure>
+        </div>
+        <p>Addressing this finding, I used alligator clips and put them on the probes. One of the issues these micron sharp probes have is that they would slowly develop an oxide layer. This oxide layer was heavily insulative and could ruin measurement data. The typical solution is to scratch the tip into the wafer being measured, or to just replace the probe. However, each individual probe was 60 dollars, and I didn’t want to risk damaging probes to get the machine to work. My work around was the alligator clips, if I could get the machine to work with the alligator clips, then the probes were the issue, and if not, then the probes weren’t the issue but I could still easily short the terminals. This test determined the probes weren’t the issue, as the results remained the same.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">03 &middot; Station one</span>
+        <h2 class="proj-h2">First station: diagnosis</h2>
+        <p>One of the difficult things about trying to fix the probe station was that I was actively trying to learn how the program, parameter analyzer, probes, and devices all interacted with each other since I didn’t have prior experience with them. Thus, I shadowed a colleague who was working at the <em>working</em> probe station. I asked questions about how the program worked, I watched the devices turn on and off, the oscilloscope measure. There were a lot more devices here since the probe station was inside a vacuum chamber. And then I spotted a red light: “Measuring.” And a light in the top right that was never on for my analyzer: “RMT”. Remote.</p>
+        <p>The program wasn’t reaching the parameter analyzer in the first place. The program was just reading random noise, and the analyzer wasn’t reading anything. I opened device manager and the device was just an unknown device. Gokirmak mentioned that the device stopped working after a windows update. That pointed to an obvious cause, the drivers could be outdated.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:1.333">
+            <a href="img/probe-4145b-remote.webp"><img src="img/probe-4145b-remote-small.webp" alt="Front panel of an HP 4145B semiconductor parameter analyzer with a green screen. In the top right, the RMT light is lit" width="900" height="675" loading="lazy"></a>
+            <figcaption>HP 4145B parameter analyzer with the RMT (remote) light on, top right</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">04 &middot; Station one</span>
+        <h2 class="proj-h2">First station: repair</h2>
+        <p>Nothing was wrong with the hardware, it was all software. I looked at the back of the parameter analyzer and saw a KEYSIGHT 82357B USB interface. This is what connected the device to the computer, and after some googling, I found that many people had issues with the outdated drivers and needed to install the <a href="https://www.keysight.com/us/en/lib/software-detail/computer-software/io-libraries-suite-downloads-2175637.html">Keysight IO Libraries Suite</a>. After a quick install, I updated the drivers and was able to locate the device in the Keysight connection manager.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:0.749">
+            <a href="img/probe-82357b.webp"><img src="img/probe-82357b-small.webp" alt="Keysight 82357B USB to GPIB interface with its Ready and Access lights on" width="674" height="900" loading="lazy"></a>
+            <figcaption>Keysight 82357B USB/GPIB interface</figcaption>
+          </figure>
+        </div>
+        <p>The device quickly current limits, and the current going through one probe is equal to the current leaving the other, a perfect mirror over the x axis. For another test, I grabbed an SMD diode and pressed the probes against it and got a textbook IV curve.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:1.333">
+            <a href="img/probe-shorted-iv.webp"><img src="img/probe-shorted-iv-small.webp" alt="LabVIEW plots on a monitor. With the probes shorted, the two currents jump to plus and minus 10 milliamps and stay flat, mirrored over the x axis" width="900" height="675" loading="lazy"></a>
+            <figcaption>IV plot after the repair, with the probes shorted. The current limits at 10 mA</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">05 &middot; Station two</span>
+        <h2 class="proj-h2">Second station</h2>
+        <p>Unfortunately, after applying the same things done to fix the first probe station to the second, the second station still did not work.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:1.544">
+            <a href="img/probe-negative-infinity.webp"><img src="img/probe-negative-infinity-small.webp" alt="Monitor running LabVIEW. The current plot is a flat line at zero from 0 to 0.5 V, and the resistance box reads minus Inf" width="900" height="583" loading="lazy"></a>
+            <figcaption>Second station after the driver update: no current, and a resistance of -Inf</figcaption>
+          </figure>
+        </div>
+        <p>I rechecked connections, checked probes, double checked that everything was on. The parameter analyzer at this station was so old that the screen was burned so you couldn’t see anything. Then, behind the monitors I noticed this switch box that the working station had that the one I fixed didn’t. And it wasn’t on.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:1.333">
+            <a href="img/probe-second-analyzer.webp"><img src="img/probe-second-analyzer-small.webp" alt="HP 4145B parameter analyzer with a dark screen, on a wire shelf under a Tektronix oscilloscope" width="900" height="675" loading="lazy"></a>
+            <figcaption>Second station’s parameter analyzer, bottom, with the burned screen</figcaption>
+          </figure>
+        </div>
+        <p>I looked everywhere, I looked on all sides, on top, even under it. I realized very quickly it did not have a power button.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:0.750">
+            <a href="img/probe-arduino.webp"><img src="img/probe-arduino-small.webp" alt="Arduino Mega clone and a white breadboard with loose, stripped wires, beside a power jack screwed to a scrap of wood" width="675" height="900" loading="lazy"></a>
+            <figcaption>Arduino and breadboard that control the switch box</figcaption>
+          </figure>
+        </div>
+        <p>This Arduino and breadboard hanging off the side of the tower of devices is what controls the thousands of dollars of equipment we have. Gokirmak, after inquiry, noted that the breadboard needed approximately 20v. I hooked up a power supply with current limiting to make sure I didn’t damage the hardware and the signal switch box worked. The second probe station was complete.</p>
+        <div class="story-photos">
+          <figure class="shot" style="--r:1.333">
+            <a href="img/probe-switch-box.webp"><img src="img/probe-switch-box-small.webp" alt="Agilent 16440A SMU and pulse generator selector with two green lights on, sitting on a power supply reading 9.93 and 9.95 volts" width="900" height="675" loading="lazy"></a>
+            <figcaption>Agilent 16440A switch box, powered on</figcaption>
+          </figure>
+          <figure class="shot" style="--r:0.750">
+            <a href="img/probe-diode-iv.webp"><img src="img/probe-diode-iv-small.webp" alt="LabVIEW plot of a diode. Current stays near zero until about 0.5 V, then climbs steeply to about 6.7 milliamps, with a mirrored negative curve" width="675" height="900" loading="lazy"></a>
+            <figcaption>IV curve of an SMD diode, second station</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">06 &middot; What's next</span>
+        <h2 class="proj-h2">Replacing the breadboard</h2>
+        <p>Afterwards, I grabbed my tablet, took a bunch of photos, and went by hand to reverse engineer the breadboard and stripped wire configuration. After figuring out which color went where, I used a multimeter to figure out which wire went to which pin of the cord, because one side of the cable was cut off and just stripped wire and the other had the proper connector.</p>
+        <p>I have designed a PCB and it is on the way.</p>
       </section>
 
     </div>
 
     <aside class="proj-meta">
       <h2 class="meta-h">At a glance</h2>
-      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
-      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v meta-todo">to be added</span></div>
-      <div class="meta-row"><span class="meta-k">Role</span><span class="meta-v meta-todo">to be added</span></div>
-      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v meta-todo">to be added</span></div>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Both stations working. PCB on the way</span></div>
+      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v">Started summer 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Lab</span><span class="meta-v">Prof. Ali Gokirmak</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">HP 4145B, Keysight 82357B, LabVIEW, Keysight IO Libraries Suite, multimeter</span></div>
     </aside>
   </div>
 
