@@ -24,7 +24,7 @@
 </script>
 
 <script src="site.js?v=3"></script>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 <!-- Asked once, on a first visit. Skip it with ?site=professional or ?site=personal. See site.js. -->
@@ -59,10 +59,12 @@
 <main id="top" class="wrap home has-collar" tabindex="-1">
 
   <header class="hero">
-    <!-- Willow's collar. The strap is img/collar-strap.webp, repeated to both edges of the screen. The heart ring and tag are img/collar-tag.webp. Styles: "Collar heading" in styles.css. -->
-    <h1 class="collar"><img src="img/collar-tag.webp" alt="Willow Pichardo" width="847" height="586"></h1>
+    <!-- Willow's collar. The strap is img/collar-strap.webp, repeated to both edges of the screen. The tag swings when you hit it (collar.js)
+         and plays a random jingle from audio/collar-jingles.mp3. Styles: "Collar heading" in styles.css. -->
+    <h1 class="collar"><span class="collar-rig"><img class="collar-base" src="img/collar-base.webp" alt="Willow Pichardo" width="847" height="284"><span class="collar-swing"><img class="collar-ring" src="img/collar-ring.webp" alt="" width="100" height="113"></span><img class="collar-heart" src="img/collar-heart.webp" alt="" width="120" height="84"><span class="collar-swing"><img class="collar-tag" src="img/collar-tag.webp" alt="" width="410" height="290"></span></span></h1>
     <p class="lead">I just be doing a whole lot of random bullshit.</p>
     <p>Enjoy my website meow! <a href="about.html">Full bio</a></p>
+    <button class="collar-sound" type="button" hidden>Jingle: off</button>
   </header>
 
   <!-- MP3 player. It plays whatever is in the mp3 folder; see mp3/README.txt. -->
@@ -296,5 +298,6 @@
 <script src="radio.js?v=2"></script>
 <script src="visitors.js"></script>
 <script src="mood.js?v=2"></script>
+<script src="collar.js"></script>
 </body>
 </html>
