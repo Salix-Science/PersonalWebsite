@@ -206,14 +206,10 @@
         </div>
         <p class="beat">Hell yeah.</p>
         <p>The device quickly current limits, and the current going through one probe is equal to the current leaving the other, a perfect mirror over the x axis. For another test, I grabbed an SMD diode and pressed the probes against it, and got a wonderful IV curve.</p>
-        <div class="story-photos">
+        <div class="story-photos solo">
           <figure class="shot" style="--r:1.333">
             <a href="img/probe-shorted-iv.webp"><img src="img/probe-shorted-iv-small.webp" alt="LabVIEW plots on a monitor. With the probes shorted, the two currents jump to plus and minus 10 milliamps and stay flat, mirrored over the x axis" width="900" height="675" loading="lazy"></a>
             <figcaption>Probes shorted: current limits at 10 mA</figcaption>
-          </figure>
-          <figure class="shot" style="--r:0.750">
-            <a href="img/probe-diode-iv.webp"><img src="img/probe-diode-iv-small.webp" alt="LabVIEW plot of a diode. Current stays near zero until about 0.5 V, then climbs steeply to about 6.7 milliamps, with a mirrored negative curve" width="675" height="900" loading="lazy"></a>
-            <figcaption>The SMD diode</figcaption>
           </figure>
         </div>
       </section>
@@ -223,8 +219,8 @@
         <h2 class="proj-h2">Negative infinity???</h2>
         <p>Great! One probe station works, I’ll just apply the same changes and both will be online. Updated drivers, parameter analyzer detected and is running, piece of cake.</p>
         <div class="story-photos solo">
-          <figure class="shot" style="--r:1.779">
-            <a href="img/probe-negative-infinity.webp"><img src="img/probe-negative-infinity-small.webp" alt="Two monitors running LabVIEW. The current plot is a flat line at zero and the resistance box reads minus Inf" width="900" height="506" loading="lazy"></a>
+          <figure class="shot" style="--r:1.544">
+            <a href="img/probe-negative-infinity.webp"><img src="img/probe-negative-infinity-small.webp" alt="Monitor running LabVIEW. The current plot is a flat line at zero from 0 to 0.5 V, and the resistance box reads minus Inf" width="900" height="583" loading="lazy"></a>
             <figcaption>Resistance: -Inf</figcaption>
           </figure>
         </div>
@@ -251,10 +247,14 @@
           </figure>
         </div>
         <p>This Arduino and breadboard hanging off the side of the tower of random devices is what controls the thousands of dollars of equipment we have. Gokirmak, after inquiry, noted that the breadboard needed like 20v or something like that, of course nothing definitive. I looked at the chip in the middle and it’s a Japanese version of the LM324?? Why not. Anyways, I hooked up a power supply and boom, switch box works, and then the probing station worked and we were all jolly.</p>
-        <div class="story-photos solo">
+        <div class="story-photos">
           <figure class="shot" style="--r:1.333">
             <a href="img/probe-switch-box.webp"><img src="img/probe-switch-box-small.webp" alt="Agilent 16440A SMU and pulse generator selector with two green lights on, sitting on a power supply reading 9.93 and 9.95 volts" width="900" height="675" loading="lazy"></a>
             <figcaption>The switch box, alive: an Agilent 16440A</figcaption>
+          </figure>
+          <figure class="shot" style="--r:0.750">
+            <a href="img/probe-diode-iv.webp"><img src="img/probe-diode-iv-small.webp" alt="LabVIEW plot of a diode. Current stays near zero until about 0.5 V, then climbs steeply to about 6.7 milliamps, with a mirrored negative curve" width="675" height="900" loading="lazy"></a>
+            <figcaption>SMD diode IV curve, station two</figcaption>
           </figure>
         </div>
       </section>
