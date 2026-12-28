@@ -23,6 +23,7 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | The bone in the browser tab |
 | `code/` | Code that project pages offer for download |
 | `tool-mfb-calculator.html`, `mfb.js` | The MFB filter calculator. One page serves both versions of the site |
+| `project-clean-lab.html` | Lab safety story. Personal site only, no professional copy |
 | `teaching-starlab.html` | High school planetarium shows. One page serves both versions of the site |
 | `mood.txt`, `mood.js` | The mood meter on the home page. Edit `mood.txt` to change the mood; the file explains how |
 | `Willow_Pichardo_Resume.pdf` | Resume, linked from the professional home page. Contact details are removed on purpose: this repo is public, history included |
