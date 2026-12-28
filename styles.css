@@ -680,3 +680,22 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
 [data-site="professional"] svg [fill="#e92a7c"]{fill:var(--pink)}
 [data-site="professional"] svg text{font-family:var(--mono)}
 .version-link{margin-top:16px}
+
+/* ---- Collar heading, personal home page ---- */
+body:has(.has-collar){overflow-x:clip}
+.has-collar{--band:clamp(76px,8.6vw,112px)}   /* height of the strap; everything else scales with it */
+.has-collar .hero{padding-top:28px;text-align:center}
+.has-collar .hero .mood{margin-left:auto;margin-right:auto}
+.collar{position:relative;margin:0 calc(50% - 50vw) 24px;height:calc(var(--band)*2.6636)}
+.collar::before{content:"";position:absolute;inset:0 0 auto;height:var(--band);background:url(img/collar-strap.webp) 50% 0/auto 100% repeat-x;filter:drop-shadow(0 5px 0 var(--shadow))}
+.collar-rig{position:absolute;z-index:2;left:50%;top:0;height:100%;aspect-ratio:1270/879;transform:translateX(-50%);pointer-events:none}
+.collar-swing{position:absolute;inset:0;filter:drop-shadow(0 5px 0 var(--shadow))}
+.collar-rig img{position:absolute;max-width:none;height:auto;display:block}
+.collar-base{left:0;top:0;width:100%}
+.collar-ring{left:41.8110%;top:36.8601%;width:11.8110%;transform-origin:54.0000% 43.5294%;will-change:transform}
+.collar-heart{left:37.0079%;top:34.1297%;width:14.1732%}
+.collar-tag{left:25.9843%;top:50.5119%;width:48.4252%;transform-origin:44.7154% 4.5977%;will-change:transform}
+.collar-sound{font:inherit;font-size:.85rem;font-weight:700;color:var(--ink);background:none;border:2px solid var(--ink);padding:8px 14px;min-height:44px;margin-top:6px;cursor:pointer}
+.collar-sound[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.collar-sound[hidden]{display:none}
+@media(min-width:1160px){.has-collar .banners-left,.has-collar .banners-right{top:calc(28px + var(--band) + 34px)}}
