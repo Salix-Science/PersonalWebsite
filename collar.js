@@ -129,12 +129,20 @@
           starts.push(Math.max(0, j/sr - 0.003));
         }
         jingles = d;
-        if(waiting && performance.now() - waiting.t < 350) ring(waiting.v);
-        waiting = null;
+        late();
       }).catch(function(){ Audio = null; label(); });
     }
-    if(ctx.state !== 'running') ctx.resume().then(label, function(){});
+    if(ctx.state !== 'running') ctx.resume().then(function(){ label(); late(); }, function(){});
   }
+  // A phone can take a moment to start sound. Play the hit that was waiting for it, unless it is too old.
+  function late(){
+    if(!waiting || !jingles || ctx.state !== 'running') return;
+    var w = waiting; waiting = null;
+    if(performance.now() - w.t < 900) ring(w.v);
+  }
+  // iPhones mute this kind of sound in silent mode unless the page says it is playback, like a video.
+  // That also pauses the visitor's own music, so it is only set when they tap the tag or the button.
+  function session(type){ try{ if(navigator.audioSession) navigator.audioSession.type = type; }catch(e){} }
   function ring(v){
     if(!Audio || muted) return;
     if(!jingles || ctx.state !== 'running'){ waiting = { v: v, t: performance.now() }; return; }
@@ -156,14 +164,24 @@
     var on = button.getAttribute('aria-pressed') === 'true' && !fresh;
     muted = on; fresh = false;
     try{ localStorage.setItem('willow-collar-sound', muted ? 'off' : 'on'); }catch(e){}
-    if(!muted) unlock();
+    if(muted) session('auto'); else { session('playback'); unlock(); }
     label();
   });
-  // The first click anywhere switches sound on. If that click is on the button itself, the button must not switch it off again.
-  var fresh = false;
-  ['pointerup', 'keydown', 'click'].forEach(function(n){ window.addEventListener(n, function(e){
-    if(ctx && ctx.state === 'running') { if(n !== 'click') fresh = false; return; }
-    if(button && button.contains(e.target)) fresh = !muted;
+  // The first click or key press switches sound on. On a phone, only a tap on the tag or the button does.
+  // If that first click is on the button itself, the button must not switch it off again.
+  var fresh = false, touch = false, onTag = false;
+  window.addEventListener('pointerdown', function(e){
+    var box = rig.getBoundingClientRect(), u = box.width/W;
+    fresh = false; touch = e.pointerType === 'touch';
+    onTag = Math.abs((e.clientX - box.left)/u - PX) < 480 && Math.abs((e.clientY - box.top)/u - PY - 180) < 400;
+  }, { capture: true, passive: true });
+  window.addEventListener('pointercancel', function(){ onTag = false; }, { capture: true, passive: true });
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach(function(n){ window.addEventListener(n, function(e){
+    var onButton = button && button.contains(e.target);
+    if(n === 'keydown'){ fresh = false; touch = false; }
+    if(ctx && ctx.state === 'running' || touch && !onTag && !onButton) return;
+    if(onButton) fresh = !muted;
+    if(touch && !muted) session('playback');
     unlock();
   }, { capture: true, passive: true }); });
   label();
