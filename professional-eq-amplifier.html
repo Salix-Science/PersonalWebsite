@@ -157,9 +157,9 @@
       <section class="proj-section">
         <span class="eyebrow">01</span>
         <h2 class="proj-h2">Overview</h2>
-        <p>I love working with audio. As such, I have built amplifiers in the past. I’ve been looking to build a high power 3 speaker system for a while, and now here I am. I actually started with the <em>equalizer</em> which prompted me to build this full project as Gokirmak wasn’t on board with replacing a 2001 project with a simple equalizer.</p>
+        <p>I love working with audio. As such, I have built amplifiers in the past. I’ve been looking to build a high power 3 speaker system for a while, and now here I am. I actually started with the <em>equalizer</em> which prompted me to build this full project as Professor Gokirmak prefers the Optical Audio Transmitter project, which meant I would need to build the equalizer outside of class.</p>
         <p>Originally, I was going to do 4 bands based off my <a href="professional-audio-equalizer.html">Audio Equalizer implemented in MATLAB</a>, but after some research, I found that equalizers are often split into 2/3 octave spacing or 1/3 octave spacing, which encouraged me to make a 15 band equalizer.</p>
-        <p>Then, I was like, well you can’t have an equalizer with no amplifier to play it. On top of that, I was like, well I need good audio quality to truly hear the effects so let me use a dedicated subwoofer, woofer, and tweeter. My projects quickly expand beyond their scope…</p>
+        <p>After an equalizer, I desired to listen to my results, so I set out to build an amplifier.</p>
       </section>
 
       <section class="proj-section">
@@ -179,7 +179,7 @@
         <ul class="story-list">
           <li><strong>Aux input:</strong> the left and right channels are summed to mono through two resistors, then buffered.</li>
           <li><strong>Bluetooth:</strong> an ESP32 module sends digital audio to a DAC chip, and the DAC output goes through its own gain stage. Only one of the DAC’s outputs is used, because the system is mono.</li>
-          <li><strong>Source select:</strong> the board has a footprint for a relay that the ESP32 can switch. I decided to skip the relay and use a manual switch instead because why is a relay 8 dollars??</li>
+          <li><strong>Source select:</strong> the board has a footprint for a relay that the ESP32 can switch. I decided to skip the relay and use a manual switch instead because relays are expensive and I already have a manual switch.</li>
           <li><strong>Card slots:</strong> eight PCI Express style slots carry ±15 V, the input, the equalizer output and two band outputs per card.</li>
           <li><strong>Outputs:</strong> the volume control comes after the equalizer. A buffer then drives both amplifiers, through one connector each.</li>
           <li><strong>Power:</strong> ±15 V comes in on screw terminals from a Mean Well DKE15C-15 converter, which makes it from the 48 V supply. A 12 V regulator supplies the relay and the Class D gate drivers, and a switching regulator makes 3.3 V for the ESP32 and DAC.</li>
@@ -212,7 +212,7 @@
         </figure>
         <h3 class="proj-sub">How boost and cut work</h3>
         <p>Each slider sits between the equalizer’s input and its own output. Pushed one way, its band is added to the signal, which boosts it. Pushed the other way, the band is fed back and subtracted, which cuts it. With every slider in the middle, the two effects cancel and the response is flat. One slider at full travel gives about ±6.5 dB, calculated from the schematic.</p>
-        <p>It’s proportional Q because it made the most sense to me when building it, and also, I did this for the purpose of manipulating the audible experience of the music. Constant Q designs are used to equalize the audio with the surroundings, but I just want to make things sound different, cool, fun, whatever.</p>
+        <p>It’s proportional Q because it made the most sense to me when building it, and also, I did this for the purpose of manipulating the audible experience of the music. Constant Q designs are used to equalize the audio with the surroundings, but I just want to make things sound different, cool, and fun.</p>
         <h3 class="proj-sub">Future Effects</h3>
         <p>I am really excited because the modularity I designed with offers a lot of flexibility in the future. I can expand the main board to include 30 slots if I desire more bands <em>or</em> I can design new cards that implement effects. Since I just need to follow the same PCIe standard I set for myself, I can make distortion effects, delay, and other just plug and play effects like individual guitar pedals. Another future goal is to add a port for an electric guitar to plug into.</p>
       </section>
@@ -258,7 +258,7 @@
           <li>An inverting op-amp makes an opposite copy of the signal, so the chip gets one of each.</li>
           <li>The TPA3255 drives both ends of the speaker in opposite directions. Each side has its own inductor and capacitors to filter out the switching.</li>
         </ol>
-        <p>The ESP32 will enable the amplifier and monitor for faults, clipping, and overheating. All good things when handling great power. I am sometimes responsible.</p>
+        <p>The ESP32 will enable the amplifier and monitor for faults, clipping, and overheating.</p>
         <p>With 48 V across a 4 Ω speaker, the ideal limit for a clean sine wave is 288 W.</p>
       </section>
 
