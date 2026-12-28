@@ -680,3 +680,13 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
 [data-site="professional"] svg [fill="#e92a7c"]{fill:var(--pink)}
 [data-site="professional"] svg text{font-family:var(--mono)}
 .version-link{margin-top:16px}
+
+/* ---- Collar heading, personal home page ---- */
+body:has(.has-collar){overflow-x:clip}
+.has-collar{--band:clamp(76px,8.6vw,112px)}   /* height of the strap; everything else scales with it */
+.has-collar .hero{padding-top:28px;text-align:center}
+.has-collar .hero .mood{margin-left:auto;margin-right:auto}
+.collar{position:relative;margin:0 calc(50% - 50vw) 24px;height:calc(var(--band)*2.6636);filter:drop-shadow(0 5px 0 var(--shadow))}
+.collar::before{content:"";position:absolute;inset:0 0 auto;height:var(--band);background:url(img/collar-strap.webp) 50% 0/auto 100% repeat-x}
+.collar img{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(-50%)}
+@media(min-width:1160px){.has-collar .banners-left,.has-collar .banners-right{top:calc(28px + var(--band) + 34px)}}
