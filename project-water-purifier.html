@@ -158,8 +158,6 @@
     <div class="proj-main" data-viewer>
 
       <section class="proj-section story">
-        <span class="eyebrow">01 &middot; The repair</span>
-        <h2 class="proj-h2">The story</h2>
         <p>I was tasked with fixing this water purifier. It was abandoned for who knows how long (average lab experience) and apparently it didn’t run and also had an issue with the bulb.</p>
         <p class="beat">Simple enough.</p>
         <p>Well I take it upstairs to where I work, plug it in, and magically its running. I must be a professional at turning things on.</p>
@@ -194,55 +192,6 @@
         <p>How the water has gotten better with time is beyond me. Its still not hitting 18 but its climbing slowly but surely.</p>
         <p>After determining that the purifier worked enough, I rolled it into the makeshift cleanroom, and jerry rigged the intake hose up an unused waterspout inside a fume hood.</p>
         <p class="beat">All in a weeks work.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">02 &middot; How it works</span>
-        <h2 class="proj-h2">From tap to ultrapure</h2>
-        <p>The Barnstead EASYpure RoDi turns tap water into ultrapure water at the bench. In semiconductor work, rinse water has to be this clean because whatever is dissolved in it stays on the wafer when it dries.</p>
-        <p>The machine cleans water twice: a rough pass to fill a tank, then a loop that keeps polishing what is in the tank.</p>
-        <div class="flow">
-          <div class="flow-group">
-            <h3>Fill the tank</h3>
-            <ol>
-              <li><b>Carbon prefilter</b> (D50246). First stop for tap water.</li>
-              <li><b>Reverse osmosis membrane.</b> Pressure pushes water through and leaves most of the dissolved salt behind. The salty leftovers go down the drain.</li>
-              <li><b>Reservoir.</b> Holds about 6.5 liters.</li>
-            </ol>
-          </div>
-          <div class="flow-group flow-loop">
-            <h3>Polish it in a loop</h3>
-            <ul>
-              <li><b>Ultrapure cartridge</b> (D50233). Mixed resin beads swap the last ions for H<sup>+</sup> and OH<sup>&minus;</sup>, which make water.</li>
-              <li><b>UV lamp</b> (LMX13). Breaks organic molecules into small charged pieces.</li>
-              <li><b>High purity, low TOC cartridge</b> (D50229). More resin, for ions and leftover organics.</li>
-            </ul>
-          </div>
-          <div class="flow-group">
-            <h3>Dispense</h3>
-            <ul>
-              <li><b>0.2 µm final filter.</b> Catches particles and bacteria on the way out.</li>
-            </ul>
-          </div>
-        </div>
-        <h3 class="proj-sub">Why a UV lamp?</h3>
-        <p>Resin only grabs things with a charge, and many organic molecules have none. The lamp shines at 254 nm and 185 nm. Water absorbs the 185 nm light and splits, making hydroxyl radicals that tear organics apart. The charged pieces are something resin can catch.</p>
-        <p>The lamp contains mercury, which is what the Hg on the glass means. It can't go in the trash, and nobody should look at it while it's lit.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">03 &middot; The display</span>
-        <h2 class="proj-h2">Reading the display</h2>
-        <p>The number on the front is resistivity: how badly the water conducts electricity. Ions carry current, so fewer ions means a higher number. Its inverse is conductivity:</p>
-        <div class="eq" tabindex="0" role="region" aria-label="Conductivity equation"><math display="block"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ρ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12.3</mn><mtext>&#160;MΩ·cm</mtext></mrow></mfrac><mo>=</mo><mn>0.081</mn><mtext>&#160;µS/cm</mtext></mrow></math></div>
-        <p>Even perfect water conducts a little, because some of it splits into H<sup>+</sup> and OH<sup>&minus;</sup>. That is why the scale tops out at 18.2 MΩ&middot;cm at 25 &deg;C. Anything conducting beyond that is contamination. If all of it were table salt:</p>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Readings"><table class="spec-table"><thead><tr><th>Reading</th><th>Conductivity</th><th>Salt equivalent</th></tr></thead><tbody><tr><th scope="row">12.3 MΩ&middot;cm</th><td>0.081 µS/cm</td><td>about 12 ppb</td></tr><tr><th scope="row">13.0 MΩ&middot;cm</th><td>0.077 µS/cm</td><td>about 10 ppb</td></tr><tr><th scope="row">18.2 MΩ&middot;cm</th><td>0.055 µS/cm</td><td>none</td></tr></tbody></table></div>
-        <p class="table-note">Calculated from the two photos, using 126.4 S&middot;cm&sup2;/mol for salt. The real mix of ions is unknown.</p>
-        <p>So 12.3 is still very clean water. It just isn't what the machine was built to make.</p>
-        <h3 class="proj-sub">The red light</h3>
-        <p>In both photos the red "Low RO Purity" light is on. It means the reverse osmosis membrane is removing less than it should. Below 75% rejection, the machine sends that water to the drain instead of the tank. The manual gives three causes: a new membrane still rinsing out, one installed wrong, or a fouled one that needs replacing.</p>
-        <h3 class="proj-sub">The old cartridges</h3>
-        <p>Two of the cartridges are labeled as expired in July 2011. The manual gives cartridges a two-year shelf life and says they lose capacity after that. A worn-out cartridge is also the first cause it lists for low resistivity.</p>
       </section>
 
     </div>
