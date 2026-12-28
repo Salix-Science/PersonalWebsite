@@ -6,8 +6,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Lab Water Purifier — Willow</title>
-<meta name="description" content="How a Barnstead EASYpure RoDi turns tap water into ultrapure water, and what its display is saying.">
+<title>The Purifier — Willow</title>
+<meta name="description" content="A burnt bulb, filters that expired in 2011, and water that keeps getting cleaner anyway.">
 <script>
   (function(){
     try{
@@ -18,7 +18,7 @@
   })();
 </script>
 <script src="site.js?v=2"></script>
-<link rel="stylesheet" href="styles.css?v=15">
+<link rel="stylesheet" href="styles.css?v=25">
 <style>
 .gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
   /* ---- video grid ---- */
@@ -117,11 +117,21 @@
   .flow-group ol,.flow-group ul{padding-left:1.3em}
   .flow-group li + li{margin-top:.5em}
   .proj-main sup{font-size:14px;line-height:0}
+  /* ---- story layout ---- */
+  .story p{line-height:1.7}
+  .story .beat{font-family:var(--display);font-size:1.35rem;line-height:1.3;margin:1.1em 0;color:var(--pink-text)}
+  .story-photos{display:flex;gap:16px;align-items:flex-start;margin:22px 0 28px}
+  .story-photos .shot{flex:var(--r) 1 0;min-width:0}
+  .story-photos.solo .shot{flex:0 1 calc(var(--r) * 400px)}
+  .story-photos .shot img{background:var(--scrap);box-shadow:4px 5px 0 var(--shadow)}
+  .story-photos .shot figcaption{margin-top:.8em}
+  @media(max-width:760px){main > .wrap{padding-left:16px;padding-right:16px}}
+  @media(max-width:560px){.story-photos:not(.solo){flex-direction:column}.story-photos:not(.solo) .shot{flex:none;width:100%}}
 </style>
 </head>
 <body>
 
-<!-- There are two copies of this page: project-water-purifier.html and professional-water-purifier.html. Update both. Replace each <p class="placeholder"> with your own words. -->
+<!-- This is the personal copy. The professional one is professional-water-purifier.html, and it is separate. Words are between <p> and </p>; a line that should stand out is <p class="beat">. The blurb on the home page is in index.html, under "Miscellaneous". -->
 
 <nav class="nav" aria-label="Primary">
   <a class="me" href="index.html">WILL<b>O</b>W</a>
@@ -139,36 +149,57 @@
       <span class="stamp stamp--wip">In progress</span>
       <span class="proj-kicker">Lab equipment &middot; water</span>
     </div>
-    <h1 class="proj-title">Lab Water Purifier</h1>
+    <h1 class="proj-title">The Purifier</h1>
     <p class="proj-spec">Barnstead EASYpure RoDi &middot; reverse osmosis, deionization and UV</p>
     <div class="chips"><span class="chip">lab equipment</span><span class="chip">ultrapure water</span></div>
   </header>
 
   <div class="wrap proj-wrap">
-    <div class="proj-main">
+    <div class="proj-main" data-viewer>
 
-      <div data-viewer>
-        <figure class="proj-fig">
-          <a href="img/purifier.webp"><img src="img/purifier.webp" alt="Beige benchtop water purifier with a dispensing nozzle on the left. The green display reads 13.0 megohm centimeters, with one green light and one red light beside it" width="1412" height="1140" loading="lazy"></a>
-          <figcaption>Reading 13.0 MΩ&middot;cm. New, it is rated for 18.2.</figcaption>
-        </figure>
-      </div>
-
-      <section class="proj-section">
-        <span class="eyebrow">01 &middot; Overview</span>
-        <h2 class="proj-h2">Overview</h2>
-        <p>The Barnstead EASYpure RoDi turns tap water into ultrapure water at the bench. In semiconductor work, rinse water has to be this clean because whatever is dissolved in it stays on the wafer when it dries.</p>
-        <p class="placeholder">Coming soon: how I ended up with this machine and what I did to it.</p>
-        <div class="stat-strip">
-          <div class="stat"><span>Rated purity</span>18.2 MΩ&middot;cm</div>
-          <div class="stat"><span>First photo</span>12.3 MΩ&middot;cm</div>
-          <div class="stat"><span>Later photo</span>13.0 MΩ&middot;cm</div>
+      <section class="proj-section story">
+        <span class="eyebrow">01 &middot; The repair</span>
+        <h2 class="proj-h2">The story</h2>
+        <p>I was tasked with fixing this water purifier. It was abandoned for who knows how long (average lab experience) and apparently it didn’t run and also had an issue with the bulb.</p>
+        <p class="beat">Simple enough.</p>
+        <p>Well I take it upstairs to where I work, plug it in, and magically its running. I must be a professional at turning things on.</p>
+        <p>But the error for the lamp was still flashing, so I took apart the machine, located the bulb, and bro the bulb is so burnt.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:0.750">
+            <a href="img/purifier-uv-lamp.webp"><img src="img/purifier-uv-lamp-small.webp" alt="A hand holding a thin glass ultraviolet lamp marked Hg for mercury, with a dark, rainbow-colored band near its white ceramic base" width="675" height="900" loading="lazy"></a>
+            <figcaption>The UV lamp, part LMX13</figcaption>
+          </figure>
         </div>
+        <p>Thankfully a bulb was within budget ($60) and a few days later I had replaced the bulb. But, that wasn’t the main issue stopping the water from purifying. No.</p>
+        <p>The filters. The filters expired. The filters expired IN 2011. Brother.</p>
+        <div class="story-photos solo">
+          <figure class="shot" style="--r:0.750">
+            <a href="img/purifier-cartridges.webp"><img src="img/purifier-cartridges-small.webp" alt="Three tall clear cartridges side by side in the back of the machine: two filled with dark blue and white resin beads, and one filled with tan material" width="675" height="900" loading="lazy"></a>
+            <figcaption>The three cartridges: D50233, D50229 and D50246</figcaption>
+          </figure>
+        </div>
+        <p>I pleaded to have the filters replaced, but they are super expensive and that wasn’t an investment to be made at the time. I had already removed the filters and spilled water all over myself, and so I needed to put the filters back on.</p>
+        <p>I regrettably <em>did not</em> label the hoses going to the filters, and I spent hours trying to figure out which one of the 3! ways was the correct order for the filters.</p>
+        <p>I thought it was completely asinine to be like “oh just filter the water using the 15 year expired filters they will get better with time” because how would the filter get better with time?? Originally the water was at 8 MΩ&middot;cm. Then it went to 10…13…now it sits at 14.3.</p>
+        <div class="story-photos">
+          <figure class="shot" style="--r:0.859">
+            <a href="img/purifier-first-reading.webp"><img src="img/purifier-first-reading-small.webp" alt="The same purifier on an optical table, reading 12.3 megohm centimeters with the green and red lights on" width="773" height="900" loading="lazy"></a>
+            <figcaption>12.3 MΩ&middot;cm</figcaption>
+          </figure>
+          <figure class="shot" style="--r:1.239">
+            <a href="img/purifier.webp"><img src="img/purifier-small.webp" alt="Beige benchtop water purifier with a dispensing nozzle on the left. The green display reads 13.0 megohm centimeters, with one green light and one red light beside it" width="900" height="727" loading="lazy"></a>
+            <figcaption>13.0 MΩ&middot;cm</figcaption>
+          </figure>
+        </div>
+        <p>How the water has gotten better with time is beyond me. Its still not hitting 18 but its climbing slowly but surely.</p>
+        <p>After determining that the purifier worked enough, I rolled it into the makeshift cleanroom, and jerry rigged the intake hose up an unused waterspout inside a fume hood.</p>
+        <p class="beat">All in a weeks work.</p>
       </section>
 
       <section class="proj-section">
         <span class="eyebrow">02 &middot; How it works</span>
         <h2 class="proj-h2">From tap to ultrapure</h2>
+        <p>The Barnstead EASYpure RoDi turns tap water into ultrapure water at the bench. In semiconductor work, rinse water has to be this clean because whatever is dissolved in it stays on the wafer when it dries.</p>
         <p>The machine cleans water twice: a rough pass to fill a tank, then a loop that keeps polishing what is in the tank.</p>
         <div class="flow">
           <div class="flow-group">
@@ -200,7 +231,7 @@
       </section>
 
       <section class="proj-section">
-        <span class="eyebrow">03 &middot; Results</span>
+        <span class="eyebrow">03 &middot; The display</span>
         <h2 class="proj-h2">Reading the display</h2>
         <p>The number on the front is resistivity: how badly the water conducts electricity. Ions carry current, so fewer ions means a higher number. Its inverse is conductivity:</p>
         <div class="eq" tabindex="0" role="region" aria-label="Conductivity equation"><math display="block"><mrow><mi>σ</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>ρ</mi></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>12.3</mn><mtext>&#160;MΩ·cm</mtext></mrow></mfrac><mo>=</mo><mn>0.081</mn><mtext>&#160;µS/cm</mtext></mrow></math></div>
@@ -210,43 +241,15 @@
         <p>So 12.3 is still very clean water. It just isn't what the machine was built to make.</p>
         <h3 class="proj-sub">The red light</h3>
         <p>In both photos the red "Low RO Purity" light is on. It means the reverse osmosis membrane is removing less than it should. Below 75% rejection, the machine sends that water to the drain instead of the tank. The manual gives three causes: a new membrane still rinsing out, one installed wrong, or a fouled one that needs replacing.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">04 &middot; Notes</span>
-        <h2 class="proj-h2">Challenges &amp; what's next</h2>
+        <h3 class="proj-sub">The old cartridges</h3>
         <p>Two of the cartridges are labeled as expired in July 2011. The manual gives cartridges a two-year shelf life and says they lose capacity after that. A worn-out cartridge is also the first cause it lists for low resistivity.</p>
-        <p class="placeholder">Coming soon: what got replaced and how the reading changed.</p>
-      </section>
-
-      <section class="proj-section">
-        <span class="eyebrow">05 &middot; Gallery</span>
-        <h2 class="proj-h2">Gallery</h2>
-        <div class="gallery">
-          <figure class="shot">
-            <a href="img/purifier-first-reading.webp"><img src="img/purifier-first-reading.webp" alt="The same purifier on an optical table, reading 12.3 megohm centimeters with the green and red lights on" width="1400" height="1630" loading="lazy"></a>
-            <figcaption>12.3 MΩ&middot;cm</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="img/purifier.webp"><img src="img/purifier.webp" alt="Beige benchtop water purifier with a dispensing nozzle on the left. The green display reads 13.0 megohm centimeters, with one green light and one red light beside it" width="1412" height="1140" loading="lazy"></a>
-            <figcaption>13.0 MΩ&middot;cm</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="img/purifier-cartridges.webp"><img src="img/purifier-cartridges.webp" alt="Three tall clear cartridges side by side in the back of the machine: two filled with dark blue and white resin beads, and one filled with tan material" width="1512" height="2016" loading="lazy"></a>
-            <figcaption>The three cartridges: D50233, D50229 and D50246</figcaption>
-          </figure>
-          <figure class="shot">
-            <a href="img/purifier-uv-lamp.webp"><img src="img/purifier-uv-lamp.webp" alt="A hand holding a thin glass ultraviolet lamp marked Hg for mercury, with a dark, rainbow-colored band near its white ceramic base" width="1512" height="2016" loading="lazy"></a>
-            <figcaption>The UV lamp, part LMX13</figcaption>
-          </figure>
-        </div>
       </section>
 
     </div>
 
     <aside class="proj-meta">
       <h2 class="meta-h">At a glance</h2>
-      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">In progress</span></div>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Running. 14.3 MΩ&middot;cm at last check</span></div>
       <div class="meta-row"><span class="meta-k">Machine</span><span class="meta-v">Barnstead EASYpure RoDi, Thermo Scientific</span></div>
       <div class="meta-row"><span class="meta-k">Output</span><span class="meta-v">Up to 15 L a day</span></div>
       <div class="meta-row"><span class="meta-k">Links</span><span class="meta-v"><a href="https://documents.thermofisher.com/TFS-Assets/LED/manuals/D01317~.pdf">Manual (PDF)</a><br><a href="https://www.thermofisher.com/order/catalog/product/D13321">Thermo product page</a><br><a href="https://cdn.hach.com/MA3415EC/at/cr7g46snm45c5vgpnfhpb6c/AQ-AppNote-TOC_Reduction_v1_EN.pdf">How 185 nm UV works (PDF)</a></span></div>
