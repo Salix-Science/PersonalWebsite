@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>2/3 Octave EQ &amp; Class AB + Class D Amplifier — Willow</title>
+<meta name="description" content="A 15-band equalizer and two amplifiers for a three-speaker system: Class AB for the woofer and tweeter, Class D for the subwoofer.">
+<script>
+  (function(){
+    try{
+      var s=localStorage.getItem('willow-theme');
+      var d=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', s||(d?'dark':'light'));
+    }catch(e){document.documentElement.setAttribute('data-theme','light');}
+  })();
+</script>
+<script src="site.js?v=2"></script>
+<link rel="stylesheet" href="styles.css?v=22">
+<style>
+.gallery .shot img{aspect-ratio:4/3;object-fit:contain;background:var(--scrap)}
+  /* ---- video grid ---- */
+  .video-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .vid-card{
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .vid-card video{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+    background:#000;
+  }
+  .vid-card figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- result graphs ---- */
+  .results-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:18px;
+    margin-top:18px;
+  }
+  .result-fig{
+    margin:0;
+    background:var(--scrap);
+    border:2px solid var(--ink);
+    box-shadow:4px 5px 0 var(--shadow);
+    padding:10px 10px 6px;
+    transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease;
+  }
+  .result-fig--wide{grid-column:1/-1}
+  .result-fig img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1.5px solid var(--line);
+  }
+  .result-fig figcaption{
+    font-size:.88rem;
+    color:var(--muted);
+    margin-top:.45em;
+  }
+  /* ---- key stats strip ---- */
+  .stat-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin:18px 0 4px;
+  }
+  .stat{
+    background:var(--ink);
+    color:var(--paper);
+    padding:.5em 1em;
+    font-family:var(--mono);
+    font-size:.88rem;
+    font-weight:700;
+    transition:background-color .35s ease,color .35s ease;
+  }
+  .stat span{
+    display:block;
+    font-size:.88rem;
+    font-weight:400;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    opacity:.7;
+    margin-bottom:.15em;
+  }
+  .proj-sub{font-size:1.15rem;line-height:1.3;margin:1.6em 0 .5em}
+  .schem{margin:4px 0 18px}
+  /* ---- story layout ---- */
+  .story p{line-height:1.7}
+  .story .beat{font-family:var(--display);font-size:1.35rem;line-height:1.3;margin:1.1em 0;color:var(--pink-text)}
+  .story-photos{display:flex;gap:16px;align-items:flex-start;margin:22px 0 28px}
+  .story-photos .shot{flex:var(--r) 1 0;min-width:0}
+  .story-photos.solo .shot{flex:0 1 calc(var(--r) * 400px)}
+  .story-photos .shot img{background:var(--scrap);box-shadow:4px 5px 0 var(--shadow)}
+  .story-photos .shot figcaption{margin-top:.8em}
+  @media(max-width:760px){main > .wrap{padding-left:16px;padding-right:16px}}
+  @media(max-width:560px){.story-photos:not(.solo){flex-direction:column}.story-photos:not(.solo) .shot{flex:none;width:100%}}
+  .table-scroll{overflow-x:auto;margin:14px 0 18px}
+  .spec-table{border-collapse:collapse;width:100%;font-size:.94rem}
+  .spec-table th,.spec-table td{text-align:left;padding:.5em .6em;border-bottom:1px solid var(--line);vertical-align:top}
+  .spec-table thead th{border-bottom:2px solid var(--ink)}
+  .board-fig{margin:22px 0 28px}
+  .story-list{margin:0 0 1.2em;padding-left:1.4em;max-width:64ch}
+  .story-list li{margin-bottom:.6em;line-height:1.6}
+</style>
+</head>
+<body>
+
+<!--
+  HOW TO UPDATE THIS PAGE
+  * Words: edit between <p> and </p>.
+  * Pictures: copy a whole <figure class="result-fig board-fig">...</figure> and change the file name, alt and caption.
+  * The short blurb on the home page is in index.html, under "On the bench".
+  * This project has no professional copy yet.
+-->
+
+<nav class="nav" aria-label="Primary">
+  <a class="me" href="index.html">WILL<b>O</b>W</a>
+  <a class="backlink" href="index.html#work">&larr; all work</a>
+  <div class="modesel" role="group" aria-label="Color mode">
+    <button class="modebtn" type="button" data-mode="light" aria-label="Light mode" title="Light mode">&#9728;</button>
+    <button class="modebtn" type="button" data-mode="dark" aria-label="Dark mode" title="Dark mode">&#9790;</button>
+  </div>
+</nav>
+
+<main>
+  <header class="proj-hero wrap">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+    <div class="proj-status">
+      <span class="stamp stamp--wip">In progress</span>
+      <span class="proj-kicker">Hardware &middot; audio</span>
+    </div>
+    <h1 class="proj-title">2/3 Octave EQ &amp; Class AB + Class D Amplifier</h1>
+    <p class="proj-spec">15 bands &middot; subwoofer, woofer and tweeter &middot; four board designs</p>
+    <div class="chips"><span class="chip">analog</span><span class="chip">audio</span><span class="chip">pcb</span></div>
+  </header>
+
+  <div class="wrap proj-wrap">
+    <div class="proj-main">
+
+      <section class="proj-section">
+        <span class="eyebrow">01</span>
+        <h2 class="proj-h2">Overview</h2>
+        <p>I love working with audio. It allows me to work on analog circuits without crying <em>as much</em> as I would if I worked with RF. As such, I have built amplifiers in the past, but you know what they say, bigger is better and I wanted big noises to fill my lab. As such, I’ve been looking to build a high power 3 speaker system for a while, and now here I am. I actually started with the <em>equalizer</em> which prompted me to build this full project as Gokirmak wasn’t on board with replacing a 2001 project with a simple equalizer.</p>
+        <p>Originally, I was going to do 4 bands based off my <a href="project-audio-equalizer.html">Audio Equalizer implemented in MATLAB</a>, but after some research, I found that equalizers are often split into 2/3 octave spacing or 1/3 octave spacing, which encouraged me to make a 15 band equalizer.</p>
+        <p>Then, I was like, well you cant have an equalizer with no amplifier to play it. On top of that, I was like, well I need good audio quality to truly hear the effects so let me use a dedicated subwoofer, woofer, and tweeter. My projects quickly expand beyond their scope…</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">02</span>
+        <h2 class="proj-h2">How the system fits together</h2>
+        <p>There are 4 different boards, the Main Board, the Filter Cards, the Class AB Amplifier, and the Class D amplifier. I designed these as different boards as a cost and simplicity constraint, but I was also inspired by a music device made by my colleague Sam Dinerman, and I had encouraged him to make his device modular, which is what I ended up doing.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">03</span>
+        <h2 class="proj-h2">Main board</h2>
+        <p>The main board takes in the audio, holds the equalizer cards, and sends the finished signal to both amplifiers. In KiCad it’s named The End, as it surprisingly was the last board I made. It measures 236 × 72 mm.</p>
+        <figure class="result-fig board-fig">
+          <a href="img/eq-amp-main-board.webp"><img src="img/eq-amp-main-board.webp" alt="Main board layout: ESP32 and input circuits on the left, eight card slots along the bottom, a drawing of a dog girl in the middle" width="2000" height="611" loading="lazy"></a>
+          <figcaption>The main board</figcaption>
+        </figure>
+        <ul class="story-list">
+          <li><strong>Aux input:</strong> the left and right channels are summed to mono through two resistors, then buffered.</li>
+          <li><strong>Bluetooth:</strong> an ESP32 module sends digital audio to a DAC chip, and the DAC output goes through its own gain stage. Only one of the DAC’s outputs is used, because the system is mono.</li>
+          <li><strong>Source select:</strong> the board has a footprint for a relay that the ESP32 can switch. I decided to skip the relay and use a manual switch instead because why is a relay 8 dollars??</li>
+          <li><strong>Card slots:</strong> eight PCI Express style slots carry ±15 V, the input, the equalizer output and two band outputs per card.</li>
+          <li><strong>Outputs:</strong> the volume control comes after the equalizer. A buffer then drives both amplifiers, through one connector each.</li>
+          <li><strong>Power:</strong> ±15 V comes in on screw terminals from a Mean Well DKE15C-15 converter, which makes it from the 48 V supply. A 12 V regulator supplies the relay and the Class D gate drivers, and a switching regulator makes 3.3 V for the ESP32 and DAC.</li>
+        </ul>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">04</span>
+        <h2 class="proj-h2">Filter Cards</h2>
+        <p>Each filter card holds two band-pass filters and the two sliders that control them. Eight cards give 16 channels, enough for all 15 bands with one to spare.</p>
+        <p>Every band is a Multiple Feedback Bandpass Filter built from one op-amp, three resistors and two equal capacitors. The values repeat every decade, so the whole equalizer needs only five sets of resistors. Moving up a decade just means a capacitor ten times smaller.</p>
+        <p>I had started calculating these by hand which is… not fun at all, so I asked Claude to make a calculator that can do the calculations automatically. It’s in the <a href="tool-mfb-calculator.html">tools section of my website</a>.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Filter resistor values"><table class="spec-table"><thead><tr><th scope="col">Bands (Hz)</th><th scope="col">Input resistor (kΩ)</th><th scope="col">Resistor to ground (kΩ)</th><th scope="col">Feedback resistor (kΩ)</th></tr></thead><tbody>
+          <tr><th scope="row">25, 250, 2.5k</th><td>130</td><td>16</td><td>270</td></tr>
+          <tr><th scope="row">40, 400, 4k</th><td>91</td><td>10</td><td>180</td></tr>
+          <tr><th scope="row">63, 630, 6.3k</th><td>56</td><td>6.8</td><td>110</td></tr>
+          <tr><th scope="row">100, 1k, 10k</th><td>33</td><td>4.3</td><td>68</td></tr>
+          <tr><th scope="row">160, 1.6k, 16k</th><td>22</td><td>2.7</td><td>43</td></tr>
+        </tbody></table></div>
+        <p>The capacitors are 100 nF for 25 to 160 Hz, 10 nF for 250 Hz to 1.6 kHz, and 1 nF for 2.5 to 16 kHz.</p>
+        <figure class="result-fig board-fig">
+          <a href="img/eq-amp-bands.webp"><img src="img/eq-amp-bands.webp" alt="Response of all 15 filters, from 25 Hz to 16 kHz. Each one is a separate peak near 0 dB that falls off on both sides. The 1 kHz band is highlighted." width="1344" height="684" loading="lazy"></a>
+          <figcaption>Calculated from the resistor and capacitor values printed on the equalizer card, assuming ideal op-amps</figcaption>
+        </figure>
+        <p>I aimed for a Q of 2.14 and used standard E24 resistors. Using these standard values placed the center frequencies within 2.6% of the calculated center.</p>
+        <p>The full table of values is printed on the card itself, with blanks to write in which two bands it has. All eight cards are the same board, so any card can become any band until it’s soldered.</p>
+        <figure class="result-fig board-fig">
+          <a href="img/eq-amp-filter-card.webp"><img src="img/eq-amp-filter-card.webp" alt="Equalizer card layout: table of filter values on the left, filter circuit in the middle, edge connector on the right" width="1800" height="489" loading="lazy"></a>
+          <figcaption>A filter card</figcaption>
+        </figure>
+        <h3 class="proj-sub">How boost and cut work</h3>
+        <p>Each slider sits between the equalizer’s input and its own output. Pushed one way, its band is added to the signal, which boosts it. Pushed the other way, the band is fed back and subtracted, which cuts it. With every slider in the middle, the two effects cancel and the response is flat. One slider at full travel gives about ±6.5 dB, calculated from the schematic.</p>
+        <p>It’s proportional Q because it made the most sense to me when building it, and also, I did this for the purpose of manipulating the audible experience of the music. Constant Q designs are used to equalize the audio with the surroundings, but I just want to make things sound different, cool, fun, whatever.</p>
+        <h3 class="proj-sub">Future Effects</h3>
+        <p>I am really excited because the modularity I designed with offers a lot of flexibility in the future. I can expand the main board to include 30 slots if I desire more bands <em>or</em> I can design new cards that implement effects. Since I just need to follow the same PCIe standard I set for myself, I can make distortion effects, delay, and other just plug and play effects like individual guitar pedals. Wait- holy shit I should make a port for a guitar to plug into!</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">05</span>
+        <h2 class="proj-h2">Class AB amplifier</h2>
+        <p>I initially wanted my subwoofer, woofer, and tweeter to all use the same amplifier then cross over. Then I remembered that I could drive my sub with 300W and so at the expense of needing to make two separate amplifiers, I get big noise. Me like big noise.</p>
+        <figure class="result-fig board-fig">
+          <a href="img/eq-amp-class-ab.webp"><img src="img/eq-amp-class-ab.webp" alt="Class AB amplifier board layout: signal circuits on the left, output transistors along the bottom edge, fuse and large capacitors on the right" width="1600" height="904" loading="lazy"></a>
+          <figcaption>The Class AB board</figcaption>
+        </figure>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Class AB amplifier stages"><table class="spec-table"><thead><tr><th scope="col">Stage</th><th scope="col">What’s on the board</th><th scope="col">What it does</th></tr></thead><tbody>
+          <tr><th scope="row">High-pass filter</th><td>Two op-amp filter stages in a row</td><td>Keeps the lowest bass out, since the subwoofer handles it</td></tr>
+          <tr><th scope="row">Input stage</th><td>PNP pair (Q1, Q5) with a current source and current mirror</td><td>Compares the input with the feedback signal</td></tr>
+          <tr><th scope="row">Voltage gain</th><td>Q9, driven through Q6</td><td>Makes nearly all of the voltage swing</td></tr>
+          <tr><th scope="row">Current source</th><td>Q7 and Q8</td><td>Gives the gain stage a steady load</td></tr>
+          <tr><th scope="row">Current limit</th><td>Q10</td><td>Protects the gain stage if it’s driven too hard</td></tr>
+          <tr><th scope="row">Bias</th><td>Q11 with a trimmer</td><td>Sets the idle current to control crossover distortion</td></tr>
+          <tr><th scope="row">Output stage</th><td>Drivers Q12 and Q13, output transistors Q14 and Q15</td><td>Supplies the current the speakers need</td></tr>
+          <tr><th scope="row">Output network</th><td>Coil, resistor and capacitor network, and a large series capacitor</td><td>Keeps the amplifier stable and blocks DC from the speaker</td></tr>
+        </tbody></table></div>
+        <p>The biggest change from my first amp is the bias. That one used a string of six diodes and a potentiometer, and finding the right setting was slow. Q11 is a Vbe multiplier, which I skipped last time because I’m a chud and didn’t like building a dedicated bias circuit.</p>
+        <p>The output transistors are an MJL3281A and MJL1302A pair, like last time, with MJE drivers in my simulation. Feedback is taken from the output stage, before the coil and the output capacitor. The gain is 3, so ±5 V at its input gives ±15 V at the output. It runs from a single 48 V supply.</p>
+        <p>Ideally, at ±15 V, a sine wave into 8 Ω is about 14 W.</p>
+        <h3 class="proj-sub">Crossover</h3>
+        <p>I really <em>really</em> wanted to put the crossover on the PCB but god damn those parts are <em>giant</em>. Building separate boards was to avoid a JLCPCB engineering fee, and if I put the crossover on the board I would be well above the size constraint. So I’m just gonna solder it to a random perf board and screw it to the wall. It will be fineeeeee.</p>
+        <p>The subwoofer hands over to the woofer at about 124 Hz. The woofer hands over to the tweeter at about 3 kHz.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">06</span>
+        <h2 class="proj-h2">Class D subwoofer amplifier</h2>
+        <p>This board filters out everything but the bass and drives the subwoofer from a 48 V supply. There was no shot I was going to use a Class AB to drive the sub. I would prefer for my lab to <em>not</em> be on fire.</p>
+        <figure class="result-fig board-fig" style="max-width:560px">
+          <a href="img/eq-amp-class-d.webp"><img src="img/eq-amp-class-d.webp" alt="Class D amplifier board layout: two large capacitors at the top, two inductors on the right, three stacked seals in the bottom corner" width="1300" height="1618" loading="lazy"></a>
+          <figcaption>The Class D board</figcaption>
+        </figure>
+        <ol class="story-list">
+          <li>A 2nd-order high-pass filter removes frequencies below about 30 Hz, which are too low for the subwoofer.</li>
+          <li>Two low-pass stages in a row make a 4th-order filter at 124 Hz that keeps the woofer’s range out.</li>
+          <li>A trimmer sets the subwoofer level.</li>
+          <li>An inverting op-amp makes an opposite copy of the signal, so the chip gets one of each.</li>
+          <li>The TPA3255 drives both ends of the speaker in opposite directions. Each side has its own inductor and capacitors to filter out the switching.</li>
+        </ol>
+        <p>The ESP32 will enable the amplifier and monitor for faults, clipping, and overheating. All good things when handling great power. I am sometimes responsible.</p>
+        <p>With 48 V across a 4 Ω speaker, the ideal limit for a clean sine wave is 288 W.</p>
+      </section>
+
+      <section class="proj-section">
+        <span class="eyebrow">07</span>
+        <h2 class="proj-h2">Status</h2>
+        <p>I finished the four board designs between December 23 and 26, 2026, and ordered the boards on December 27. The LCSC and DigiKey parts orders are placed too. I’m buying the rest and building in stages instead of all at once. I wish I wasn’t broke…</p>
+        <p>Nothing has been built or measured yet.</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Board sizes"><table class="spec-table"><thead><tr><th scope="col">Board</th><th scope="col">KiCad name</th><th scope="col">Size</th><th scope="col">Quantity</th></tr></thead><tbody>
+          <tr><th scope="row">Main board</th><td>TheEnd</td><td>236 × 72 mm</td><td>1</td></tr>
+          <tr><th scope="row">Equalizer card</th><td>AudioEqualizer</td><td>25 × 93 mm</td><td>8</td></tr>
+          <tr><th scope="row">Class AB amplifier</th><td>ABAmp</td><td>95 × 54 mm</td><td>1</td></tr>
+          <tr><th scope="row">Class D amplifier</th><td>MainBoardEQ</td><td>71 × 89 mm</td><td>1</td></tr>
+        </tbody></table></div>
+        <p>All four are two-layer boards.</p>
+      </section>
+
+    </div>
+
+    <aside class="proj-meta">
+      <h2 class="meta-h">At a glance</h2>
+      <div class="meta-row"><span class="meta-k">Status</span><span class="meta-v">Boards ordered. Nothing built or measured yet</span></div>
+      <div class="meta-row"><span class="meta-k">Timeline</span><span class="meta-v">Boards designed December 23 to 26, 2026</span></div>
+      <div class="meta-row"><span class="meta-k">Supply</span><span class="meta-v">48 V, with &plusmn;15 V for the op-amps</span></div>
+      <div class="meta-row"><span class="meta-k">Equalizer</span><span class="meta-v">15 bands, 25 Hz to 16 kHz</span></div>
+      <div class="meta-row"><span class="meta-k">Class AB</span><span class="meta-v">MJL3281A / MJL1302A, woofer and tweeter</span></div>
+      <div class="meta-row"><span class="meta-k">Class D</span><span class="meta-v">TPA3255, 4 &Omega; subwoofer</span></div>
+      <div class="meta-row"><span class="meta-k">Tools</span><span class="meta-v">KiCad, LTspice</span></div>
+    </aside>
+  </div>
+
+  <nav class="wrap proj-nav" aria-label="More projects">
+    <a class="pn pn-next" href="project-oscilloscope.html"><span class="pn-dir">Next &rarr;</span><span class="pn-title">4 Channel Oscilloscope</span></a>
+  </nav>
+
+  <footer class="proj-footer wrap">
+    <a class="proj-back" href="index.html#work">&larr; Back to all work</a>
+  </footer>
+</main>
+
+<button class="to-top" type="button" aria-label="Back to top" title="Back to top">&#8593;</button>
+<script src="app.js?v=3"></script>
+</body>
+</html>
