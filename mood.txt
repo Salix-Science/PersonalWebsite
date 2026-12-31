@@ -9,6 +9,7 @@
 # The date and the words can be left out. Lines starting with # are ignored.
 # With no lines below, the meter stays hidden.
 # ----------------------------------------------------------------
+2026-12-31 | 9 | New Years Eve???
 2026-12-31 | 7 | Vacation!
 2026-12-27 | 2 | why am I like this?
 2026-12-27 | 3 | meow
