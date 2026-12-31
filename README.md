@@ -17,6 +17,8 @@ My portfolio site: projects, research, teaching and writing. Plain HTML, CSS and
 | `mp3/` | Songs for the home page player. Drop MP3s in; see `mp3/README.txt` |
 | `radio.js`, `radio.html`, `playlist.json` | The player, its pop-out window, and the song list GitHub fills in |
 | `visitors.js` | Visitor counter in the home page footer. The number is stored by [Abacus](https://abacus.jasoncameron.dev) |
+| `mood/` | Phone app that adds a line to `mood.txt`. Open `willowpichardo.com/mood/` and add it to the home screen |
+| `.github/` | The evening reminder for the mood app. It needs the `MOOD_PUSH` secret |
 | `img/`, `fonts/` | Pictures, video and self-hosted fonts |
 | `_drafts/` | Unfinished pages. GitHub Pages does not publish this folder |
 | `SiO2Report.pdf`, the `.pptx`, `OxideThickness.py` | Downloads, kept at the top level so existing links still work |

@@ -1,0 +1,24 @@
+name: Mood reminder
+# 8:17 pm in Connecticut. GitHub's clock is UTC, so there is one line for summer and one for winter.
+# To change the time, change both lines here AND the same two times in .github/mood-reminder.mjs
+on:
+  schedule:
+    - cron: '17 0 * * *'
+    - cron: '17 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/mood-reminder.mjs
+        env:
+          MOOD_PUSH: ${{ secrets.MOOD_PUSH }}
+          GH_TOKEN: ${{ github.token }}
+          SCHEDULE: ${{ github.event.schedule }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' }}

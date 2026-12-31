@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Mood</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Mood">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="mood-app">
+<main>
+  <h1>Mood</h1>
+
+  <form id="form" class="panel">
+    <svg viewBox="0 0 160 100" aria-hidden="true" id="gauge"></svg>
+    <p class="big" aria-hidden="true"><b id="num">5</b> out of 10</p>
+    <label for="n">How is it, 0 to 10?</label>
+    <input type="range" id="n" min="0" max="10" step="1" value="5">
+    <label for="note">A few words (optional)</label>
+    <input type="text" id="note" maxlength="140" autocomplete="off" enterkeyhint="done">
+    <label for="date">Date</label>
+    <input type="date" id="date" required>
+    <button class="go" id="save">Save mood</button>
+    <p class="small">This is public. It goes on your home page.</p>
+  </form>
+  <p id="status" role="status"></p>
+  <button type="button" class="plain" id="undo" hidden>Undo that</button>
+
+  <details class="panel" id="connect">
+    <summary>GitHub key: <span id="keystate">not added</span></summary>
+    <ol>
+      <li>On your phone, add this page to your home screen and open it from there. On an iPhone the installed app can't see anything you saved in Safari.</li>
+      <li><a id="mk" target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Mood+app&amp;description=Updates+mood.txt&amp;contents=write&amp;expires_in=365">Make a key on GitHub</a>. Choose <b>Only select repositories</b>, then <b>PersonalWebsite</b>. Under permissions, <b>Contents</b> must say <b>Read and write</b>. Add nothing else.</li>
+      <li>Paste it here. It stays on this phone and is only sent to GitHub.</li>
+    </ol>
+    <form id="keyform">
+      <label for="key">GitHub key</label>
+      <input type="password" id="key" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…">
+      <button class="go">Keep key</button>
+      <button type="button" class="plain" id="forget" hidden>Remove key from this phone</button>
+    </form>
+  </details>
+
+  <details class="panel" id="remind">
+    <summary>Reminders: <span id="remstate">off</span></summary>
+    <p>Around 8:17 every evening, your phone nudges you if mood.txt hasn't changed in the last 12 hours.</p>
+    <button type="button" class="go" id="on">Turn on for this phone</button>
+    <p id="remstatus" role="status"></p>
+    <div id="codebox" hidden>
+      <p>Last step, once per phone. GitHub needs this code to reach you:</p>
+      <ol>
+        <li><button type="button" class="plain" id="copy">Copy the reminder code</button></li>
+        <li><a target="_blank" rel="noopener" href="https://github.com/Salix-Science/PersonalWebsite/settings/secrets/actions/new">Open the secret page</a>. Name it <b>MOOD_PUSH</b>, paste the code as the secret, and save.</li>
+        <li>To test it, open <a target="_blank" rel="noopener" href="https://github.com/Salix-Science/PersonalWebsite/actions/workflows/mood-reminder.yml">Mood reminder</a> and press <b>Run workflow</b>.</li>
+      </ol>
+      <p class="small">Don't put the code anywhere public. Whoever has it can send you reminders.</p>
+    </div>
+  </details>
+
+  <section class="panel" aria-labelledby="h-recent">
+    <h2 id="h-recent">Lately</h2>
+    <ol id="recent"></ol>
+    <p><a target="_blank" rel="noopener" href="https://github.com/Salix-Science/PersonalWebsite/edit/main/mood.txt">Edit the whole file</a></p>
+  </section>
+</main>
+<script src="moodfile.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
