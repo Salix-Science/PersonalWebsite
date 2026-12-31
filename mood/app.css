@@ -1,0 +1,34 @@
+.mood-app main{max-width:520px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px calc(40px + env(safe-area-inset-bottom));font-size:16px;line-height:1.5}
+.mood-app h1{font-family:var(--display);font-weight:400;font-size:2.4rem;line-height:1;text-transform:uppercase;margin-bottom:16px}
+.mood-app h2{font-family:var(--display);font-weight:400;font-size:1.2rem;text-transform:uppercase}
+.mood-app .panel{display:block;background:var(--scrap);border:2px solid var(--ink);box-shadow:5px 6px 0 var(--shadow);padding:16px;margin:0 6px 22px 0}
+.mood-app svg{display:block;width:min(100%,280px);margin:0 auto}
+.arc{fill:none;stroke:var(--ink);stroke-width:2.5}
+.hot{fill:none;stroke:var(--pink);stroke-width:8}
+.needle path{stroke:var(--pink);stroke-width:4;stroke-linecap:round}
+.needle{transform-origin:80px 92px}
+.hub{fill:var(--ink)}
+.mood-app .big{text-align:center;margin-bottom:8px}
+.mood-app .big b{font-family:var(--display);font-weight:400;font-size:2rem}
+.mood-app label{display:block;font-weight:700;margin:14px 0 6px}
+.mood-app input{width:100%;min-height:48px;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:0;padding:8px 10px}
+.mood-app input[type=range]{padding:0;border:0;background:none;accent-color:var(--pink)}
+.mood-app input[type=date]{-webkit-appearance:none;appearance:none}
+.mood-app .go{display:block;width:100%;min-height:52px;margin-top:18px;font:inherit;font-weight:700;color:var(--on-pink);background:var(--pink);border:2px solid var(--ink);cursor:pointer}
+.mood-app .go:disabled{opacity:.6}
+.mood-app .plain{min-height:44px;padding:0;border:0;background:none;font:inherit;font-weight:700;color:var(--pink-text);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+.mood-app a{color:var(--pink-text);font-weight:700}
+.mood-app :focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.mood-app [hidden]{display:none}
+.mood-app .small{font-size:15px;margin-top:10px;color:var(--muted)}
+#status{font-weight:700}
+#status:not(:empty){margin-bottom:10px}
+.mood-app summary{font-weight:700;min-height:32px;cursor:pointer}
+.mood-app details ol{padding-left:1.4em;margin:12px 0}
+.mood-app details li{margin-bottom:10px}
+.mood-app details p{margin-top:10px}
+#recent{list-style:none;margin:8px 0 12px}
+#recent li{display:grid;grid-template-columns:auto 1fr;gap:0 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+#recent b{text-align:right}
+#recent span:last-child{grid-column:1/-1;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){.needle{transition:transform .25s ease-out}}
