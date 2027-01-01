@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>About — Willow Pichardo</title>
-<meta name="description" content="Willow Pichardo — EE student at UConn, two research labs, too many projects, aspiring PhD.">
+<meta name="description" content="Willow Pichardo, Electrical Engineering student at the University of Connecticut. Research, personal projects, and teaching.">
 <script>
   (function(){
     try{
@@ -227,7 +227,7 @@
       <div class="bio-hero-inner rise">
         <span class="bio-hero-kicker">EE &middot; UConn &middot; Storrs, CT &middot; she/her</span>
         <h1 class="bio-hero-title">Willow <em>V.</em><br>Pichardo</h1>
-        <p class="bio-hero-sub" data-only="professional">Junior electrical engineering student.</p>
+        <p class="bio-hero-sub" data-only="professional">Howdy! I’m Willow, and welcome to my personal bio.</p>
         <p class="bio-hero-sub" data-only="personal">Meowwww! Howdy! Soy Willow! Come look at my gizmos and shit idk…</p>
       </div>
     </header>
@@ -256,10 +256,9 @@
             <p>Anyways, enjoy me and my home. Cheers meow.</p>
           </div>
           <div class="rise" data-only="professional">
-            <h2 class="bio-h">Who I <em>am</em></h2>
-            <p>I'm a junior EE student at the University of Connecticut, working in integrated photonics (Prof. Wang's lab) and film measurement (Prof. Gokirmak's lab) at the same time. I also TA Circuits I and keep way too many side projects alive.</p>
-            <p>I plan on getting a PhD in EE — probably somewhere at the intersection of photonics and devices. I don't know exactly what the research question is yet, but I'm picking up the skills to find it.</p>
-            <p>Besides my research, I have a true passion for education. I think the way introductory circuits is taught leaves students performing procedures they don't understand, and I'm trying to fix that, one practice problem at a time, through <a href="https://circuitspractice.org" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">circuitspractice.org</a>.</p>
+            <h2 class="bio-h">Me</h2>
+            <p>I'm a junior Electrical Engineering student at the University of Connecticut. I like doing research, personal projects, and teaching.</p>
+            <p>I would like to get a PhD, though I am not opposed to entering industry (as I am likely to return later).</p>
           </div>
         </div>
       </div>
@@ -268,7 +267,8 @@
     <!-- ===== RESEARCH ===== -->
     <section class="bio-section rise" id="research">
       <span class="eyebrow">02 &middot; Research</span>
-      <h2 class="bio-h">Where I <em>work</em></h2>
+      <h2 class="bio-h" data-only="personal">Where I <em>work</em></h2>
+      <h2 class="bio-h" data-only="professional">Research</h2>
 
       <div class="labs" style="margin-top:20px">
         <article class="lab" data-only="personal">
@@ -278,116 +278,10 @@
         </article>
 
         <article class="lab" data-only="professional">
-          <span class="lab-kicker">Prof. Wang &middot; Integrated Photonics</span>
-          <h3 class="lab-title">Silicon photonics for AI interconnects</h3>
-          <p>Microring and microdisk resonators for dense wavelength-division multiplexing. Working toward designing full DWDM systems in ANSYS Lumerical to study AI accelerator power bottlenecks. The goal is photonic interconnects that move data between chips without burning the datacenter down.</p>
-          <figure>
-            <svg viewBox="0 0 360 168" role="img" aria-label="Schematic of an add-drop microring resonator with input, through, and drop ports">
-              <line x1="18" y1="38" x2="342" y2="38" stroke="currentColor" stroke-width="3"/>
-              <polygon points="342,38 330,33 330,43" fill="currentColor"/>
-              <text x="18" y="26" font-family="Space Mono, monospace" font-size="12" fill="currentColor">in &#955;&#8321;&#8230;&#955;&#8345;</text>
-              <text x="280" y="26" font-family="Space Mono, monospace" font-size="12" fill="currentColor">through</text>
-              <circle cx="180" cy="92" r="42" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="180" cy="92" r="42" fill="none" stroke="#e92a7c" stroke-width="2" stroke-dasharray="6 7"/>
-              <line x1="170" y1="44" x2="190" y2="44" stroke="#e92a7c" stroke-width="3"/>
-              <line x1="170" y1="140" x2="190" y2="140" stroke="#e92a7c" stroke-width="3"/>
-              <line x1="342" y1="146" x2="18" y2="146" stroke="currentColor" stroke-width="3"/>
-              <polygon points="18,146 30,141 30,151" fill="currentColor"/>
-              <text x="18" y="163" font-family="Space Mono, monospace" font-size="12" fill="#e92a7c">drop &#955;&#7522;</text>
-              <text x="232" y="98" font-family="Space Mono, monospace" font-size="12" fill="currentColor">high Q</text>
-            </svg>
-            <figcaption>add-drop microring &mdash; one channel peeled off by wavelength</figcaption>
-          </figure>
+          <span class="lab-kicker">Gokirmak &middot; Film Measurements</span>
+          <h3 class="lab-title">Thin-film characterization</h3>
+          <p>I made a Python program that uses a Transfer Matrix Model to calculate the thicknesses of arbitrary films on a silicon wafer using their indices of refraction. I have a whole page about it <a href="professional-sio2-thickness.html" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">here</a>.</p>
         </article>
-
-        <article class="lab" data-only="professional" style="margin-top:26px">
-          <span class="lab-kicker">Prof. Gokirmak &middot; Film Measurements</span>
-          <h3 class="lab-title">Thin-film characterization & device fab</h3>
-          <p>I built a Python reflectance spectrometer tool that fits Fresnel interference models to OceanOptics HR2000+ spectra and extracts SiO₂ thickness on silicon. Then I changed the model to a Transfer Matrix Model, working for virtually any number of films with any thicknesses.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== SKILLS ===== -->
-    <section class="bio-section rise" id="skills" data-only="professional">
-      <span class="eyebrow">03 &middot; Skills & tools</span>
-      <h2 class="bio-h">What I <em>use</em></h2>
-      <p>Throughout my experiments I've picked up a variety of skills. Here are some of the things I've used/done:</p>
-
-      <div class="stack" style="margin-top:18px">
-        <span class="stack-pill stack-pill--hot">Python</span>
-        <span class="stack-pill stack-pill--hot">LTspice</span>
-        <span class="stack-pill stack-pill--hot">Analog circuit design</span>
-        <span class="stack-pill stack-pill--hot">Thin-film spectroscopy</span>
-        <span class="stack-pill">ANSYS Lumerical</span>
-        <span class="stack-pill">KiCad/EasyEDA</span>
-        <span class="stack-pill">Photolithography</span>
-        <span class="stack-pill">MQTT / Firebase</span>
-        <span class="stack-pill">C & C++ / HTML / CSS / JS</span>
-        <span class="stack-pill">Git / GitHub Pages</span>
-        <span class="stack-pill">OceanOptics spectrometry</span>
-      </div>
-    </section>
-
-    <!-- ===== TIMELINE ===== -->
-    <section class="bio-section rise" id="timeline" data-only="professional">
-      <span class="eyebrow">04 &middot; Timeline</span>
-      <h2 class="bio-h">How I got <em>here</em></h2>
-
-      <div class="timeline">
-        <div class="tl-item">
-          <span class="tl-yr">2022 to 2024</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">President, Astronomy Club</div>
-            <div class="tl-sub">Ridgefield High School. We brought an inflatable planetarium to the library for elementary students. <a href="teaching-starlab.html">Starlab shows</a></div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-yr">2024</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">Started ECE at UConn</div>
-            <div class="tl-sub">Enrolled at University of Connecticut, Storrs. Immediately wanted to be in a lab.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-yr">2024 to 2026</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">Worked multiple jobs to pay for college</div>
-            <div class="tl-sub">Student worker, then supervisor, at South Dining Hall. Price Chopper. Stinchcomb over the summer. I worked 40 hours a week for four semesters to make ends meet, and it took a lot of time away from engineering.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-yr">Spring 2026</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">TA, ECE 2001 Circuits I</div>
-            <div class="tl-sub">Started teaching and built circuitspractice.org alongside the role to give students better practice infrastructure.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-yr">Summer 2026</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">Joined both research labs simultaneously</div>
-            <div class="tl-sub">Prof. Wang's integrated photonics lab and Prof. Gokirmak's semiconductor fab lab — started both at the same time. Transfer-matrix models in one window, reflectance spectra in the other.</div>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <span class="tl-yr">→</span>
-          <div class="tl-dot" aria-hidden="true"></div>
-          <div class="tl-body">
-            <div class="tl-title">PhD applications &middot; ???</div>
-            <div class="tl-sub">Aiming for a PhD in EE, somewhere photonics and devices intersect. The question is still sharpening.</div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -400,10 +294,10 @@
         <p style="max-width:60ch;margin-top:.8em">Additionally, with the help of my girlfriend, we have created <a href="https://circuitspractice.org/" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">circuitspractice.org</a> to help students practice.</p>
       </div>
       <div data-only="professional">
-      <h2 class="bio-h">Why I <em>teach</em></h2>
-      <p style="max-width:60ch">I think a lot of intro circuits instruction teaches students to execute procedures they don't understand. Too many students memorize patterns without understanding what they mean. I hope to fix that.</p>
-      <p style="max-width:60ch;margin-top:.8em">My approach: build intuition first, formalism second. That means repeatable practice sets designed around understanding, not rote application, with enough worked examples that a student can trace exactly where their reasoning went wrong.</p>
-      <p style="max-width:60ch;margin-top:.8em">All of it lives free at <a href="https://circuitspractice.org" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">circuitspractice.org</a> and on <a href="https://www.youtube.com/@SalixScience" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">YouTube</a>.</p>
+        <h2 class="bio-h">Teaching</h2>
+        <p style="max-width:60ch">I love teaching and I love my students. Electrical Engineering I believe is the most interesting field out there and it dictates the future of our technology. Being a TA, being able to partake in the education of the foundations of electronics, is so meaningful to me, and I am honored to have an impact in my students’ lives.</p>
+        <p style="max-width:60ch;margin-top:.8em">Sometimes I record my lectures or discussions on <a href="https://www.youtube.com/@SalixScience" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">YouTube</a>.</p>
+        <p style="max-width:60ch;margin-top:.8em">Additionally, with the help of my girlfriend, we have created <a href="https://circuitspractice.org/" target="_blank" rel="noopener" style="color:var(--pink-text);border-bottom:2px solid var(--pink);text-decoration:none;font-weight:700">circuitspractice.org</a> to help students practice.</p>
       </div>
     </section>
 
@@ -439,7 +333,7 @@
         <p id="emailStatus" class="ef-status" role="status" aria-live="polite"></p>
       </form>
       <div class="barcode" aria-hidden="true"></div>
-      <p class="colophon">Willow Valeria Pichardo &middot; Storrs, CT &middot; updated December 2026</p>
+      <p class="colophon">Willow Valeria Pichardo &middot; Storrs, CT &middot; updated January 2027</p>
     </section>
 
   </div><!-- /wrap -->
