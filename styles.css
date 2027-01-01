@@ -664,7 +664,6 @@ html[data-site="professional"] [data-only="personal"]{display:none!important}
 [data-site="professional"] .visitors,
 [data-site="professional"] .badge,
 [data-site="professional"] .barcode,
-[data-site="professional"] .bio-name-stamp,
 [data-site="professional"] main .eyebrow{display:none!important}
 [data-site="professional"] :is(h1,h2,h3,.me,.lab-title,.tl-title,.fact-n){font-weight:600!important;text-transform:none!important;letter-spacing:0!important}
 [data-site="professional"] :is(.nav a,.lab-kicker,.bio-hero-kicker,.stack-pill,.link,.stamp){text-transform:none;letter-spacing:0}
